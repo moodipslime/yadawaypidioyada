@@ -1,0 +1,105 @@
+name: Render 3D Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_uid:
+        required: true
+        type: string
+      source_type:
+        required: true
+        type: string
+        default: "prompt"
+      language_mode:
+        required: true
+        type: string
+        default: "id_uz"
+      prompt_text:
+        required: true
+        type: string
+      callback_base_url:
+        required: true
+        type: string
+      upload_secret:
+        required: true
+        type: string
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Notify Dewaweb status = rendering
+        run: |
+          curl -s -X POST "${{ inputs.callback_base_url }}/api.php?action=status" \
+            -H "Content-Type: application/json" \
+            -d "{\"secret\":\"${{ inputs.upload_secret }}\",\"job_uid\":\"${{ inputs.job_uid }}\",\"status\":\"rendering\"}" || true
+
+      - name: Setup Node & Python
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies (FFmpeg, Chrome, Playwright, Three.js, Edge-TTS)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg google-chrome-stable || sudo apt-get install -y -qq ffmpeg chromium-browser
+          pip install -q edge-tts numpy pillow playwright
+          npm install three @fontsource/nunito
+
+      - name: Generate Storyboard JSON via Gemini API
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PROMPT_TEXT: ${{ inputs.prompt_text }}
+          SOURCE_TYPE: ${{ inputs.source_type }}
+          LANGUAGE_MODE: ${{ inputs.language_mode }}
+        run: python3 generate_storyboard.py
+
+      - name: Generate Voiceover & Lip-Sync Timeline
+        run: python3 build_audio.py
+
+      - name: Render 3D Frames (Three.js + Headless Chrome)
+        run: |
+          TOTAL_FRAMES=$(python3 -c "import json,math; t=json.load(open('timeline.json')); print(int(math.ceil(t['total']*t['fps']))+1)")
+          echo "Total frames: $TOTAL_FRAMES"
+          mkdir -p frames
+          sed -i 's|executable_path="/usr/bin/google-chrome"|executable_path=("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else "/usr/bin/chromium-browser")|' render.py
+          PORT=8766 RES=0.67 python3 render.py frames 0 $TOTAL_FRAMES 2 &
+          PID0=$!
+          PORT=8765 RES=0.67 python3 render.py frames 1 $TOTAL_FRAMES 2 &
+          PID1=$!
+          wait $PID0 $PID1
+
+      - name: Encode MP4 Video
+        run: |
+          ffmpeg -y -loglevel error -framerate 30 -i frames/f_%05d.jpg -i mix.wav \
+            -c:v libx264 -pix_fmt yuv420p -preset medium -crf 23 \
+            -c:a aac -b:a 160k -shortest -movflags +faststart output.mp4
+          ls -lh output.mp4
+
+      - name: Upload MP4 to Dewaweb Hosting
+        run: |
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 output.mp4)
+          TITLE=$(python3 -c "import json; print(json.load(open('storyboard.json')).get('title','Video 3D'))")
+          SB=$(cat storyboard.json)
+          curl -f -X POST "${{ inputs.callback_base_url }}/upload.php" \
+            -F "secret=${{ inputs.upload_secret }}" \
+            -F "job_uid=${{ inputs.job_uid }}" \
+            -F "title=$TITLE" \
+            -F "duration_sec=$DUR" \
+            -F "storyboard_json=$SB" \
+            -F "video=@output.mp4"
+
+      - name: Notify Dewaweb if failed
+        if: failure()
+        run: |
+          curl -s -X POST "${{ inputs.callback_base_url }}/api.php?action=status" \
+            -H "Content-Type: application/json" \
+            -d "{\"secret\":\"${{ inputs.upload_secret }}\",\"job_uid\":\"${{ inputs.job_uid }}\",\"status\":\"failed\",\"error_message\":\"Render gagal di GitHub Actions. Cek tab Actions di repo GitHub kamu.\"}" || true
