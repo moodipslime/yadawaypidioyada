@@ -1,4 +1,4 @@
-import json, subprocess, wave, os
+import json, subprocess, wave, os, base64, urllib.request, urllib.error
 import numpy as np
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -8,8 +8,55 @@ FPS = 30
 SR = 44100
 
 sb = json.load(open(os.path.join(D, "storyboard.json"), encoding="utf-8"))
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
-def tts(name, voice, text):
+def gemini_tts(name, text, speaker_gender="female", style_hint="ceria, hangat, ekspresif, dan natural seperti manusia asli"):
+    if not GEMINI_KEY:
+        return None
+    voice_name = "Leda" if speaker_gender == "female" else "Puck"
+    prompt = f"Bacakan kalimat berikut dengan gaya {style_hint} (jangan seperti robot): {text}"
+    payload = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {
+                "voiceConfig": {
+                    "prebuiltVoiceConfig": {"voiceName": voice_name}
+                }
+            }
+        }
+    }).encode("utf-8")
+
+    for model in ("gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview"):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        req = urllib.request.Request(
+            url, data=payload,
+            headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY},
+            method="POST"
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            for part in data["candidates"][0]["content"]["parts"]:
+                if "inlineData" in part:
+                    pcm_bytes = base64.b64decode(part["inlineData"]["data"])
+                    raw_pcm = os.path.join(A, f"{name}.pcm")
+                    wav = os.path.join(A, f"{name}.wav")
+                    with open(raw_pcm, "wb") as f:
+                        f.write(pcm_bytes)
+                    subprocess.run([
+                        "ffmpeg", "-y", "-loglevel", "error",
+                        "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", raw_pcm,
+                        "-ar", str(SR), "-af", "highpass=f=80,acompressor=threshold=-18dB:ratio=2.2", wav
+                    ], check=True)
+                    print(f"Gemini TTS ({model}/{voice_name}): {name}")
+                    return wav
+        except Exception as e:
+            print(f"Gemini TTS fallback ({model}): {e}")
+            continue
+    return None
+
+def edge_tts_fallback(name, voice, text):
     raw = os.path.join(A, f"{name}.raw.mp3")
     wav = os.path.join(A, f"{name}.wav")
     subprocess.run([
@@ -21,6 +68,12 @@ def tts(name, voice, text):
     ], check=True)
     return wav
 
+def tts(name, voice, text, gender="female", style="ceria, hangat, ekspresif, dan natural seperti manusia asli"):
+    wav = gemini_tts(name, text, gender, style)
+    if wav:
+        return wav
+    return edge_tts_fallback(name, voice, text)
+
 def read_wav(p):
     with wave.open(p) as w:
         n = w.getnframes(); ch = w.getnchannels()
@@ -28,6 +81,7 @@ def read_wav(p):
         if ch > 1: d = d.reshape(-1, ch).mean(1)
     return d
 
+cast_defs = sb.get("characters", {})
 t = 0.0
 scenes_tl = []
 chunks = []
@@ -36,7 +90,19 @@ for idx, sc in enumerate(sb.get("scenes", [])):
     lid = f"s{idx}"
     voice = sc.get("voice") or "id-ID-GadisNeural"
     speech = (sc.get("speech") or "...").strip()
-    wav_path = tts(lid, voice, speech)
+    sp = sc.get("speaker", "girl")
+    gender = cast_defs.get(sp, {}).get("gender", "male" if "Ardi" in voice or "Guy" in voice or "Sardor" in voice or "boy" in sp else "female")
+    expr = sc.get("expression", "happy")
+    style_map = {
+        "excited": "bersemangat, ceria, dan penuh energi",
+        "sad": "lembut, sedih, dan penuh empati",
+        "angry": "tegas, serius, dan berwibawa",
+        "sleepy": "lembut, tenang, dan mengantuk",
+        "surprised": "kaget dan antusias",
+        "curious": "penasaran dan ramah",
+    }
+    style = style_map.get(expr, "hangat, ekspresif, santai, dan natural seperti manusia asli")
+    wav_path = tts(lid, voice, speech, gender, style)
     d = read_wav(wav_path)
     dur = len(d) / SR
 
@@ -60,7 +126,7 @@ for idx, sc in enumerate(sb.get("scenes", [])):
         "end": round(scene_end, 3),
         "speech_start": round(speech_start, 3),
         "speech_dur": round(dur, 3),
-        "speaker": sc.get("speaker", "girl"),
+        "speaker": sp,
         "env": env,
     })
     chunks.append((d, speech_start))
@@ -84,7 +150,7 @@ def pop(freq=520):
 
 sfx = np.zeros(n, dtype=np.float32)
 for i, sc in enumerate(sb.get("scenes", [])):
-    if sc.get("overlay_type") in ("card", "bubble") or sc.get("sparkles"):
+    if sc.get("overlay_type") in ("card", "bubble") or sc.get("fx") in ("sparkles", "confetti"):
         st = scenes_tl[i]["start"] + 0.1
         p = pop()
         s = int(st * SR)
