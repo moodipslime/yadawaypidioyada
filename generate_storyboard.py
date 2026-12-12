@@ -1,4 +1,4 @@
-import os, sys, json, re, base64, urllib.request, urllib.parse
+import os, sys, json, re, base64, urllib.request, urllib.parse, urllib.error
 from html.parser import HTMLParser
 
 class TextExtractor(HTMLParser):
@@ -136,10 +136,36 @@ Mode bahasa: {lang_mode}."""
         "generationConfig": {"temperature": 0.75, "responseMimeType": "application/json"}
     }).encode("utf-8")
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-    req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    models = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3-flash-preview", "gemini-2.0-flash"]
+    hosts = [
+        "https://generativelanguage.googleapis.com/v1beta/models",
+        "https://aiplatform.googleapis.com/v1/publishers/google/models",
+    ]
+    data = None
+    last_err = None
+    for host in hosts:
+        for model in models:
+            url = f"{host}/{model}:generateContent"
+            req = urllib.request.Request(
+                url, data=payload,
+                headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+                method="POST"
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                print(f"Used {host}/{model}")
+                break
+            except urllib.error.HTTPError as e:
+                body = e.read().decode("utf-8", errors="ignore")
+                last_err = f"{url} -> HTTP {e.code}: {body[:300]}"
+                print("Skip:", last_err)
+                if e.code in (401, 403):
+                    break
+        if data is not None:
+            break
+    if data is None:
+        raise RuntimeError(f"Semua endpoint Gemini gagal. Error terakhir: {last_err}")
 
     raw_json = data["candidates"][0]["content"]["parts"][0]["text"].strip()
     raw_json = re.sub(r"^```json\s*|\s*```$", "", raw_json, flags=re.M)
