@@ -1231,7 +1231,7 @@ export function poseCharacter(k, P, t) {
   }
 
   // Head Overlapping Motion & Eye Contact
-  const headMicroNod = Math.sin(t * 2.6 + k.seed) * 0.018 * (1 + clamp(P.mouth || 0) * 1.4);
+  const headMicroNod = Math.sin(t * 2.2 + k.seed) * 0.018;
   k.hp.rotation.set(
     (P.hx || 0) - k.elderStoop * 0.55 + headMicroNod,
     (P.hy || 0) + Math.sin(t * 1.1 + k.seed) * 0.022,

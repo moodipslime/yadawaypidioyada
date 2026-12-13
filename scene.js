@@ -507,7 +507,7 @@ function fitText(node, text, basePx, minPx, maxLines = 2) {
 // ---------- Rich Articulated Action State Machine ----------
 function actionPose(action, lt, e, baseX, baseZ, baseRy, expr, hat, lookX, vizTarget = null) {
   const w = Math.sin(lt * 5.0);
-  const P = { x: baseX, y: 0, z: baseZ, ry: baseRy, mouth: e, bounce: 0.012 * Math.sin(lt * 2.1), expr, hat, lookX };
+  const P = { x: baseX, y: 0, z: baseZ, ry: baseRy, mouth: e, bounce: 0.006 * Math.sin(lt * 2.1), expr, hat, lookX };
   switch (action) {
     case 'walk_in': {
       const s = clamp(lt / 1.55);
@@ -525,11 +525,11 @@ function actionPose(action, lt, e, baseX, baseZ, baseRy, expr, hat, lookX, vizTa
     case 'walk': Object.assign(P, { walk: lt * 5.6, walkAmt: 1, x: lerp(baseX - 1.3, baseX, smooth5(clamp(lt / 1.8))), ry: lerp(Math.PI * 0.44, baseRy, smooth5(clamp((lt - 1.2) / 0.6))), twist: 0.06 * Math.sin(lt * 5.6), eR: 0.38, eL: 0.38 }); break;
     case 'run': Object.assign(P, { walk: lt * 8.4, walkAmt: 1.0, bow: 0.15, eR: 1.02, eL: 1.02, twist: 0.09 * Math.sin(lt * 8.4) }); break;
     case 'jump': { const j = Math.abs(Math.sin(lt * 3.8)); Object.assign(P, { y: j * 0.50, sq: j < 0.12 ? (0.12 - j) * 1.4 : 0, aR: [0.2, 2.45], aL: [0.2, 2.45], eR: 0.35, eL: 0.35, hx: -0.10 * j }); break; }
-    case 'wave': Object.assign(P, { aR: [0.15, 2.35 + 0.22 * w], eR: 0.55 + 0.18 * w, wRy: 0.6, aL: [0, 0.14], fR: [0.06, 0.04, 0.04, 0.06, 0.08], spreadR: 0.09, hz: 0.08 * Math.sin(lt * 2.5), hy: 0.09 * Math.sin(lt * 1.8), bounce: 0.025 * e }); break;
+    case 'wave': Object.assign(P, { aR: [0.15, 2.35 + 0.22 * w], eR: 0.55 + 0.18 * w, wRy: 0.6, aL: [0, 0.14], fR: [0.06, 0.04, 0.04, 0.06, 0.08], spreadR: 0.09, hz: 0.08 * Math.sin(lt * 2.5), hy: 0.09 * Math.sin(lt * 1.8), bounce: 0.008 * Math.sin(lt * 2.4) }); break;
     case 'raise_hand': Object.assign(P, { aR: [-0.24, 2.48], eR: 0.12, wRy: 0.35, aL: [0, 0.14], fR: [0.08, 0.02, 0.04, 0.06, 0.10], spreadR: 0.08, hx: -0.05 }); break;
     case 'thumbs_up': Object.assign(P, { aR: [1.12, 0.25], eR: 0.85, wRy: 0.28, aL: [0, 0.14], fR: [0.0, 0.95, 0.95, 0.95, 0.95], hy: 0.08, expr: expr || 'happy' }); break;
     case 'peace': Object.assign(P, { aR: [0.95, 0.40], eR: 0.9, wRy: 0.45, aL: [0, 0.14], fR: [0.85, 0.0, 0.0, 0.95, 0.95], spreadR: 0.14, hz: 0.07, expr: expr || 'excited' }); break;
-    case 'fist': Object.assign(P, { aR: [1.08, 0.32], eR: 0.95, wRy: 0.2, aL: [0, 0.16], fR: [0.85, 0.95, 0.95, 0.95, 0.95], bounce: 0.025 * Math.sin(lt * 3.5) }); break;
+    case 'fist': Object.assign(P, { aR: [1.08, 0.32], eR: 0.95, wRy: 0.2, aL: [0, 0.16], fR: [0.85, 0.95, 0.95, 0.95, 0.95], bounce: 0.012 * Math.sin(lt * 3.2) }); break;
     case 'ok_sign': Object.assign(P, { aR: [1.0, 0.32], eR: 0.85, wRy: 0.35, fR: [0.78, 0.78, 0.04, 0.04, 0.04], spreadR: 0.09, expr: expr || 'happy' }); break;
     case 'palm_up': Object.assign(P, { aR: [0.92, 0.28], eR: 0.55, wRy: 1.45, aL: [0.58, 0.18], eL: 0.5, wLy: -1.45, fR: [0.08, 0.1, 0.12, 0.14, 0.16], fL: [0.08, 0.1, 0.12, 0.14, 0.16] }); break;
     case 'point':
@@ -556,14 +556,14 @@ function actionPose(action, lt, e, baseX, baseZ, baseRy, expr, hat, lookX, vizTa
       Object.assign(P, { sit: true, y: 0.02, bow: 0.11, hx: 0.18, aR: [1.05, 0.1], aL: [1.05, 0.1], eR: 0.62, eL: 0.62, wRx: 0.15, wLx: 0.15, wRy: -1.45, wLy: 1.45, fR, fL });
       break;
     }
-    case 'speech_podium': Object.assign(P, { aR: [0.85, 0.32 + 0.18 * Math.sin(lt * 3.6)], eR: 0.75, aL: [0.58, 0.18], eL: 0.82, twist: 0.07 * Math.sin(lt * 2.2), bounce: 0.025 * e }); break;
-    case 'debate': Object.assign(P, { aR: [0.95, 0.50 + 0.22 * Math.sin(lt * 4.5)], eR: 0.55, aL: [0.72, 0.35], eL: 0.75, lean: 0.05 * Math.sin(lt * 3.2), bounce: 0.025 * e }); break;
-    case 'argue': Object.assign(P, { aR: [1.12, 0.65 + 0.18 * Math.sin(lt * 5.2)], eR: 0.45, aL: [1.02, 0.55], eL: 0.55, fR: [0.85, 0.95, 0.95, 0.95, 0.95], expr: 'angry', bounce: 0.03 * e }); break;
+    case 'speech_podium': Object.assign(P, { aR: [0.85, 0.32 + 0.18 * Math.sin(lt * 3.6)], eR: 0.75, aL: [0.58, 0.18], eL: 0.82, twist: 0.07 * Math.sin(lt * 2.2), bounce: 0.008 * Math.sin(lt * 2.4) }); break;
+    case 'debate': Object.assign(P, { aR: [0.95, 0.50 + 0.22 * Math.sin(lt * 4.5)], eR: 0.55, aL: [0.72, 0.35], eL: 0.75, lean: 0.05 * Math.sin(lt * 3.2), bounce: 0.008 * Math.sin(lt * 2.6) }); break;
+    case 'argue': Object.assign(P, { aR: [1.12, 0.65 + 0.18 * Math.sin(lt * 5.2)], eR: 0.45, aL: [1.02, 0.55], eL: 0.55, fR: [0.85, 0.95, 0.95, 0.95, 0.95], expr: 'angry', bounce: 0.010 * Math.sin(lt * 3.0) }); break;
     case 'heart_hands': Object.assign(P, { aR: [1.22, -0.52], aL: [1.22, -0.52], eR: 1.22, eL: 1.22, wRz: 0.28, wLz: -0.28, hz: 0.07 * Math.sin(lt * 2.0), expr: 'happy' }); break;
     case 'sad_sit': Object.assign(P, { sit: true, bow: 0.20, hx: 0.26, aR: [0.38, 0.1], aL: [0.38, 0.1], expr: 'sad' }); break;
     case 'dance': { const g = Math.sin(lt * 4.8); Object.assign(P, { y: Math.abs(g) * 0.11, twist: 0.16 * g, lean: 0.07 * Math.cos(lt * 2.4), aR: [0.5 + 0.42 * g, 1.3], aL: [0.5 - 0.42 * g, 1.3], eR: 0.85, eL: 0.85, footR: 0.14 * g, footL: -0.14 * g, expr: 'excited' }); break; }
-    case 'clap': { const c = Math.abs(Math.sin(lt * 6.2)); Object.assign(P, { aR: [0.88, -0.45 + 0.20 * c], aL: [0.88, -0.45 + 0.20 * c], eR: 1.05, eL: 1.05, bounce: 0.022 * c, expr: 'happy' }); break; }
-    case 'laugh': { const sh = Math.sin(lt * 6.5); Object.assign(P, { hx: -0.18 + 0.05 * sh, bow: -0.08, aR: [0.72, 0.32], aL: [0.72, 0.32], eR: 1.15, eL: 1.15, bounce: 0.025 * Math.abs(sh), mouth: 0.78, expr: 'excited' }); break; }
+    case 'clap': { const c = Math.abs(Math.sin(lt * 6.2)); Object.assign(P, { aR: [0.88, -0.45 + 0.20 * c], aL: [0.88, -0.45 + 0.20 * c], eR: 1.05, eL: 1.05, bounce: 0.016 * c, expr: 'happy' }); break; }
+    case 'laugh': { const sh = Math.sin(lt * 6.5); Object.assign(P, { hx: -0.18 + 0.05 * sh, bow: -0.08, aR: [0.72, 0.32], aL: [0.72, 0.32], eR: 1.15, eL: 1.15, bounce: 0.018 * Math.abs(sh), mouth: 0.78, expr: 'excited' }); break; }
     case 'shock': Object.assign(P, { z: baseZ - 0.2, bow: -0.10, aR: [1.2, 0.5], aL: [1.2, 0.5], eR: 1.45, eL: 1.45, hx: -0.07, spreadR: 0.11, spreadL: 0.11, fR: [0.05,0.05,0.05,0.05,0.05], fL: [0.05,0.05,0.05,0.05,0.05], expr: 'surprised' }); break;
     case 'whisper': Object.assign(P, { lean: 0.12, aR: [1.02, -0.25], eR: 1.4, hy: -0.20, hx: 0.07, expr: 'curious' }); break;
     case 'salute': Object.assign(P, { aR: [1.15, 0.36], eR: 1.6, wRx: -0.25, aL: [0, 0.12], hx: -0.04, fR: [0.1,0.02,0.02,0.02,0.02] }); break;
@@ -572,7 +572,7 @@ function actionPose(action, lt, e, baseX, baseZ, baseRy, expr, hat, lookX, vizTa
     case 'bow': Object.assign(P, { aR: [1.05, -0.62], aL: [1.05, -0.62], eR: 0.75, eL: 0.75, bow: 0.28 * Math.sin(clamp(lt / 1.6) * Math.PI), hx: 0.18 * Math.sin(clamp(lt / 1.6) * Math.PI) }); break;
     case 'cheer': Object.assign(P, { y: Math.abs(Math.sin(lt * 3.8)) * 0.30, aR: [0.15, 2.55], aL: [0.15, 2.55], eR: 0.3, eL: 0.3, expr: 'excited' }); break;
     case 'float': Object.assign(P, { y: 0.40 + 0.18 * Math.sin(lt * 2.0), hz: 0.10 * Math.sin(lt * 1.5), aR: [0.38, 1.1 + 0.14 * Math.sin(lt * 2.2)], aL: [0.38, 1.1 - 0.14 * Math.sin(lt * 2.2)] }); break;
-    case 'talk': Object.assign(P, { aR: [0.68, 0.36 + 0.15 * Math.sin(lt * 3.6)], eR: 0.65 + 0.16 * Math.sin(lt * 3.6), aL: [0.48, 0.26 - 0.09 * Math.sin(lt * 3.0)], eL: 0.55, wRx: 0.10 * Math.sin(lt * 3.6), twist: 0.05 * Math.sin(lt * 2.3), hy: 0.07 * Math.sin(lt * 2.0), bounce: 0.022 * e }); break;
+    case 'talk': Object.assign(P, { aR: [0.68, 0.36 + 0.15 * Math.sin(lt * 3.6)], eR: 0.65 + 0.16 * Math.sin(lt * 3.6), aL: [0.48, 0.26 - 0.09 * Math.sin(lt * 3.0)], eL: 0.55, wRx: 0.10 * Math.sin(lt * 3.6), twist: 0.05 * Math.sin(lt * 2.3), hy: 0.07 * Math.sin(lt * 2.0), bounce: 0.008 * Math.sin(lt * 2.2) }); break;
     default: Object.assign(P, { aR: [0, 0.12], aL: [0, 0.12], hz: 0.035 * Math.sin(lt * 1.6) });
   }
   return P;
@@ -693,7 +693,13 @@ function update(t) {
   let speechProg = 0;
   if (t >= tl.speech_start && t <= tl.speech_start + tl.speech_dur) {
     speechProg = clamp((t - tl.speech_start) / Math.max(0.1, tl.speech_dur));
-    env = (tl.env && tl.env[Math.floor((t - tl.speech_start) * TL.fps)]) || 0;
+    if (Array.isArray(tl.env) && tl.env.length) {
+      const fi = Math.floor((t - tl.speech_start) * TL.fps);
+      const w = [0.15, 0.20, 0.30, 0.20, 0.15];
+      for (let k = -2; k <= 2; k++) {
+        env += (tl.env[clamp(fi + k, 0, tl.env.length - 1)] || 0) * w[k + 2];
+      }
+    }
   }
   const activeVisemes = computeSpeechVisemes(sc.speech || '', speechProg, env);
 
