@@ -7,6 +7,8 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { buildCharacter, poseCharacter } from './js/character.js';
+import { createViz3DManager } from './js/viz3d.js';
 
 const W = 1080, H = 1920;
 const q = new URLSearchParams(location.search);
@@ -991,11 +993,12 @@ async function makeGLBCharacter(spec) {
 }
 
 for (const [key, spec] of Object.entries(charDefs)) {
-  const ch = makeCharacter(spec, seedIdx++);
+  const ch = buildCharacter(spec, seedIdx++, contactTex);
   scene.add(ch.root);
   cast[key] = ch;
 }
 const getActor = (who) => cast[who] || Object.values(cast)[0];
+const viz3d = createViz3DManager(scene);
 
 function poseGLB(ch, action, lt, x, y, z, ry, env = 0) {
   ch.root.position.set(x, y, z);
@@ -1253,7 +1256,7 @@ function update(t) {
   for (const m of weatherPool) m.visible = false;
   for (const ch of Object.values(cast)) {
     if (ch.isGLB) ch.root.position.set(999, -50, 0);
-    else pose(ch, { x: 999, y: -50, z: 0 }, t);
+    else poseCharacter(ch, { x: 999, y: -50, z: 0 }, t);
   }
 
   el('card').style.opacity = 0; el('mean').style.opacity = 0;
@@ -1407,18 +1410,23 @@ function update(t) {
         P = actionPose(a.action || 'talk', lt, isSpeaker ? env : 0, x0 + ax, az, a.ry || 0, a.expression || sc.expression || 'happy', hat, lookX);
       }
 
+      if (sc.viz_3d) {
+        if (sortedActors.length === 1 && (a.x || 0) === 0) P.x = x0 - 0.85;
+        else if (sortedActors.length > 1) P.x = x0 - 1.15 + sortedActors.indexOf(a) * 0.72;
+      }
       if (sc.prop === 'bed' && P.rx && P.rx < -1.0) { P.z = -1.65; P.y = 0.85; }
       if (sc.prop === 'park_bench' && P.sit) { P.y = 0.12; }
       if (setKey === 'stage') P.y += 0.5;
       if (setKey === 'ocean') P.y += 0.28;
       minActorX = Math.min(minActorX, ax);
       maxActorX = Math.max(maxActorX, ax);
-      pose(k, P, t);
+      poseCharacter(k, P, t);
   }
 
   const fxName = sc.fx || 'none';
   runFX((fxName === 'sparkles' || fxName === 'confetti' || fxName === 'hearts') ? 'none' : fxName, tl.start, t, x0, 0);
   runWeather(sc.weather || 'none', t, x0);
+  viz3d.update(sc, activeIdx, t, lt, x0);
 
   // Track active speaker for natural focus target
   let speakerX = 0;

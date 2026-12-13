@@ -221,8 +221,19 @@ Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
    - **Pattern Interrupt (<3.5 detik/adegan)**: 5–8 adegan mengalir cepat & padat (~9–15 kata per adegan, tanpa jeda kosong). Gunakan `overlay_type: "none"`, `"bubble"`, atau `infographic` di adegan cerita biar terasa seperti film kartun modern!
 2. "custom_objects": WAJIB isi 4–12 objek 3D (`box`, `cylinder`, `sphere`, `cone`, `torus`, `glow: true` untuk lampu/api) untuk membangun **landmark, bangunan, atau dekorasi khas** sesuai topik (misal: Villa Isola UPI, Monas, Masjid, Kafe, Ruang Kelas, Panggung Konser, Pasar, dll) di z = -4 sampai -10!
 3. "bg_prompt": deskripsi bahasa Inggris gaya 3D pastel clay / painted toon yang sangat spesifik dengan lokasi adegan (tanpa karakter/teks).
-4. "characters": gunakan karakter 3D artikulasi penuh bawaan (JANGAN pakai `"glb"`) dan buat tampilannya BERBEDA di setiap video! Variasikan `"gender"` (`"male"` | `"female"`), `"age"` (`"kid"` | `"teen"` | `"adult"`), `"outfit"` (`"casual"` | `"formal"` | `"sport"` | `"school"`), `"hair_style"` (`"short_parted"` | `"bob"` | `"ponytail"` | `"twin_buns"` | `"spiky"` | `"slick_back"`), `"shirt"` (hex), `"pants"` (hex), `"skin"` (hex), `"hair"` (hex), `"glasses"` (bool), `"beard"` (bool), `"hat"` (`"none"` | `"kopiah"` | `"hijab"` | `"cap"` | `"crown"`), dan `"hijab_color"` (hex jika hijab)!
-5. "prop": `piano`, `podium_mic`, `park_bench`, `dining_table`, `bed`, `prayer_mat`, `study_desk`, `campfire`, `rocket`, `gift_box`, `motorcycle`, `car`, `volcano`, `smartphone_giant`, `building`, `none`.
+4. "characters": gunakan karakter 3D artikulasi penuh bawaan (JANGAN pakai `"glb"`) dan buat tampilannya BERBEDA sesuai profesi & usia di setiap video! Variasikan `"gender"` (`"male"` | `"female"`), `"age"` (`"kid"` | `"teen"` | `"adult"` | `"elder"`), `"role"` (`"casual"` | `"school"` | `"teacher"` | `"doctor"` | `"scientist"` | `"engineer"` | `"formal_suit"` | `"sport"` | `"robe"`), `"hair_style"` (`"short_parted"` | `"bob"` | `"ponytail"` | `"wavy"` | `"twin_buns"` | `"bun"` | `"spiky"` | `"slick_back"`), `"shirt"` (hex), `"pants"` (hex), `"skin"` (hex), `"hair"` (hex), `"glasses"` (bool), `"beard"` (bool), `"hat"` (`"none"` | `"kopiah"` | `"hijab"` | `"cap"` | `"crown"` | `"astronaut"`), dan `"hijab_color"` (hex jika hijab)!
+5. "viz_3d" & "viz_3d_params": (WAJIB untuk materi sains/edukasi/teknologi/geologi/biologi/kimia/fisika/astronomi/data!) Visualisasi 3D interaktif langsung di dunia 3D (bukan sekadar kartu 2D). Pilih `"viz_3d"` dari:
+   - `"volcano_cutaway"` (gunung meletus, penampang dapur magma, lava, erupsi)
+   - `"chemistry_atom"` (struktur atom 3D, proton, neutron, elektron mengorbit)
+   - `"chemistry_reaction"` (tabung reaksi kimia 3D, cairan berubah warna, gelembung)
+   - `"biology_heart"` (jantung manusia 3D berdetak, pembuluh darah)
+   - `"biology_dna"` (heliks ganda DNA 3D berputar)
+   - `"tech_gears"` / `"tech_circuit"` (mekanisme roda gigi mesin / sirkuit teknologi)
+   - `"physics_wave"` (gelombang fisika & energi 3D)
+   - `"astronomy_solar"` (sistem tata surya & orbit planet 3D)
+   - `"chart_3d"` (grafik batang 3D animasi dengan `viz_3d_params: {{"items": [{{"label": "A", "value": 80, "unit": "%"}}]}}`)
+   Sertakan `"viz_3d_params": {{"label": "Keterangan singkat"}}`.
+6. "prop": `piano`, `podium_mic`, `park_bench`, `dining_table`, `bed`, `prayer_mat`, `study_desk`, `campfire`, `rocket`, `gift_box`, `motorcycle`, `car`, `volcano`, `smartphone_giant`, `building`, `none`.
 6. "prop_query": (OPSIONAL tapi SANGAT DIANJURKAN!) 1–2 kata bahasa Inggris untuk objek apa saja di dunia nyata (mesin akan otomatis mencocokkan ke **64 model 3D `.glb` Sloyd** seperti `Boy Character`, `Dinosaur`, `Robotic Wolf`, `Penguin Plush`, `Spiked Baseball Cap`, `Shop`, atau **200.000+ ilustrasi open-source Iconify** seperti `"hospital"`, `"airplane"`, `"pizza"`, `"money bag"`, `"police car"`, `"earth globe"`).
 7. "infographic": (WAJIB pakai di 2–4 adegan jika materi berisi data/fakta/edukasi/berita/perbandingan/langkah!) Objek JSON untuk infografis animasi bergerak:
    - `{{"type": "stat_counter", "title": "...", "tag": "FAKTA", "value": 85, "unit": "%", "percent": 85, "subtitle": "..."}}`
