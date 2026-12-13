@@ -221,7 +221,10 @@ Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
    - **Pattern Interrupt (<3.5 detik/adegan)**: 5–8 adegan mengalir cepat & padat (~9–15 kata per adegan, tanpa jeda kosong). Gunakan `overlay_type: "none"`, `"bubble"`, atau `infographic` di adegan cerita biar terasa seperti film kartun modern!
 2. "custom_objects": WAJIB isi 4–12 objek 3D (`box`, `cylinder`, `sphere`, `cone`, `torus`, `glow: true` untuk lampu/api) untuk membangun **landmark, bangunan, atau dekorasi khas** sesuai topik (misal: Villa Isola UPI, Monas, Masjid, Kafe, Ruang Kelas, Panggung Konser, Pasar, dll) di z = -4 sampai -10!
 3. "bg_prompt": deskripsi bahasa Inggris gaya 3D pastel clay / painted toon yang sangat spesifik dengan lokasi adegan (tanpa karakter/teks).
-4. "characters": WAJIB buat karakter yang UNIK dan BERBEDA di setiap video (jangan itu-itu saja!). Pilih `age`: `kid`|`teen`|`adult`|`elder`, `hair_style`: `short_parted`|`spiky`|`bob`|`ponytail`|`twin_buns`|`slick_back`|`bald`, `outfit`: `casual`|`hoodie`|`jacket`|`sport`|`formal_suit`|`robe`, `hat`: `none`|`kopiah`|`hijab`|`cap`|`astronaut`|`crown`, `glasses`, `beard`, warna kulit/rambut/baju bervariasi. Kamu juga BOLEH pakai model 3D `.glb` asli: `"glb": "RobotExpressive.glb"` / `"Xbot.glb"` / `"sloyd:0d5pz78p"` (Boy Character) / `"sloyd:q2acw69n"` (Robot) / `"sloyd:m6zy4dll"` (AlienWarrior) / `"sloyd:8hddbgna"` (Roblox)!
+4. "characters": WAJIB pakai model 3D `.glb` hasil download (JANGAN pakai karakter manual polos!) dan buat BERBEDA di setiap video! Pilih `"glb"` dari:
+   - Cowok: `"sloyd:0d5pz78p"` (Boy), `"sloyd:wyqwqeu0"` (Adventure), `"sloyd:98qwjwad"` (Action Hero), `"sloyd:30pk5rmo"` (Adventurer Boy), `"sloyd:6ei8w3ie"` (Chibi), `"sloyd:8hddbgna"` (Roblox), `"sloyd:q2acw69n"` (Robot)
+   - Cewek: `"sloyd:lw9oz2u1"` (Girl), `"sloyd:k81l5ayt"` (Princess), `"sloyd:yjd3gt8y"` (Onesie)
+   - WAJIB isi variasi `"build"` (`"normal"` | `"fat"` | `"chubby"` | `"slim"` | `"athletic"` | `"tall"`), `"shirt"` (hex), `"pants"` (hex), `"shoe"` (hex), `"hair"` (hex), dan `"gender"` (`"male"` | `"female"`)!
 5. "prop": `piano`, `podium_mic`, `park_bench`, `dining_table`, `bed`, `prayer_mat`, `study_desk`, `campfire`, `rocket`, `gift_box`, `motorcycle`, `car`, `volcano`, `smartphone_giant`, `building`, `none`.
 6. "prop_query": (OPSIONAL tapi SANGAT DIANJURKAN!) 1–2 kata bahasa Inggris untuk objek apa saja di dunia nyata (mesin akan otomatis mencocokkan ke **64 model 3D `.glb` Sloyd** seperti `Boy Character`, `Dinosaur`, `Robotic Wolf`, `Penguin Plush`, `Spiked Baseball Cap`, `Shop`, atau **200.000+ ilustrasi open-source Iconify** seperti `"hospital"`, `"airplane"`, `"pizza"`, `"money bag"`, `"police car"`, `"earth globe"`).
 7. "infographic": (WAJIB pakai di 2–4 adegan jika materi berisi data/fakta/edukasi/berita/perbandingan/langkah!) Objek JSON untuk infografis animasi bergerak:
@@ -293,9 +296,15 @@ Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
         cat_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sloyd_catalog.json")
         sloyd_cat = json.load(open(cat_path, encoding="utf-8")) if os.path.exists(cat_path) else []
         if sloyd_cat:
+            male_ids = ["0d5pz78p", "wyqwqeu0", "98qwjwad", "30pk5rmo", "6ei8w3ie", "8hddbgna", "q2acw69n"]
+            female_ids = ["lw9oz2u1", "k81l5ayt", "yjd3gt8y"]
             os.makedirs("models", exist_ok=True)
             for c_idx, (ck, cv) in enumerate((sb.get("characters") or {}).items()):
                 g = str(cv.get("glb") or "")
+                if not g:
+                    pool = female_ids if cv.get("gender") == "female" else male_ids
+                    pick = pool[(abs(hash(raw_input + ck)) + c_idx) % len(pool)]
+                    g = f"sloyd:{pick}"
                 if g.startswith("sloyd:"):
                     sid = g.split(":", 1)[1].strip()
                     entry = next((x for x in sloyd_cat if x["id"] == sid), sloyd_cat[abs(hash(raw_input + ck)) % len(sloyd_cat)])

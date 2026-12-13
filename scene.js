@@ -889,7 +889,6 @@ let seedIdx = 0;
 async function makeGLBCharacter(spec) {
   const gltf = await gltfLoader.loadAsync(spec.glb.startsWith('http') || spec.glb.startsWith('models/') ? spec.glb : `models/${spec.glb}`);
   const root = SkeletonUtils.clone(gltf.scene);
-  root.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; } });
   const mixer = new THREE.AnimationMixer(root);
   const clips = {};
   for (const c of (gltf.animations || [])) clips[c.name.toLowerCase()] = c;
@@ -898,14 +897,70 @@ async function makeGLBCharacter(spec) {
   if (firstClip) { mixer.clipAction(firstClip).play(); mixer.setTime(0); }
   root.updateMatrixWorld(true);
   const box3 = new THREE.Box3().setFromObject(root);
-  const h = Math.max(0.1, box3.max.y - box3.min.y);
+  const minY = box3.min.y;
+  const h = Math.max(0.1, box3.max.y - minY);
+
+  // Per-zone color customization (shoes, pants, shirt, hair) on any GLB mesh!
+  const cShoe = spec.shoe ? new THREE.Color(spec.shoe) : null;
+  const cPants = spec.pants ? new THREE.Color(spec.pants) : null;
+  const cShirt = spec.shirt ? new THREE.Color(spec.shirt) : null;
+  const cHair = spec.hair ? new THREE.Color(spec.hair) : null;
+  let matIdx = 0;
+  root.traverse(m => {
+    if (m.isMesh) {
+      m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false;
+      if (m.material) {
+        m.material = m.material.clone();
+        const uMin = minY, uSpan = h;
+        const mId = matIdx++;
+        m.material.customProgramCacheKey = () => `glb_tint_${mId}_${spec.shirt || ''}_${spec.pants || ''}_${spec.shoe || ''}_${spec.hair || ''}`;
+        m.material.onBeforeCompile = shader => {
+          shader.uniforms.uMinY = { value: uMin };
+          shader.uniforms.uSpanY = { value: uSpan };
+          shader.uniforms.uShoe = { value: cShoe || new THREE.Color(1, 1, 1) };
+          shader.uniforms.uPants = { value: cPants || new THREE.Color(1, 1, 1) };
+          shader.uniforms.uShirt = { value: cShirt || new THREE.Color(1, 1, 1) };
+          shader.uniforms.uHair = { value: cHair || new THREE.Color(1, 1, 1) };
+          shader.uniforms.uHasShoe = { value: cShoe ? 0.58 : 0.0 };
+          shader.uniforms.uHasPants = { value: cPants ? 0.58 : 0.0 };
+          shader.uniforms.uHasShirt = { value: cShirt ? 0.58 : 0.0 };
+          shader.uniforms.uHasHair = { value: cHair ? 0.52 : 0.0 };
+          shader.vertexShader = 'varying float vNormH;\nuniform float uMinY, uSpanY;\n' +
+            shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvNormH = clamp((position.y - uMinY) / uSpanY, 0.0, 1.0);');
+          shader.fragmentShader = 'varying float vNormH;\nuniform vec3 uShoe, uPants, uShirt, uHair;\nuniform float uHasShoe, uHasPants, uHasShirt, uHasHair;\n' +
+            shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+              float isSkin = smoothstep(0.05, 0.16, diffuseColor.r - diffuseColor.b) * smoothstep(0.35, 0.55, diffuseColor.r);
+              float nonSkin = 1.0 - isSkin * 0.92;
+              float wShoe = (1.0 - smoothstep(0.08, 0.13, vNormH)) * uHasShoe;
+              float wPants = smoothstep(0.09, 0.14, vNormH) * (1.0 - smoothstep(0.41, 0.46, vNormH)) * uHasPants * nonSkin;
+              float wShirt = smoothstep(0.42, 0.47, vNormH) * (1.0 - smoothstep(0.64, 0.69, vNormH)) * uHasShirt * nonSkin;
+              float wHair = smoothstep(0.84, 0.89, vNormH) * uHasHair * nonSkin;
+              vec3 tgt = diffuseColor.rgb;
+              tgt = mix(tgt, uShoe * (0.45 + 0.75 * dot(diffuseColor.rgb, vec3(0.33))), wShoe);
+              tgt = mix(tgt, uPants * (0.45 + 0.75 * dot(diffuseColor.rgb, vec3(0.33))), wPants);
+              tgt = mix(tgt, uShirt * (0.45 + 0.75 * dot(diffuseColor.rgb, vec3(0.33))), wShirt);
+              tgt = mix(tgt, uHair * (0.45 + 0.75 * dot(diffuseColor.rgb, vec3(0.33))), wHair);
+              diffuseColor.rgb = tgt;
+            `);
+        };
+      }
+    }
+  });
+
   const normScale = 2.25 / h;
-  const yOffset = -box3.min.y * normScale;
+  const bld = (spec.build || 'normal').toLowerCase();
+  let sx = 1.0, sy = 1.0, sz = 1.0;
+  if (bld === 'fat' || bld === 'chubby' || bld === 'gendut') { sx = 1.30; sy = 0.96; sz = 1.26; }
+  else if (bld === 'slim' || bld === 'kurus') { sx = 0.85; sy = 1.04; sz = 0.88; }
+  else if (bld === 'tall' || bld === 'tinggi') { sx = 0.96; sy = 1.12; sz = 0.96; }
+  else if (bld === 'athletic') { sx = 1.10; sy = 1.03; sz = 1.04; }
+
+  const yOffset = -minY * normScale * sy;
   const wrap = new THREE.Group();
-  root.scale.setScalar(normScale);
+  root.scale.set(normScale * sx, normScale * sy, normScale * sz);
   root.position.y = yOffset;
   wrap.add(root);
-  const cShadow = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.2), new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, depthWrite: false }));
+  const cShadow = new THREE.Mesh(new THREE.PlaneGeometry(1.25 * sx, 1.25 * sz), new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, depthWrite: false }));
   cShadow.rotation.x = -Math.PI / 2; cShadow.position.y = 0.02; wrap.add(cShadow);
   return { isGLB: true, root: wrap, model: root, mixer, clips, normScale, activeClipName: null };
 }
