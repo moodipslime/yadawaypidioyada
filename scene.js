@@ -1476,6 +1476,8 @@ function update(t) {
     }
   }
   el('badge').style.opacity = 1;
+  const pf = el('progfill');
+  if (pf) pf.style.width = (clamp(t / Math.max(0.1, TL.total)) * 100).toFixed(2) + '%';
 
   // Dynamic TikTok-style word-by-word subtitle
   const subEl = el('subtitle'), subTxt = el('subtxt');
