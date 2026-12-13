@@ -15,6 +15,10 @@ on:
         required: true
         type: string
         default: "id_uz"
+      video_style:
+        required: false
+        type: string
+        default: "auto"
       prompt_text:
         required: true
         type: string
@@ -61,6 +65,7 @@ jobs:
           PROMPT_TEXT: ${{ inputs.prompt_text }}
           SOURCE_TYPE: ${{ inputs.source_type }}
           LANGUAGE_MODE: ${{ inputs.language_mode }}
+          VIDEO_STYLE: ${{ inputs.video_style }}
         run: python3 generate_storyboard.py
 
       - name: Generate Voiceover & Lip-Sync Timeline
