@@ -76,52 +76,6 @@ def gen_bg_pollinations(prompt, out_path):
             pass
     return False
 
-def crop_panel_9x16(src_path, box_pct, out_path, fallback_idx=0, total_scenes=1):
-    from PIL import Image, ImageFilter
-    img = Image.open(src_path).convert("RGB")
-    W, H = img.size
-    if isinstance(box_pct, (list, tuple)) and len(box_pct) == 4:
-        x1, y1, x2, y2 = [float(v) for v in box_pct]
-    else:
-        cols = 5 if total_scenes >= 8 else (3 if total_scenes >= 5 else max(1, total_scenes))
-        rows = max(1, (total_scenes + cols - 1) // cols)
-        r, c = divmod(fallback_idx, cols)
-        x1, x2 = (c / cols) * 100.0, ((c + 1) / cols) * 100.0
-        y1, y2 = (r / rows) * 100.0, ((r + 1) / rows) * 100.0
-
-    # Trim 1.2% inner margin to strip white/black grid lines
-    pw, ph = max(1.0, x2 - x1), max(1.0, y2 - y1)
-    mx, my = pw * 0.015, ph * 0.015
-    left = max(0, int((x1 + mx) / 100.0 * W))
-    top = max(0, int((y1 + my) / 100.0 * H))
-    right = min(W, int((x2 - mx) / 100.0 * W))
-    bottom = min(H, int((y2 - my) / 100.0 * H))
-    if right <= left + 10 or bottom <= top + 10:
-        left, top, right, bottom = 0, 0, W, H
-    crop = img.crop((left, top, right, bottom))
-
-    # Fit cleanly to 720x1280 (9:16) with blurred edge fill if aspect ratio differs
-    TW, TH = 720, 1280
-    cw, ch = crop.size
-    if abs((cw / ch) - (TW / TH)) < 0.18:
-        scale = max(TW / cw, TH / ch)
-        resized = crop.resize((int(cw * scale), int(ch * scale)), Image.LANCZOS)
-        ox = (resized.width - TW) // 2
-        oy = (resized.height - TH) // 2
-        final_img = resized.crop((ox, oy, ox + TW, oy + TH))
-    else:
-        bg_scale = max(TW / cw, TH / ch)
-        bg = crop.resize((int(cw * bg_scale), int(ch * bg_scale)), Image.BILINEAR)
-        ox, oy = (bg.width - TW) // 2, (bg.height - TH) // 2
-        bg = bg.crop((ox, oy, ox + TW, oy + TH)).filter(ImageFilter.GaussianBlur(18))
-        fg_scale = min(TW / cw, TH / ch)
-        fg = crop.resize((int(cw * fg_scale), int(ch * fg_scale)), Image.LANCZOS)
-        bg.paste(fg, ((TW - fg.width) // 2, (TH - fg.height) // 2))
-        final_img = bg
-
-    final_img.save(out_path, "JPEG", quality=92)
-    return True
-
 def main():
     api_keys = get_api_keys()
     if not api_keys:
@@ -131,43 +85,6 @@ def main():
     raw_input = os.environ.get("PROMPT_TEXT", "").strip()
     source_type = os.environ.get("SOURCE_TYPE", "prompt").strip()
     lang_mode = os.environ.get("LANGUAGE_MODE", "id_only").strip()
-    sb_image_url = os.environ.get("STORYBOARD_IMAGE_URL", "").strip()
-    sb_mode = os.environ.get("STORYBOARD_MODE", "3d_recreate").strip()
-
-    sb_ref_path = None
-    sb_ref_b64 = None
-    sb_ref_mime = "image/jpeg"
-    if sb_image_url:
-        import io, subprocess
-        from PIL import Image
-        img_bytes = b""
-        for attempt in range(2):
-            try:
-                if attempt == 0:
-                    req = urllib.request.Request(sb_image_url, headers={
-                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-                        "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
-                    })
-                    with urllib.request.urlopen(req, timeout=30) as resp:
-                        img_bytes = resp.read()
-                else:
-                    img_bytes = subprocess.check_output(["curl", "-sSL", "-A", "curl/8.5.0", sb_image_url], timeout=30)
-                im = Image.open(io.BytesIO(img_bytes)).convert("RGB")
-                sb_ref_path = "storyboard_ref.img"
-                with open(sb_ref_path, "wb") as f:
-                    f.write(img_bytes)
-                # Re-encode clean JPEG (max 1600px) for Gemini Vision to avoid C2PA/huge-PNG 400 errors
-                im_gem = im.copy()
-                im_gem.thumbnail((1600, 1600), Image.LANCZOS)
-                buf = io.BytesIO()
-                im_gem.save(buf, "JPEG", quality=90)
-                sb_ref_b64 = base64.b64encode(buf.getvalue()).decode("ascii")
-                print(f"Downloaded valid storyboard image ({len(img_bytes)} bytes -> {im.size[0]}x{im.size[1]}, mode={sb_mode})")
-                break
-            except Exception as e:
-                print(f"Download/decode attempt {attempt+1} failed ({len(img_bytes)} bytes):", e)
-                sb_ref_path = None
-                sb_ref_b64 = None
 
     content = raw_input
     if source_type == "article" and re.match(r"^https?://", raw_input, re.I):
@@ -254,19 +171,7 @@ Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
 8. "camera", "transition", "time_of_day", & "weather": WAJIB berubah mengikuti emosi cerita (misal pembukaan `day`/`morning` -> eskalasi `golden_hour` -> klimaks/penjelasan `night`/`dramatic`)! Pilih `"camera"` dari: `establishing_wide`, `zoom_in`, `zoom_out`, `orbit_left`, `orbit_right`, `orbit_360`, `top_down`, `piano_overhead`, `over_the_shoulder`, `macro_hands`, `low_angle`, `high_angle`, `dolly_zoom`, `dutch_dramatic`, `closeup`, `pan_left`, `pan_right`, `medium` (dan isi `"cam_from"`, `"cam_to"`, `"fov_from"`, `"fov_to"` untuk kamera *gliding* yang sinematik!). Pilih `"transition"` dari: `match_cut`, `whip`, `dip_black`, `flash`. Pilih `"weather"` dari: `none`, `rainy` (musim hujan), `dry` (musim kemarau), `spring` (musim semi kelopak bunga), `snow` (musim salju).
 9. "voice": Narator/Indo: "{v_id}", Target A: "{v_a}", Target B: "{v_b}". Mode bahasa: {lang_mode}."""
 
-    if sb_ref_b64:
-        system_prompt += f"""
-
-INSTRUKSI KHUSUS GAMBAR STORYBOARD TERLAMPIR (WAJIB DIPATUHI):
-User melampirkan 1 gambar storyboard yang berisi beberapa panel/adegan bernomor atau berurutan!
-1. BACA setiap panel secara berurutan (1, 2, 3...) dari kiri ke kanan, atas ke bawah. Buat jumlah `scenes` PERSIS sesuai jumlah panel yang ada di gambar (misal jika ada 10 panel, buat 10 scenes!).
-2. Di setiap scene, WAJIB tambahkan `"panel_box": [x1_pct, y1_pct, x2_pct, y2_pct]` (persentase 0 sampai 100 posisi kotak panel tersebut pada gambar, misal panel kiri atas dari 5 kolom x 2 baris adalah `[0, 0, 20, 50]`).
-3. Ekstrak desain karakter (warna baju/hoodie/seragam, rambut, aksesoris/topi) dan latar dari gambar tersebut ke `characters` dan `bg_prompt` (latar bersih tanpa karakter jika mode 3d_recreate).
-4. Gabungkan kejadian di setiap panel dengan MATERI INPUT user menjadi `speech` narasi/dialog yang hidup, mengalir, dan nyambung antar panel!"""
-
     parts = [{"text": system_prompt + "\n\nMATERI INPUT:\n" + content}]
-    if sb_ref_b64:
-        parts.append({"inlineData": {"mimeType": sb_ref_mime, "data": sb_ref_b64}})
 
     payload = json.dumps({
         "contents": [{"parts": parts}],
@@ -314,25 +219,16 @@ User melampirkan 1 gambar storyboard yang berisi beberapa panel/adegan bernomor 
     raw_json = re.sub(r"^```json\s*|\s*```$", "", raw_json, flags=re.M)
     sb = json.loads(raw_json)
 
-    # Crop storyboard panels directly OR generate clean 3D-styled background images per scene
-    scenes_list = sb.get("scenes", [])
-    n_scenes = len(scenes_list)
-    for idx, sc in enumerate(scenes_list):
-        if sb_ref_path and sb_mode == "panel_direct":
-            out_file = f"panel_s{idx}.jpg"
-            crop_panel_9x16(sb_ref_path, sc.get("panel_box"), out_file, idx, n_scenes)
-            sc["bg_image"] = out_file
-            sc["panel_direct"] = True
-            print(f"Scene {idx} cropped storyboard panel -> {out_file}")
-        else:
-            bp = (sc.get("bg_prompt") or "").strip()
-            if bp:
-                out_file = f"bg_s{idx}.jpg"
-                ok = gen_bg_gemini(bp, api_keys, out_file)
-                if not ok:
-                    ok = gen_bg_pollinations(bp, out_file)
-                sc["bg_image"] = out_file if ok else ""
-                print(f"Scene {idx} bg_image:", sc["bg_image"] or f"fallback:{sc.get('set')}")
+    # Generate clean 3D-styled background images per scene
+    for idx, sc in enumerate(sb.get("scenes", [])):
+        bp = (sc.get("bg_prompt") or "").strip()
+        if bp:
+            out_file = f"bg_s{idx}.jpg"
+            ok = gen_bg_gemini(bp, api_keys, out_file)
+            if not ok:
+                ok = gen_bg_pollinations(bp, out_file)
+            sc["bg_image"] = out_file if ok else ""
+            print(f"Scene {idx} bg_image:", sc["bg_image"] or f"fallback:{sc.get('set')}")
 
     with open("storyboard.json", "w", encoding="utf-8") as f:
         json.dump(sb, f, ensure_ascii=False, indent=2)

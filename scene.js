@@ -1104,27 +1104,26 @@ function update(t) {
   const sc = SB.scenes[activeIdx];
   const setKey = SX[sc.set] !== undefined ? sc.set : 'studio';
   const customTex = sc.bg_image ? bgTexMap[sc.bg_image] : null;
-  const isPanelDirect = !!(sc.panel_direct && customTex);
   const x0 = SX[setKey];
 
   if (customTex) {
     bgBackdropGroup.visible = true; bgBackdropGroup.position.x = x0;
     bgPlane.material.map = customTex; bgPlane.material.needsUpdate = true;
-    bgPlane.position.set(0, isPanelDirect ? 1.7 : 4.2, -9.5);
-    shadowFloor.visible = !isPanelDirect;
+    bgPlane.position.set(0, 4.2, -9.5);
+    shadowFloor.visible = true;
   } else {
     bgBackdropGroup.visible = false; sets[setKey].visible = true;
     shadowFloor.visible = true;
   }
 
-  customObjectsGroup.visible = !isPanelDirect;
+  customObjectsGroup.visible = true;
   if (activeIdx !== lastCustomSceneIdx) {
     lastCustomSceneIdx = activeIdx;
-    if (!isPanelDirect) buildCustomObjects(sc.custom_objects, x0);
+    buildCustomObjects(sc.custom_objects, x0);
   }
 
-  const hasPianoAction = !isPanelDirect && (sc.actors || []).some(a => a.action === 'play_piano' || (a.beats || []).some(b => b.action === 'play_piano'));
-  const activeProp = !isPanelDirect && (sc.prop && propModels[sc.prop]) ? sc.prop : (hasPianoAction ? 'piano' : null);
+  const hasPianoAction = (sc.actors || []).some(a => a.action === 'play_piano' || (a.beats || []).some(b => b.action === 'play_piano'));
+  const activeProp = (sc.prop && propModels[sc.prop]) ? sc.prop : (hasPianoAction ? 'piano' : null);
   if (activeProp) {
     const pm = propModels[activeProp]; pm.visible = true;
     const defZ = activeProp === 'bed' ? -1.75 : (activeProp === 'dining_table' ? 0.55 : (activeProp === 'piano' ? 0.55 : (activeProp === 'park_bench' ? -0.65 : (activeProp === 'podium_mic' ? 0.7 : (activeProp === 'study_desk' ? 0.6 : 0.45)))));
@@ -1171,8 +1170,7 @@ function update(t) {
   }
 
   let minActorX = 0, maxActorX = 0;
-  if (!isPanelDirect) {
-    for (const a of sortedActors) {
+  for (const a of sortedActors) {
       const k = getActor(a.who);
       const isSpeaker = (a.who === (sc.speaker || rawActors[0].who));
       const lookX = sortedActors.length > 1 ? ((a.x || 0) < 0 ? 0.015 : -0.015) : undefined;
@@ -1228,7 +1226,6 @@ function update(t) {
       minActorX = Math.min(minActorX, ax);
       maxActorX = Math.max(maxActorX, ax);
       pose(k, P, t);
-    }
   }
 
   runFX(sc.fx || 'none', tl.start, t, x0, 0);
@@ -1245,16 +1242,7 @@ function update(t) {
   let fov = 36, focusY = 1.48, focusZ = 0, roll = sc.roll || 0, freeCam = false;
   let camX = x0, camY = 1.7, camZ = 9.0;
 
-  if (isPanelDirect) {
-    const u = eio(p);
-    freeCam = true;
-    camX = x0 + 0.15 * Math.sin(p * Math.PI);
-    camY = 1.7;
-    camZ = lerp(22.0, 19.6, u);
-    fov = lerp(44, 39, u);
-    focusY = 1.7;
-    focusZ = -9.5;
-  } else if (Array.isArray(sc.cam_from) && Array.isArray(sc.cam_to)) {
+  if (Array.isArray(sc.cam_from) && Array.isArray(sc.cam_to)) {
     // Ease-out gliding burst: crisp initial move decaying into a smooth cinematic hold (STYLE_BIBLE)
     const u = 1 - Math.pow(1 - clamp(p), 2.35);
     camX = x0 + lerp(sc.cam_from[0], sc.cam_to[0], u);
@@ -1479,7 +1467,7 @@ function update(t) {
 
   gradePass.uniforms.uSeed.value = Math.floor(t * 30) * 0.137;
   gradePass.uniforms.uGolden.value = (tod === 'golden_hour' || tod === 'dramatic') ? 1.0 : 0.0;
-  gradePass.uniforms.uPanelDirect.value = isPanelDirect ? 1.0 : 0.0;
+  gradePass.uniforms.uPanelDirect.value = 0.0;
 }
 
 window.renderAt = t => { update(t); composer.render(); return true; };

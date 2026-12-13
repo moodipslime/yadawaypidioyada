@@ -18,14 +18,6 @@ on:
       prompt_text:
         required: true
         type: string
-      storyboard_image_url:
-        required: false
-        type: string
-        default: ""
-      storyboard_mode:
-        required: false
-        type: string
-        default: "3d_recreate"
       callback_base_url:
         required: true
         type: string
@@ -69,8 +61,6 @@ jobs:
           PROMPT_TEXT: ${{ inputs.prompt_text }}
           SOURCE_TYPE: ${{ inputs.source_type }}
           LANGUAGE_MODE: ${{ inputs.language_mode }}
-          STORYBOARD_IMAGE_URL: ${{ inputs.storyboard_image_url }}
-          STORYBOARD_MODE: ${{ inputs.storyboard_mode }}
         run: python3 generate_storyboard.py
 
       - name: Generate Voiceover & Lip-Sync Timeline
