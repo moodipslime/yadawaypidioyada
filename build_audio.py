@@ -113,7 +113,11 @@ for idx, sc in enumerate(sb.get("scenes", [])):
     voice = sc.get("voice") or "id-ID-GadisNeural"
     speech = (sc.get("speech") or "...").strip()
     sp = sc.get("speaker", "girl")
-    gender = cast_defs.get(sp, {}).get("gender", "male" if "Ardi" in voice or "Guy" in voice or "Sardor" in voice or "boy" in sp else "female")
+    gender = sc.get("voice_gender") or cast_defs.get(sp, {}).get("gender", "male" if "Ardi" in voice or "Guy" in voice or "Sardor" in voice or "boy" in sp else "female")
+    if gender == "male" and voice == "id-ID-GadisNeural":
+        voice = "id-ID-ArdiNeural"
+    elif gender == "female" and voice == "id-ID-ArdiNeural":
+        voice = "id-ID-GadisNeural"
     expr = sc.get("expression", "happy")
     style_map = {
         "excited": "bersemangat, ceria, dan penuh energi",

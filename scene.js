@@ -1175,6 +1175,9 @@ function update(t) {
   el('card').style.opacity = 0; el('mean').style.opacity = 0;
   el('bubble').style.opacity = 0; el('title').style.opacity = 0;
   el('infographic').style.opacity = 0;
+  el('socialOv').style.opacity = 0;
+  el('keywordPop').style.opacity = 0;
+  el('splitBanner').style.opacity = 0;
 
   let activeIdx = TL.scenes.length - 1;
   for (let i = 0; i < TL.scenes.length; i++) {
@@ -1413,6 +1416,12 @@ function update(t) {
     camX += 0.045 * Math.sin(t * 1.7);
     camY += 0.03 * Math.cos(t * 2.1);
   }
+  if (sc.shake && lt < 0.65) {
+    const shAmt = Math.exp(-lt * 6.5) * 0.22;
+    camX += Math.sin(lt * 52) * shAmt;
+    camY += Math.cos(lt * 47) * shAmt * 0.75;
+    roll += Math.sin(lt * 40) * shAmt * 0.14;
+  }
 
   if (Math.abs(camera.fov - fov) > 0.05) {
     camera.fov = fov;
@@ -1474,6 +1483,33 @@ function update(t) {
       infEl.innerHTML = `<div class="info-card"><div class="info-head"><div class="info-title">${esc(inf.title || '')}</div>${tag}</div>${body}</div>`;
       popShow(infEl, tl.start + 0.08, tl.end - 0.08, t);
     }
+  }
+  if (sc.social_overlay && typeof sc.social_overlay === 'object') {
+    const so = sc.social_overlay;
+    const soEl = el('socialOv');
+    const esc = s => String(s || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    if (so.type === 'breaking_news') {
+      soEl.innerHTML = `<div class="bn-box"><div class="bn-tag">BREAKING NEWS</div><div class="bn-txt">${esc(so.text)}</div></div>`;
+    } else if (so.type === 'chat_wa') {
+      soEl.innerHTML = `<div class="wa-box"><div class="wa-who">${esc(so.author || 'Pesan Masuk')}</div><div class="wa-txt">${esc(so.text)}</div></div>`;
+    } else {
+      soEl.innerHTML = `<div class="cmt-box"><div class="cmt-who">@${esc(so.author || 'netizen')}</div><div class="cmt-txt">${esc(so.text)}</div></div>`;
+    }
+    popShow(soEl, tl.start + 0.08, tl.end - 0.08, t);
+  }
+  if (sc.keyword_pop) {
+    const kwEl = el('keywordPop');
+    const esc = s => String(s || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    kwEl.innerHTML = `<div class="kw-txt">${esc(sc.keyword_pop)}</div>`;
+    popShow(kwEl, tl.start + 0.15, Math.min(tl.end - 0.1, tl.start + 1.05), t);
+  }
+  if (sc.split_screen && typeof sc.split_screen === 'object') {
+    const sp = sc.split_screen;
+    el('spTop').textContent = sp.top_label || 'SEBELUM';
+    el('spTop').style.background = sp.top_color || '#ef4444';
+    el('spBot').textContent = sp.bottom_label || 'SESUDAH';
+    el('spBot').style.background = sp.bottom_color || '#10b981';
+    el('splitBanner').style.opacity = clamp(lt / 0.15) * clamp((tl.end - t) / 0.15);
   }
   el('badge').style.opacity = 1;
   const pf = el('progfill');
@@ -1548,6 +1584,10 @@ function update(t) {
     sun.intensity *= 0.62; sun.color.set('#cbd5e1');
     hemi.intensity = 0.55; hemi.color.set('#94a3b8');
     cloudMat.color.set(tod === 'night' ? '#1e293b' : '#475569');
+    if (sc.lightning || tod === 'night' || tod === 'dramatic') {
+      const bolt = ((t * 1.3) % 2.9) < 0.09 ? 1.0 : 0.0;
+      if (bolt > 0) { sun.intensity = 4.2; sun.color.set('#e0f2fe'); hemi.intensity = 1.4; bg = '#94a3b8'; }
+    }
   } else if (wth === 'dry' || wth === 'kemarau') {
     if (!sc.bg_color && tod === 'day') bg = '#fde68a';
     sun.intensity = Math.max(sun.intensity, 2.15); sun.color.set('#fff0b8');

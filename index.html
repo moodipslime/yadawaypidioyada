@@ -59,6 +59,21 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
 .info-stxt{font-size:29px;color:#f1f5f9;line-height:1.2}
 #progbar{position:absolute;top:0;left:0;width:1080px;height:10px;background:rgba(255,255,255,0.14);z-index:50;pointer-events:none}
 #progfill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#a855f7,#fde047);box-shadow:0 0 14px rgba(56,189,248,0.85)}
+#keywordPop{top:620px;z-index:35;pointer-events:none}
+.kw-txt{display:inline-block;font-size:96px;line-height:1.05;color:#fde047;-webkit-text-stroke:16px #0f172a;paint-order:stroke fill;text-shadow:0 12px 24px rgba(0,0,0,0.65);text-transform:uppercase;letter-spacing:1px}
+#socialOv{top:205px;z-index:30;pointer-events:none}
+.bn-box{display:inline-block;width:940px;background:linear-gradient(90deg,#dc2626,#991b1b);border:4px solid #fff;border-radius:22px;overflow:hidden;box-shadow:0 16px 36px rgba(0,0,0,0.45);text-align:left}
+.bn-tag{background:#fde047;color:#0f172a;font-size:26px;padding:6px 20px;letter-spacing:1.5px;display:inline-block}
+.bn-txt{padding:14px 24px 18px;font-size:38px;color:#fff;line-height:1.2}
+.wa-box{display:inline-block;max-width:860px;background:#dcfce7;border:4px solid #16a34a;border-radius:28px 28px 28px 6px;padding:18px 28px;box-shadow:0 14px 32px rgba(0,0,0,0.35);text-align:left}
+.wa-who{font-size:26px;color:#15803d;margin-bottom:4px}
+.wa-txt{font-size:36px;color:#0f172a;line-height:1.25}
+.cmt-box{display:inline-block;max-width:840px;background:rgba(255,255,255,0.96);border-radius:26px;padding:16px 26px;box-shadow:0 14px 32px rgba(0,0,0,0.38);text-align:left;border-left:10px solid #ec4899}
+.cmt-who{font-size:25px;color:#64748b;margin-bottom:4px}
+.cmt-txt{font-size:34px;color:#0f172a;line-height:1.22}
+#splitBanner{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:20}
+.sp-line{position:absolute;top:50%;left:0;width:1080px;height:8px;background:#fff;box-shadow:0 0 18px rgba(0,0,0,0.6);transform:translateY(-50%)}
+.sp-lbl{position:absolute;left:54px;padding:10px 26px;border-radius:16px;font-size:34px;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,0.4)}
 </style>
 </head>
 <body>
@@ -66,11 +81,14 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
   <div id="progbar"><div id="progfill"></div></div>
   <canvas id="c"></canvas>
   <div id="vignette"></div>
+  <div id="splitBanner"><div class="sp-line"></div><div id="spTop" class="sp-lbl" style="top:175px"></div><div id="spBot" class="sp-lbl" style="top:990px"></div></div>
   <div id="badge" class="abs"><span>Video 3D Edukasi</span></div>
   <div id="title" class="abs sticker"></div>
   <div id="card" class="abs"><div class="cardbox"><div id="latin"></div><div id="cyr"></div></div></div>
   <div id="mean" class="abs"><span></span></div>
   <div id="bubble" class="abs"><div class="bub"><div id="bub1"></div><div id="bub2"></div></div></div>
+  <div id="socialOv" class="abs"></div>
+  <div id="keywordPop" class="abs"></div>
   <div id="infographic" class="abs"></div>
   <div id="subtitle" class="abs"><div class="subbox"><div class="subtxt" id="subtxt"></div></div></div>
   <div id="flash"></div>
