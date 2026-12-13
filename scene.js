@@ -626,9 +626,38 @@ async function init() {
       setText('mean', cardMean);
     }
 
-    const hasSub = !!(sc.subtitle || sc.speech);
+    const fullSub = String(sc.subtitle || sc.speech || '').trim();
+    const hasSub = !!fullSub;
     showEl('subtitle', hasSub);
-    if (hasSub) setText('subtxt', sc.subtitle || sc.speech);
+    if (hasSub) {
+      const words = fullSub.split(/\s+/).filter(Boolean);
+      let chunkTxt = fullSub;
+      if (words.length > 6) {
+        const chunks = [];
+        let cur = [];
+        for (const w of words) {
+          cur.push(w);
+          const hitPunct = /[,.;:!?]$/.test(w) && cur.length >= 3;
+          if (cur.length >= 5 || hitPunct) {
+            chunks.push(cur.join(' '));
+            cur = [];
+          }
+        }
+        if (cur.length) chunks.push(cur.join(' '));
+        const totalChars = chunks.reduce((s, c) => s + c.length, 0) || 1;
+        const targetChar = clamp(speechProg, 0, 0.999) * totalChars;
+        let acc = 0;
+        chunkTxt = chunks[chunks.length - 1];
+        for (const c of chunks) {
+          acc += c.length;
+          if (targetChar <= acc) {
+            chunkTxt = c;
+            break;
+          }
+        }
+      }
+      setText('subtxt', chunkTxt);
+    }
 
     showEl('bubble', !!(sc.bubble && (sc.bubble.top || sc.bubble.bot)));
     if (sc.bubble) {
