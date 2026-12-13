@@ -99,7 +99,10 @@ jobs:
           path: output.mp4
           retention-days: 7
 
-      - name: Upload MP4 to Dewaweb Hosting
+      - name: Upload MP4 to Dewaweb Hosting (HTTP + FTPS Fallback)
+        env:
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
         run: |
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 output.mp4)
           TITLE=$(python3 -c "import json; print(json.load(open('storyboard.json')).get('title','Video 2D'))")
@@ -111,9 +114,19 @@ jobs:
             -F "title=$TITLE" \
             -F "duration_sec=$DUR" \
             -F "storyboard_json=$SB" \
-            -F "video=@output.mp4")
-          echo "Upload response: ${RESP:0:400}"
-          echo "$RESP" | grep -q '"ok":true' || { echo "Upload ditolak WAF/WebShield Dewaweb! Video tetap bisa didownload di GitHub Actions Artifacts (video-${{ inputs.job_uid }})."; exit 1; }
+            -F "video=@output.mp4" || true)
+          echo "HTTP upload response: ${RESP:0:300}"
+          if echo "$RESP" | grep -q '"ok":true'; then
+            echo "HTTP upload succeeded!"
+          elif [ -n "$FTP_USER" ] && [ -n "$FTP_PASS" ]; then
+            echo "HTTP upload blocked by WebShield, falling back to FTPS..."
+            curl -f -sS --ftp-ssl -k -T output.mp4 -u "$FTP_USER:$FTP_PASS" \
+              "ftp://ftp.conductingtrainer.com/videos/${{ inputs.job_uid }}.mp4"
+            echo "FTPS upload succeeded!"
+          else
+            echo "Upload failed and FTP secrets not configured!"
+            exit 1
+          fi
 
       - name: Notify Dewaweb if failed
         if: failure()
