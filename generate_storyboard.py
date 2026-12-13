@@ -222,8 +222,9 @@ Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
 2. "custom_objects": WAJIB isi 4–12 objek 3D (`box`, `cylinder`, `sphere`, `cone`, `torus`, `glow: true` untuk lampu/api) untuk membangun **landmark, bangunan, atau dekorasi khas** sesuai topik (misal: Villa Isola UPI, Monas, Masjid, Kafe, Ruang Kelas, Panggung Konser, Pasar, dll) di z = -4 sampai -10!
 3. "bg_prompt": deskripsi bahasa Inggris gaya 3D pastel clay / painted toon yang sangat spesifik dengan lokasi adegan (tanpa karakter/teks).
 4. "characters": WAJIB pakai model 3D `.glb` hasil download (JANGAN pakai karakter manual polos!) dan buat BERBEDA di setiap video! Pilih `"glb"` dari:
-   - Cowok: `"sloyd:0d5pz78p"` (Boy), `"sloyd:wyqwqeu0"` (Adventure), `"sloyd:98qwjwad"` (Action Hero), `"sloyd:30pk5rmo"` (Adventurer Boy), `"sloyd:6ei8w3ie"` (Chibi), `"sloyd:8hddbgna"` (Roblox), `"sloyd:q2acw69n"` (Robot)
-   - Cewek: `"sloyd:lw9oz2u1"` (Girl), `"sloyd:k81l5ayt"` (Princess), `"sloyd:yjd3gt8y"` (Onesie)
+   - Animasi tulang penuh (skeletal rigged): `"Soldier.glb"`, `"Michelle.glb"`, `"RobotExpressive.glb"`, `"Xbot.glb"`
+   - Cowok Sloyd: `"sloyd:0d5pz78p"` (Boy), `"sloyd:wyqwqeu0"` (Adventure), `"sloyd:98qwjwad"` (Action Hero), `"sloyd:30pk5rmo"` (Adventurer Boy), `"sloyd:6ei8w3ie"` (Chibi), `"sloyd:8hddbgna"` (Roblox), `"sloyd:q2acw69n"` (Robot)
+   - Cewek Sloyd: `"sloyd:lw9oz2u1"` (Girl), `"sloyd:k81l5ayt"` (Princess), `"sloyd:yjd3gt8y"` (Onesie)
    - WAJIB isi variasi `"build"` (`"normal"` | `"fat"` | `"chubby"` | `"slim"` | `"athletic"` | `"tall"`), `"shirt"` (hex), `"pants"` (hex), `"shoe"` (hex), `"hair"` (hex), dan `"gender"` (`"male"` | `"female"`)!
 5. "prop": `piano`, `podium_mic`, `park_bench`, `dining_table`, `bed`, `prayer_mat`, `study_desk`, `campfire`, `rocket`, `gift_box`, `motorcycle`, `car`, `volcano`, `smartphone_giant`, `building`, `none`.
 6. "prop_query": (OPSIONAL tapi SANGAT DIANJURKAN!) 1–2 kata bahasa Inggris untuk objek apa saja di dunia nyata (mesin akan otomatis mencocokkan ke **64 model 3D `.glb` Sloyd** seperti `Boy Character`, `Dinosaur`, `Robotic Wolf`, `Penguin Plush`, `Spiked Baseball Cap`, `Shop`, atau **200.000+ ilustrasi open-source Iconify** seperti `"hospital"`, `"airplane"`, `"pizza"`, `"money bag"`, `"police car"`, `"earth globe"`).
@@ -305,6 +306,17 @@ Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
                     pool = female_ids if cv.get("gender") == "female" else male_ids
                     pick = pool[(abs(hash(raw_input + ck)) + c_idx) % len(pool)]
                     g = f"sloyd:{pick}"
+                if g in ("Soldier.glb", "Michelle.glb"):
+                    fpath = os.path.join("models", g)
+                    if not os.path.exists(fpath):
+                        url = f"https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/{g}"
+                        raw_glb = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=25).read()
+                        if len(raw_glb) > 10000:
+                            with open(fpath, "wb") as gf:
+                                gf.write(raw_glb)
+                    if os.path.exists(fpath):
+                        print(f"Downloaded rigged 3D GLB for {ck} -> models/{g}")
+                    continue
                 if g.startswith("sloyd:"):
                     sid = g.split(":", 1)[1].strip()
                     entry = next((x for x in sloyd_cat if x["id"] == sid), sloyd_cat[abs(hash(raw_input + ck)) % len(sloyd_cat)])

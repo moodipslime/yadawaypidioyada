@@ -908,6 +908,15 @@ async function makeGLBCharacter(spec) {
   let matIdx = 0;
   const bld = (spec.build || 'normal').toLowerCase();
   const fatAmt = (bld === 'fat' || bld === 'gendut') ? 0.095 * h : (bld === 'chubby' ? 0.055 * h : (bld === 'slim' || bld === 'kurus' ? -0.038 * h : 0.0));
+  const halfW = Math.max(0.1, (box3.max.x - box3.min.x) * 0.5);
+  const dynUniforms = {
+    uTime: { value: 0 },
+    uWalk: { value: 0 },
+    uWave: { value: 0 },
+    uTalk: { value: 0 },
+    uCheer: { value: 0 },
+    uHalfW: { value: halfW }
+  };
   root.traverse(m => {
     if (m.isMesh) {
       m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false;
@@ -920,6 +929,12 @@ async function makeGLBCharacter(spec) {
           shader.uniforms.uMinY = { value: uMin };
           shader.uniforms.uSpanY = { value: uSpan };
           shader.uniforms.uFat = { value: fatAmt };
+          shader.uniforms.uTime = dynUniforms.uTime;
+          shader.uniforms.uWalk = dynUniforms.uWalk;
+          shader.uniforms.uWave = dynUniforms.uWave;
+          shader.uniforms.uTalk = dynUniforms.uTalk;
+          shader.uniforms.uCheer = dynUniforms.uCheer;
+          shader.uniforms.uHalfW = dynUniforms.uHalfW;
           shader.uniforms.uShoe = { value: cShoe || new THREE.Color(1, 1, 1) };
           shader.uniforms.uPants = { value: cPants || new THREE.Color(1, 1, 1) };
           shader.uniforms.uShirt = { value: cShirt || new THREE.Color(1, 1, 1) };
@@ -972,7 +987,7 @@ async function makeGLBCharacter(spec) {
   wrap.add(root);
   const cShadow = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 1.25), new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, depthWrite: false }));
   cShadow.rotation.x = -Math.PI / 2; cShadow.position.y = 0.02; wrap.add(cShadow);
-  return { isGLB: true, root: wrap, model: root, mixer, clips, normScale, activeClipName: null };
+  return { isGLB: true, root: wrap, model: root, mixer, clips, normScale, activeClipName: null, dynUniforms };
 }
 
 for (const [key, spec] of Object.entries(charDefs)) {
@@ -986,20 +1001,20 @@ for (const [key, spec] of Object.entries(charDefs)) {
 }
 const getActor = (who) => cast[who] || Object.values(cast)[0];
 
-function poseGLB(ch, action, lt, x, y, z, ry) {
+function poseGLB(ch, action, lt, x, y, z, ry, env = 0) {
   ch.root.position.set(x, y, z);
   ch.root.rotation.set(0, ry, 0);
   const map = {
-    walk: ['walking', 'walk'], walk_in: ['walking', 'walk'], run: ['running', 'run'],
-    jump: ['jump'], dance: ['dance'], wave: ['wave', 'thumbsup'],
-    talk: ['yes', 'idle'], speech_podium: ['yes', 'thumbsup', 'idle'],
-    cheer: ['thumbsup', 'dance', 'jump'], shock: ['no', 'death'],
-    sad_sit: ['sitting', 'idle'], idle: ['idle', 'standing']
+    walk: ['walking', 'walk', 'sambadance'], walk_in: ['walking', 'walk', 'sambadance'], run: ['running', 'run'],
+    jump: ['jump', 'walkjump', 'sambadance'], dance: ['dance', 'sambadance'], wave: ['wave', 'thumbsup', 'agree'],
+    talk: ['yes', 'agree', 'idle', 'sambadance'], speech_podium: ['yes', 'thumbsup', 'agree', 'idle'],
+    cheer: ['thumbsup', 'dance', 'sambadance', 'jump'], shock: ['no', 'headshake', 'death'],
+    sad_sit: ['sitting', 'sad_pose', 'idle'], idle: ['idle', 'standing', 'sambadance']
   };
-  const candidates = map[action] || ['idle', 'walking'];
+  const candidates = map[action] || ['idle', 'walking', 'sambadance'];
   let clip = null;
   for (const name of candidates) { if (ch.clips[name]) { clip = ch.clips[name]; break; } }
-  if (!clip) clip = Object.values(ch.clips)[0];
+  if (!clip) clip = (Object.entries(ch.clips).find(([k]) => k !== 'tpose') || [])[1] || Object.values(ch.clips)[0];
   if (clip) {
     if (ch.activeClipName !== clip.name) {
       ch.mixer.stopAllAction();
@@ -1007,12 +1022,20 @@ function poseGLB(ch, action, lt, x, y, z, ry) {
       ch.activeClipName = clip.name;
     }
     ch.mixer.setTime(lt % Math.max(0.1, clip.duration));
+    ch.root.rotation.y = ry + Math.sin(lt * 1.4) * (env > 0.05 ? 0.10 : 0.03);
+    ch.root.scale.set(1, 1, 1);
   } else {
-    const isMove = action === 'walk' || action === 'walk_in' || action === 'run' || action === 'jump' || action === 'dance';
-    const spd = action === 'run' ? 7.5 : (isMove ? 4.8 : 2.2);
-    const amp = action === 'jump' ? 0.22 : (isMove ? 0.08 : 0.025);
-    ch.root.position.y = y + Math.abs(Math.sin(lt * spd)) * amp;
-    ch.root.rotation.z = Math.sin(lt * spd * 0.5) * (isMove ? 0.06 : 0.02);
+    const isMove = action === 'walk' || action === 'walk_in' || action === 'run';
+    const isJump = action === 'jump' || action === 'cheer' || action === 'dance';
+    const spd = action === 'run' ? 8.5 : (isMove ? 6.2 : (isJump ? 5.6 : 2.8));
+    const amp = action === 'jump' ? 0.26 : (isJump ? 0.14 : (isMove ? 0.09 : 0.035));
+    const bounce = Math.abs(Math.sin(lt * spd));
+    const sq = Math.cos(lt * spd * 2) * (isMove || isJump ? 0.07 : 0.025 + env * 0.04);
+    ch.root.position.y = y + bounce * amp;
+    ch.root.scale.set(1 - sq * 0.7, 1 + sq, 1 - sq * 0.7);
+    ch.root.rotation.x = (isMove ? 0.08 : 0.0) + Math.sin(lt * 4.5) * (env > 0.05 ? 0.06 : 0.015);
+    ch.root.rotation.z = Math.sin(lt * spd * 0.5) * (isMove || isJump ? 0.09 : 0.04);
+    ch.root.rotation.y = ry + Math.sin(lt * 1.8) * (env > 0.05 ? 0.16 : 0.06);
   }
 }
 
@@ -1365,7 +1388,7 @@ function update(t) {
           beatLt = Math.max(0, lt - (a.beats[bi].t || 0) * dur);
         }
         const py = (!customTex && setKey === 'studio') ? 0.20 : (setKey === 'stage' ? 0.50 : (!customTex && setKey === 'ocean' ? 0.30 : (!customTex && setKey === 'space' ? 0.05 : 0)));
-        poseGLB(k, curAct, beatLt, x0 + ax, py, az, a.ry || 0);
+        poseGLB(k, curAct, beatLt, x0 + ax, py, az, a.ry || 0, isSpeaker ? env : 0);
         minActorX = Math.min(minActorX, ax);
         maxActorX = Math.max(maxActorX, ax);
         continue;
