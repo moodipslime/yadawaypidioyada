@@ -310,72 +310,79 @@ function makeCharacter(o, idxSeed = 0) {
   const mGold = new THREE.MeshPhysicalMaterial({ color: '#f59e0b', metalness: 0.85, roughness: 0.22 });
 
   const root = new THREE.Group();
-  const bodyScale = age === 'adult' || age === 'elder' ? 1.18 : (age === 'teen' ? 1.08 : 0.96);
-  const torsoH = age === 'adult' || age === 'elder' ? 0.44 : (age === 'kid' ? 0.30 : 0.40);
-  const legLen = age === 'adult' || age === 'elder' ? 0.29 : (age === 'kid' ? 0.17 : 0.26);
+  const bodyScale = age === 'adult' || age === 'elder' ? 1.12 : (age === 'teen' ? 1.04 : 0.90);
+  const torsoH = age === 'adult' || age === 'elder' ? 0.44 : (age === 'kid' ? 0.32 : 0.40);
+  const legLen = age === 'adult' || age === 'elder' ? 0.32 : (age === 'kid' ? 0.20 : 0.28);
 
-  const body = new THREE.Group(); body.position.y = 0.5 + (legLen - 0.12) * 1.4; root.add(body);
+  const body = new THREE.Group(); body.position.y = 0.56 + (legLen - 0.12) * 1.45; root.add(body);
 
-  // Legs with hip, knee, and ankle/foot joint spheres + detailed shoe & sole
+  // Slim sculpted human legs (thigh + knee + calf + anatomical sneakers)
   const legs = [];
   for (const s of [-1, 1]) {
-    const hip = new THREE.Group(); hip.position.set(s * 0.155, 0.5 + (legLen - 0.12) * 1.4, 0);
-    add(hip, sph(0.128, pantsCol, 1, 1, 1, 20, 14, mPants), 0, 0, 0);
-    add(hip, cap(0.122, legLen, pantsCol, mPants), 0, -0.1, 0);
-    const knee = new THREE.Group(); knee.position.set(0, -0.22 - (legLen - 0.12) * 0.5, 0);
-    add(knee, sph(0.118, pantsCol, 1, 1, 1, 20, 14, mPants), 0, 0, 0);
-    add(knee, cap(0.112, legLen, pantsCol, mPants), 0, -0.08, 0);
-    const foot = new THREE.Group(); foot.position.set(0, -0.18, 0);
-    add(foot, sph(0.162, shoeCol, 1, 0.62, 1.45, 24, 16, mShoe), 0, -0.02, 0.06);
-    add(foot, sph(0.165, '#e2e8f0', 1.02, 0.22, 1.48, 20, 12, mSole), 0, -0.085, 0.06);
+    const hip = new THREE.Group(); hip.position.set(s * 0.115, 0.56 + (legLen - 0.12) * 1.45, 0);
+    add(hip, sph(0.095, pantsCol, 0.95, 1, 0.92, 20, 14, mPants), 0, 0, 0);
+    add(hip, cap(0.086, legLen, pantsCol, mPants), 0, -0.12, 0);
+    const knee = new THREE.Group(); knee.position.set(0, -0.24 - (legLen - 0.12) * 0.55, 0);
+    add(knee, sph(0.078, pantsCol, 1, 1, 0.95, 20, 14, mPants), 0, 0, 0);
+    add(knee, cap(0.068, legLen, pantsCol, mPants), 0, -0.10, 0);
+    const foot = new THREE.Group(); foot.position.set(0, -0.20, 0);
+    add(foot, sph(0.115, shoeCol, 0.82, 0.52, 1.55, 24, 16, mShoe), 0, -0.02, 0.055);
+    add(foot, sph(0.118, '#e2e8f0', 0.84, 0.18, 1.58, 20, 12, mSole), 0, -0.065, 0.055);
     knee.add(foot);
     hip.add(knee); root.add(hip);
     legs.push({ hip, knee, foot });
   }
 
-  // Torso + Belt + Diverse Pixar Outfits (formal_suit, robe, hoodie, jacket, sport, casual)
-  add(body, cap(0.32, torsoH, shirtCol, mShirt), 0, 0.38 + (torsoH - 0.25) * 0.4, 0);
-  add(body, sph(0.305, pantsCol, 1, 0.65, 0.9, 28, 18, mPants), 0, 0.02, 0);
+  // Sculpted V-tapered human torso (flat chest/back, slim waist, rounded shoulder cap, pelvis) + Outfits
+  const chestY = 0.36 + (torsoH - 0.25) * 0.45;
+  const chestH = torsoH + 0.14;
+  const chestMesh = cyl(isGirl ? 0.19 : 0.23, isGirl ? 0.145 : 0.165, chestH, shirtCol, 28, mShirt);
+  chestMesh.scale.set(1.06, 1.0, 0.64);
+  add(body, chestMesh, 0, chestY, 0);
+  const shCap = sph(isGirl ? 0.202 : 0.244, shirtCol, 1.06, 0.40, 0.64, 28, 18, mShirt);
+  add(body, shCap, 0, chestY + chestH * 0.48, 0);
+  add(body, sph(0.205, pantsCol, 1.02, 0.68, 0.72, 28, 18, mPants), 0, 0.02, 0);
   if (outfit !== 'robe') {
-    const belt = new THREE.Mesh(new THREE.TorusGeometry(0.30, 0.03, 10, 28), mBelt);
-    belt.rotation.x = Math.PI / 2; belt.scale.set(1.03, 0.94, 1); add(body, belt, 0, 0.16, 0);
-    add(body, box(0.085, 0.07, 0.04, '#f59e0b', mGold), 0, 0.16, 0.29);
+    const belt = new THREE.Mesh(new THREE.TorusGeometry(0.195, 0.022, 10, 28), mBelt);
+    belt.rotation.x = Math.PI / 2; belt.scale.set(1.04, 0.72, 1); add(body, belt, 0, 0.14, 0);
+    add(body, box(0.06, 0.05, 0.03, '#f59e0b', mGold), 0, 0.14, 0.145);
   }
   if (outfit === 'formal_suit') {
-    add(body, box(0.20, 0.42, 0.09, '#ffffff', fabricMat('#ffffff', 0.65)), 0, 0.45, 0.265);
-    add(body, box(0.075, 0.32, 0.11, o.tie || '#dc2626', fabricMat(o.tie || '#dc2626', 0.45)), 0, 0.42, 0.285);
+    add(body, box(0.14, 0.36, 0.06, '#ffffff', fabricMat('#ffffff', 0.65)), 0, 0.42, 0.13);
+    add(body, box(0.055, 0.28, 0.07, o.tie || '#dc2626', fabricMat(o.tie || '#dc2626', 0.45)), 0, 0.40, 0.145);
   } else if (outfit === 'robe') {
-    add(body, cyl(0.34, 0.44, 0.72, shirtCol, 28, mShirt), 0, 0.12, 0);
-    const hem = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.025, 8, 28), clay('#fbbf24', 0.4));
+    add(body, cyl(0.22, 0.30, 0.68, shirtCol, 28, mShirt), 0, 0.10, 0);
+    const hem = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.02, 8, 28), clay('#fbbf24', 0.4));
     hem.rotation.x = Math.PI / 2; add(body, hem, 0, -0.23, 0);
   } else if (outfit === 'hoodie') {
-    const hood = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.065, 12, 24), mShirt);
-    hood.rotation.x = Math.PI / 2 + 0.25; add(body, hood, 0, 0.68 + (torsoH - 0.25) * 0.6, -0.05);
-    add(body, box(0.30, 0.14, 0.06, shirtCol, mShirt), 0, 0.25, 0.29);
-    for (const sx of [-0.06, 0.06]) add(body, cyl(0.012, 0.012, 0.18, '#f8fafc', 8), sx, 0.56, 0.31);
+    const hood = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.045, 12, 24), mShirt);
+    hood.rotation.x = Math.PI / 2 + 0.25; add(body, hood, 0, chestY + chestH * 0.50, -0.04);
+    add(body, box(0.22, 0.11, 0.05, shirtCol, mShirt), 0, 0.24, 0.13);
+    for (const sx of [-0.04, 0.04]) add(body, cyl(0.008, 0.008, 0.15, '#f8fafc', 8), sx, 0.50, 0.15);
   } else if (outfit === 'jacket') {
-    add(body, box(0.18, 0.42, 0.08, '#f8fafc', fabricMat('#f8fafc', 0.7)), 0, 0.44, 0.27);
-    add(body, box(0.025, 0.42, 0.09, '#cbd5e1'), 0, 0.44, 0.285);
+    add(body, box(0.13, 0.38, 0.06, '#f8fafc', fabricMat('#f8fafc', 0.7)), 0, 0.42, 0.135);
+    add(body, box(0.02, 0.38, 0.07, '#cbd5e1'), 0, 0.42, 0.145);
   } else if (outfit === 'sport') {
-    add(body, box(0.46, 0.09, 0.58, '#ffffff', fabricMat('#ffffff', 0.65)), 0, 0.44, 0);
+    add(body, box(0.32, 0.07, 0.26, '#ffffff', fabricMat('#ffffff', 0.65)), 0, 0.42, 0);
   }
-  const neckY = 0.78 + (torsoH - 0.25) * 0.8;
-  add(body, cyl(0.145, 0.165, 0.13, skin, 20, mSkin), 0, neckY, 0);
+  const neckY = chestY + chestH * 0.50 + 0.07;
+  add(body, cyl(0.072, 0.090, 0.16, skin, 20, mSkin), 0, neckY, 0);
   if (outfit !== 'hoodie') {
-    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.032, 12, 26), fabricMat('#ffffff', 0.6));
-    collar.rotation.x = Math.PI / 2; add(body, collar, 0, neckY - 0.06, 0);
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.102, 0.022, 12, 26), fabricMat('#ffffff', 0.6));
+    collar.rotation.x = Math.PI / 2; add(body, collar, 0, neckY - 0.05, 0);
   }
 
-  // Arms + Anatomically Accurate 5-Finger Hands (palm faces inward -s*X, thumb at +Z, fingers curl inward!)
+  // Slender Humanoid Arms + 5-Finger Hands
   const arms = [];
   for (const s of [-1, 1]) {
-    const sh = new THREE.Group(); sh.position.set(s * 0.30, neckY - 0.14, 0);
-    add(sh, sph(0.112, shirtCol, 1, 1, 1, 20, 14, mShirt), 0, 0, 0);
-    add(sh, cap(0.095, 0.14, shirtCol, mShirt), 0, -0.1, 0);
-    const el = new THREE.Group(); el.position.set(0, -0.21, 0);
-    add(el, sph(0.092, shirtCol, 1, 1, 1, 18, 12, mShirt), 0, 0, 0);
-    add(el, cap(0.086, 0.11, shirtCol, mShirt), 0, -0.09, 0);
-    const hand = new THREE.Group(); hand.position.set(0, -0.21, 0);
+    const sh = new THREE.Group(); sh.position.set(s * (isGirl ? 0.205 : 0.238), neckY - 0.11, 0);
+    add(sh, sph(0.076, shirtCol, 1, 1, 0.9, 20, 14, mShirt), 0, 0, 0);
+    add(sh, cap(0.058, 0.18, shirtCol, mShirt), 0, -0.11, 0);
+    const el = new THREE.Group(); el.position.set(0, -0.25, 0);
+    add(el, sph(0.054, skin, 1, 1, 0.95, 18, 12, mSkin), 0, 0, 0);
+    add(el, cap(0.048, 0.16, skin, mSkin), 0, -0.10, 0);
+    const hand = new THREE.Group(); hand.position.set(0, -0.23, 0);
+    hand.scale.setScalar(0.68);
     // Palm flattened along X so palm faces inward (-s*X)
     add(hand, sph(0.088, skin, 0.54, 0.96, 1.04, 20, 14, mSkin), 0, -0.015, 0);
 
@@ -408,16 +415,16 @@ function makeCharacter(o, idxSeed = 0) {
     arms.push({ sh, el, hand, fingers });
   }
 
-  // The Sims / GTA VI Stylized Humanoid Head & Expressive Face
-  const hp = new THREE.Group(); hp.position.set(0, neckY + 0.05, 0);
-  const hs = age === 'kid' ? 0.85 : 0.70;
-  hp.scale.set(hs * 0.96, hs * 1.04, hs * 0.96);
+  // The Sims / GTA VI Stylized Humanoid Head & Expressive Face (7-head human ratio)
+  const hp = new THREE.Group(); hp.position.set(0, neckY + 0.02, 0);
+  const hs = age === 'kid' ? 0.62 : 0.49;
+  hp.scale.set(hs * 0.92, hs * 1.08, hs * 0.96);
   body.add(hp);
-  const head = new THREE.Group(); head.position.y = 0.37; hp.add(head);
+  const head = new THREE.Group(); head.position.y = 0.28; hp.add(head);
   const R = 0.55;
-  add(head, sph(R, skin, 0.98, 1.03, 0.96, 48, 36, mSkin), 0, 0.02, 0);
-  // Soft rounded Pixar cheeks & tapered chin
-  add(head, sph(0.36, skin, 1.15, 0.72, 0.92, 28, 20, mSkin), 0, -0.22, 0.08);
+  add(head, sph(R, skin, 0.90, 1.08, 0.96, 48, 36, mSkin), 0, 0.02, 0);
+  // Sculpted human jawline & chin (no round balloon cheeks)
+  add(head, sph(0.32, skin, 0.92, 0.92, 0.92, 28, 20, mSkin), 0, -0.25, 0.09);
   for (const s of [-1, 1]) {
     add(head, sph(0.095, skin, 0.48, 0.95, 0.95, 18, 14, mSkin), s * 0.535, -0.02, 0);
     add(head, sph(0.045, '#f2a294', 0.4, 0.65, 0.65, 14, 10, mSkin), s * 0.52, -0.02, 0.02);
@@ -433,7 +440,8 @@ function makeCharacter(o, idxSeed = 0) {
 
   const eyes = [], pupils = [], lids = [], brows = [];
   for (const s of [-1, 1]) {
-    const eg = new THREE.Group(); eg.position.set(s * 0.195, 0.05, 0.465);
+    const eg = new THREE.Group(); eg.position.set(s * 0.165, 0.05, 0.455);
+    eg.scale.setScalar(0.68);
     const sclera = sph(0.112, '#fffdfc', 0.96, 1.18, 0.55, 24, 18, scleraMat); eg.add(sclera);
     const pg = new THREE.Group(); pg.position.set(0, 0, 0.054);
     const iris = new THREE.Mesh(new THREE.SphereGeometry(0.074, 24, 18), irisMat);
@@ -447,11 +455,9 @@ function makeCharacter(o, idxSeed = 0) {
     lash.rotation.z = Math.PI * 0.08; lash.position.set(0, 0.02, 0.025); eg.add(lash);
     head.add(eg); eyes.push(eg);
 
-    const br = cap(0.020, 0.115, hairCol, mHair);
-    br.rotation.z = Math.PI / 2 + s * -0.14; br.position.set(s * 0.195, 0.22, 0.49);
+    const br = cap(0.018, 0.105, hairCol, mHair);
+    br.rotation.z = Math.PI / 2 + s * -0.14; br.position.set(s * 0.165, 0.18, 0.485);
     head.add(br); brows.push(br);
-    const ch = sph(0.095, '#ff9aa8', 1.1, 0.55, 0.22, 16, 12, skinMat('#f59ca8'));
-    ch.position.set(s * 0.31, -0.11, 0.44); ch.rotation.y = s * 0.65; head.add(ch);
   }
 
   // Soft natural Pixar smile & mouth
