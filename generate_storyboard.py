@@ -37,16 +37,19 @@ def get_api_keys():
     return keys
 
 def gen_bg_gemini(prompt, api_keys, out_path):
-    # Try Gemini native image generation across all available API keys
-    for key_idx, api_key in enumerate(api_keys):
-        for model in ("gemini-2.5-flash-image", "gemini-2.0-flash-exp-image-generation"):
+    for api_key in api_keys:
+        for model in ("gemini-2.5-flash-image", "gemini-2.0-flash-preview-image-generation", "gemini-2.0-flash-exp-image-generation"):
             try:
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
                 payload = json.dumps({
                     "contents": [{"parts": [{"text": prompt}]}],
                     "generationConfig": {"responseModalities": ["IMAGE"]}
                 }).encode("utf-8")
-                req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+                req = urllib.request.Request(
+                    url, data=payload,
+                    headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+                    method="POST"
+                )
                 with urllib.request.urlopen(req, timeout=45) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                 for part in data["candidates"][0]["content"]["parts"]:
@@ -74,6 +77,51 @@ def gen_bg_pollinations(prompt, out_path):
                 return True
         except Exception:
             pass
+    return False
+
+def gen_bg_wikimedia(query, out_path):
+    # Open-source Wikimedia Commons fallback so backgrounds are never empty
+    try:
+        q = urllib.parse.quote(query)
+        api = f"https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch={q}&gsrnamespace=6&gsrlimit=3&prop=imageinfo&iiprop=url&iiurlwidth=900&format=json"
+        req = urllib.request.Request(api, headers={"User-Agent": "Mozilla/5.0 (compatible; 3DStudioBot/1.0)"})
+        data = json.loads(urllib.request.urlopen(req, timeout=15).read().decode("utf-8"))
+        for page in (data.get("query", {}).get("pages", {}) or {}).values():
+            info = (page.get("imageinfo") or [{}])[0]
+            img_url = info.get("thumburl") or info.get("url")
+            if img_url and re.search(r"\.(jpe?g|png|webp)(\?|$)", img_url, re.I):
+                raw = urllib.request.urlopen(urllib.request.Request(img_url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read()
+                if len(raw) > 8000:
+                    with open(out_path, "wb") as f:
+                        f.write(raw)
+                    return True
+    except Exception:
+        pass
+    return False
+
+def fetch_opensource_svg_prop(query, out_path):
+    # Fetch any real-world colored open-source SVG (Noto Emoji / Twemoji / Fluent Emoji / OpenMoji via Iconify)
+    if not query:
+        return False
+    try:
+        q = urllib.parse.quote(query)
+        url = f"https://api.iconify.design/search?query={q}&prefixes=noto,fluent-emoji-flat,twemoji,openmoji&limit=3"
+        data = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=12).read().decode("utf-8"))
+        icons = data.get("icons") or []
+        if not icons:
+            url2 = f"https://api.iconify.design/search?query={q}&limit=3"
+            data = json.loads(urllib.request.urlopen(urllib.request.Request(url2, headers={"User-Agent": "Mozilla/5.0"}), timeout=12).read().decode("utf-8"))
+            icons = data.get("icons") or []
+        if icons and ":" in icons[0]:
+            prefix, name = icons[0].split(":", 1)
+            svg_url = f"https://api.iconify.design/{prefix}/{name}.svg?height=512"
+            svg_bytes = urllib.request.urlopen(urllib.request.Request(svg_url, headers={"User-Agent": "Mozilla/5.0"}), timeout=12).read()
+            if b"<svg" in svg_bytes[:300]:
+                with open(out_path, "wb") as f:
+                    f.write(svg_bytes)
+                return True
+    except Exception:
+        pass
     return False
 
 def main():
@@ -165,11 +213,17 @@ Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
 2. "custom_objects": WAJIB isi 4–12 objek 3D (`box`, `cylinder`, `sphere`, `cone`, `torus`, `glow: true` untuk lampu/api) untuk membangun **landmark, bangunan, atau dekorasi khas** sesuai topik (misal: Villa Isola UPI, Monas, Masjid, Kafe, Ruang Kelas, Panggung Konser, Pasar, dll) di z = -4 sampai -10!
 3. "bg_prompt": deskripsi bahasa Inggris gaya 3D pastel clay / painted toon yang sangat spesifik dengan lokasi adegan (tanpa karakter/teks).
 4. "characters": WAJIB buat karakter yang UNIK dan BERBEDA di setiap video (jangan itu-itu saja!). Pilih `age`: `kid`|`teen`|`adult`|`elder`, `hair_style`: `short_parted`|`spiky`|`bob`|`ponytail`|`twin_buns`|`slick_back`|`bald`, `outfit`: `casual`|`hoodie`|`jacket`|`sport`|`formal_suit`|`robe`, `hat`: `none`|`kopiah`|`hijab`|`cap`|`astronaut`|`crown`, `glasses`, `beard`, warna kulit/rambut/baju bervariasi (atau `"glb": "RobotExpressive.glb"` / `"Xbot.glb"`).
-5. "prop": `piano`, `podium_mic`, `park_bench`, `dining_table`, `bed`, `prayer_mat`, `study_desk`, `campfire`, `rocket`, `gift_box`, `none`.
-6. "fx": `none`, `sparkles`, `confetti`, `hearts`, `fire`, `smoke`, `lava`, `rain`, `snow`, `bubbles`.
-7. "actors[].beats": buat 2–3 transisi aksi & ekspresi di dalam satu adegan (`raise_hand`, `thumbs_up`, `peace`, `fist`, `ok_sign`, `palm_up`, `play_piano`, `type_laptop`, `walk_in`, `walk`, `run`, `jump`, `wave`, `point`, `think`, `pray`, `eat`, `sleep`, `read`, `speech_podium`, `debate`, `argue`, `heart_hands`, `sad_sit`, `dance`, `clap`, `laugh`, `shock`, `whisper`, `salute`, `hug`, `high_five`, `bow`, `cheer`, `float`, `talk`, `idle`).
-8. "camera", "transition", "time_of_day", & "weather": WAJIB berubah mengikuti emosi cerita (misal pembukaan `day`/`morning` -> eskalasi `golden_hour` -> klimaks/penjelasan `night`/`dramatic`)! Pilih `"camera"` dari: `establishing_wide`, `zoom_in`, `zoom_out`, `orbit_left`, `orbit_right`, `orbit_360`, `top_down`, `piano_overhead`, `over_the_shoulder`, `macro_hands`, `low_angle`, `high_angle`, `dolly_zoom`, `dutch_dramatic`, `closeup`, `pan_left`, `pan_right`, `medium` (dan isi `"cam_from"`, `"cam_to"`, `"fov_from"`, `"fov_to"` untuk kamera *gliding* yang sinematik!). Pilih `"transition"` dari: `match_cut`, `whip`, `dip_black`, `flash`. Pilih `"weather"` dari: `none`, `rainy` (musim hujan), `dry` (musim kemarau), `spring` (musim semi kelopak bunga), `snow` (musim salju).
-9. "voice": Narator/Indo: "{v_id}", Target A: "{v_a}", Target B: "{v_b}". Mode bahasa: {lang_mode}."""
+5. "prop": `piano`, `podium_mic`, `park_bench`, `dining_table`, `bed`, `prayer_mat`, `study_desk`, `campfire`, `rocket`, `gift_box`, `motorcycle`, `car`, `volcano`, `smartphone_giant`, `building`, `none`.
+6. "prop_query": (OPSIONAL tapi SANGAT DIANJURKAN!) 1–2 kata bahasa Inggris untuk objek apa saja di dunia nyata yang tidak ada di `prop` (misal `"hospital"`, `"airplane"`, `"pizza"`, `"money bag"`, `"police car"`, `"coffee cup"`, `"earth globe"`, `"book"`, `"trophy"`). Mesin akan otomatis mengambil aset ilustrasi open-source dari 200.000+ pustaka dunia!
+7. "infographic": (WAJIB pakai di 2–4 adegan jika materi berisi data/fakta/edukasi/berita/perbandingan/langkah!) Objek JSON untuk infografis animasi bergerak:
+   - `{{"type": "stat_counter", "title": "...", "tag": "FAKTA", "value": 85, "unit": "%", "percent": 85, "subtitle": "..."}}`
+   - `{{"type": "bar_chart", "title": "...", "tag": "DATA", "items": [{{"label": "A", "value": 80, "unit": "%"}}, {{"label": "B", "value": 45, "unit": "%"}}]}}`
+   - `{{"type": "comparison", "title": "...", "tag": "VS", "left_title": "Cara Salah", "left_text": "...", "right_title": "Cara Benar", "right_text": "..."}}`
+   - `{{"type": "step_list", "title": "...", "tag": "LANGKAH", "items": ["Langkah 1...", "Langkah 2...", "Langkah 3..."]}}`
+8. "fx": `none`, `fire`, `smoke`, `lava`, `rain`, `snow`, `bubbles` (tanpa partikel ornamen berlebih).
+9. "actors[].beats": buat 2–3 transisi aksi & ekspresi di dalam satu adegan (`raise_hand`, `thumbs_up`, `peace`, `fist`, `ok_sign`, `palm_up`, `play_piano`, `type_laptop`, `walk_in`, `walk`, `run`, `jump`, `wave`, `point`, `think`, `pray`, `eat`, `sleep`, `read`, `speech_podium`, `debate`, `argue`, `heart_hands`, `sad_sit`, `dance`, `clap`, `laugh`, `shock`, `whisper`, `salute`, `hug`, `high_five`, `bow`, `cheer`, `float`, `talk`, `idle`).
+10. "camera", "time_of_day", & "weather": WAJIB berubah mengikuti emosi cerita (misal pembukaan `day`/`morning` -> eskalasi `golden_hour` -> klimaks/penjelasan `night`/`dramatic`)! Pilih `"camera"` dari: `establishing_wide`, `zoom_in`, `zoom_out`, `orbit_left`, `orbit_right`, `orbit_360`, `top_down`, `piano_overhead`, `over_the_shoulder`, `macro_hands`, `low_angle`, `high_angle`, `dolly_zoom`, `dutch_dramatic`, `closeup`, `pan_left`, `pan_right`, `medium` (dan isi `"cam_from"`, `"cam_to"`, `"fov_from"`, `"fov_to"` untuk kamera *gliding* yang sinematik!). Pilih `"weather"` dari: `none`, `rainy` (musim hujan), `dry` (musim kemarau), `spring` (musim semi kelopak bunga), `snow` (musim salju).
+11. "voice": Narator/Indo: "{v_id}", Target A: "{v_a}", Target B: "{v_b}". Mode bahasa: {lang_mode}."""
 
     parts = [{"text": system_prompt + "\n\nMATERI INPUT:\n" + content}]
 
@@ -219,7 +273,7 @@ Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
     raw_json = re.sub(r"^```json\s*|\s*```$", "", raw_json, flags=re.M)
     sb = json.loads(raw_json)
 
-    # Generate clean 3D-styled background images per scene
+    # Generate clean 3D-styled background images & open-source SVG props per scene
     for idx, sc in enumerate(sb.get("scenes", [])):
         bp = (sc.get("bg_prompt") or "").strip()
         if bp:
@@ -227,8 +281,16 @@ Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
             ok = gen_bg_gemini(bp, api_keys, out_file)
             if not ok:
                 ok = gen_bg_pollinations(bp, out_file)
+            if not ok:
+                ok = gen_bg_wikimedia(bp[:80], out_file)
             sc["bg_image"] = out_file if ok else ""
             print(f"Scene {idx} bg_image:", sc["bg_image"] or f"fallback:{sc.get('set')}")
+        pq = (sc.get("prop_query") or "").strip()
+        if pq:
+            svg_file = f"prop_s{idx}.svg"
+            if fetch_opensource_svg_prop(pq, svg_file):
+                sc["prop_svg"] = svg_file
+                print(f"Scene {idx} open-source SVG prop ({pq}) -> {svg_file}")
 
     with open("storyboard.json", "w", encoding="utf-8") as f:
         json.dump(sb, f, ensure_ascii=False, indent=2)

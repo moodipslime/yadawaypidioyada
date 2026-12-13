@@ -173,12 +173,12 @@ canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.92;
+renderer.toneMappingExposure = 1.02;
 
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.24;
+scene.environmentIntensity = 0.40;
 
 const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 200);
 
@@ -186,7 +186,7 @@ const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 200);
 const rt = new THREE.WebGLRenderTarget(Math.round(W * RES), Math.round(H * RES), { type: THREE.HalfFloatType, samples: 0 });
 const composer = new EffectComposer(renderer, rt);
 composer.addPass(new RenderPass(scene, camera));
-const bloomPass = new UnrealBloomPass(new THREE.Vector2(Math.round(W * RES), Math.round(H * RES)), 0.12, 0.35, 1.25);
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(Math.round(W * RES), Math.round(H * RES)), 0.16, 0.40, 1.15);
 composer.addPass(bloomPass);
 composer.addPass(new OutputPass());
 
@@ -310,9 +310,9 @@ function makeCharacter(o, idxSeed = 0) {
   const mGold = new THREE.MeshPhysicalMaterial({ color: '#f59e0b', metalness: 0.85, roughness: 0.22 });
 
   const root = new THREE.Group();
-  const bodyScale = age === 'adult' || age === 'elder' ? 1.14 : (age === 'teen' ? 1.05 : 0.96);
-  const torsoH = age === 'adult' || age === 'elder' ? 0.36 : 0.26;
-  const legLen = age === 'adult' || age === 'elder' ? 0.22 : 0.13;
+  const bodyScale = age === 'adult' || age === 'elder' ? 1.18 : (age === 'teen' ? 1.08 : 0.96);
+  const torsoH = age === 'adult' || age === 'elder' ? 0.44 : (age === 'kid' ? 0.30 : 0.40);
+  const legLen = age === 'adult' || age === 'elder' ? 0.29 : (age === 'kid' ? 0.17 : 0.26);
 
   const body = new THREE.Group(); body.position.y = 0.5 + (legLen - 0.12) * 1.4; root.add(body);
 
@@ -408,8 +408,11 @@ function makeCharacter(o, idxSeed = 0) {
     arms.push({ sh, el, hand, fingers });
   }
 
-  // Pixar-style Sculpted Head & Expressive Face
-  const hp = new THREE.Group(); hp.position.set(0, neckY + 0.05, 0); body.add(hp);
+  // The Sims / GTA VI Stylized Humanoid Head & Expressive Face
+  const hp = new THREE.Group(); hp.position.set(0, neckY + 0.05, 0);
+  const hs = age === 'kid' ? 0.85 : 0.70;
+  hp.scale.set(hs * 0.96, hs * 1.04, hs * 0.96);
+  body.add(hp);
   const head = new THREE.Group(); head.position.y = 0.37; hp.add(head);
   const R = 0.55;
   add(head, sph(R, skin, 0.98, 1.03, 0.96, 48, 36, mSkin), 0, 0.02, 0);
@@ -551,29 +554,31 @@ function makeCharacter(o, idxSeed = 0) {
 
 function pose(k, P, t) {
   const wa = P.walkAmt || 0, ph = P.walk || 0;
-  k.root.position.set(P.x || 0, P.y || 0, P.z || 0);
+  const sway = Math.sin(t * 1.45 + k.seed) * 0.016 * (1 - wa * 0.6);
+  k.root.position.set((P.x || 0) + sway * 0.6, P.y || 0, P.z || 0);
   k.root.rotation.set(P.rx || 0, P.ry || 0, P.rz || 0);
   k.root.scale.setScalar((P.s === undefined ? 1 : P.s) * k.baseScale);
 
-  k.legR.hip.rotation.x = Math.sin(ph) * 0.85 * wa + (P.sit ? -1.1 : 0);
-  k.legL.hip.rotation.x = -Math.sin(ph) * 0.85 * wa + (P.sit ? -1.1 : 0);
-  k.legR.knee.rotation.x = Math.max(0, -Math.cos(ph)) * 0.7 * wa + (P.sit ? 1.1 : 0);
-  k.legL.knee.rotation.x = Math.max(0, Math.cos(ph)) * 0.7 * wa + (P.sit ? 1.1 : 0);
-  k.legR.foot.rotation.x = (P.footR || 0) - Math.sin(ph) * 0.25 * wa;
-  k.legL.foot.rotation.x = (P.footL || 0) + Math.sin(ph) * 0.25 * wa;
+  k.legR.hip.rotation.x = Math.sin(ph) * 0.72 * wa + (P.sit ? -1.1 : 0);
+  k.legL.hip.rotation.x = -Math.sin(ph) * 0.72 * wa + (P.sit ? -1.1 : 0);
+  k.legR.knee.rotation.x = Math.max(0, -Math.cos(ph)) * 0.68 * wa + (P.sit ? 1.1 : 0);
+  k.legL.knee.rotation.x = Math.max(0, Math.cos(ph)) * 0.68 * wa + (P.sit ? 1.1 : 0);
+  k.legR.foot.rotation.x = (P.footR || 0) - Math.sin(ph) * 0.22 * wa;
+  k.legL.foot.rotation.x = (P.footL || 0) + Math.sin(ph) * 0.22 * wa;
 
   const sq = P.sq || 0;
-  const breath = Math.sin(t * 2.8 + k.seed) * 0.018;
-  k.body.position.y = 0.5 + k.legOffset + (P.bounce || 0) + Math.abs(Math.sin(ph)) * 0.08 * wa - sq * 0.22;
-  k.body.scale.set(1 + sq * 0.3 + breath, 1 - sq * 0.25 - breath * 0.5, 1 + sq * 0.3 + breath);
-  k.body.rotation.set(P.bow || 0, P.twist || 0, P.lean || 0);
+  const breath = Math.sin(t * 2.1 + k.seed) * 0.016;
+  k.body.position.y = 0.5 + k.legOffset + (P.bounce || 0) + Math.abs(Math.sin(ph)) * 0.055 * wa - sq * 0.20 + breath * 0.35;
+  k.body.scale.set(1 + sq * 0.25 + breath, 1 - sq * 0.22 - breath * 0.4, 1 + sq * 0.25 + breath);
+  k.body.rotation.set((P.bow || 0) + breath * 0.45, (P.twist || 0) + sway * 0.8, (P.lean || 0) + sway * 0.9);
 
   const aR = P.aR || [0, 0.14], aL = P.aL || [0, 0.14];
-  const sw = Math.sin(ph) * 0.9 * wa;
-  k.armR.sh.rotation.set(-aR[0] - sw, 0, aR[1]);
-  k.armL.sh.rotation.set(-aL[0] + sw, 0, -aL[1]);
-  k.armR.el.rotation.set(-(P.eR || 0.25), 0, 0);
-  k.armL.el.rotation.set(-(P.eL || 0.25), 0, 0);
+  const sw = Math.sin(ph) * 0.72 * wa;
+  const microArm = Math.sin(t * 1.7 + k.seed) * 0.035;
+  k.armR.sh.rotation.set(-aR[0] - sw + microArm, 0, aR[1] + microArm * 0.5);
+  k.armL.sh.rotation.set(-aL[0] + sw - microArm, 0, -aL[1] - microArm * 0.5);
+  k.armR.el.rotation.set(-(P.eR || 0.28) - microArm * 0.6, 0, 0);
+  k.armL.el.rotation.set(-(P.eL || 0.28) + microArm * 0.6, 0, 0);
   k.armR.hand.rotation.set(P.wRx || 0, P.wRy || 0, P.wRz || 0);
   k.armL.hand.rotation.set(P.wLx || 0, P.wLy || 0, P.wLz || 0);
   const fR = P.fR || [0.18, 0.22, 0.25, 0.28, 0.30];
@@ -636,6 +641,11 @@ const propModels = {};
 { const g = new THREE.Group(); for (let i = 0; i < 4; i++) { const log = cyl(0.1, 0.1, 1.2, '#7c5338', 10); log.rotation.z = Math.PI / 2; log.rotation.y = i * Math.PI / 4; add(g, log, 0, 0.12, 0); } const fl = cone(0.35, 0.85, '#ff7b00', 12); fl.material = glowMat('#ff7b00', '#ff4500', 1.6); add(g, fl, 0, 0.52, 0); g.visible = false; propsGroup.add(g); propModels.campfire = g; }
 { const g = new THREE.Group(); add(g, cyl(0.45, 0.5, 1.5, '#f8fafc', 24), 0, 1.0, 0); add(g, cone(0.45, 0.7, '#ef4444', 24), 0, 2.1, 0); add(g, sph(0.22, '#60a5fa'), 0, 1.2, 0.4); g.visible = false; propsGroup.add(g); propModels.rocket = g; }
 { const g = new THREE.Group(); add(g, box(0.9, 0.8, 0.9, '#f472b6'), 0, 0.4, 0); add(g, box(0.94, 0.18, 0.94, '#fbbf24'), 0, 0.8, 0); add(g, box(0.18, 0.85, 0.94, '#fbbf24'), 0, 0.42, 0); g.visible = false; propsGroup.add(g); propModels.gift_box = g; }
+{ const g = new THREE.Group(); for (const wx of [-0.72, 0.72]) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.11, 12, 24), clay('#1e293b', 0.85)); w.position.set(wx, 0.43, 0); g.add(w); add(g, cyl(0.22, 0.22, 0.14, '#cbd5e1', 16), wx, 0.43, 0).rotation.x = Math.PI / 2; } add(g, box(1.25, 0.32, 0.36, '#ef4444'), 0, 0.72, 0); add(g, box(0.55, 0.16, 0.32, '#1e293b'), -0.18, 0.92, 0); const hb = cyl(0.04, 0.04, 0.72, '#94a3b8', 10); hb.rotation.x = Math.PI / 2; add(g, hb, 0.56, 1.08, 0); const hl = sph(0.12, '#fef08a'); hl.material = glowMat('#fef08a', '#fbbf24', 1.8); add(g, hl, 0.82, 0.88, 0); g.visible = false; propsGroup.add(g); propModels.motorcycle = g; }
+{ const g = new THREE.Group(); add(g, box(2.5, 0.62, 1.25, '#3b82f6'), 0, 0.55, 0); add(g, box(1.35, 0.52, 1.08, '#93c5fd'), -0.1, 1.08, 0); for (const [wx, wz] of [[-0.78, 0.62], [0.78, 0.62], [-0.78, -0.62], [0.78, -0.62]]) { const w = cyl(0.28, 0.28, 0.18, '#1e293b', 18); w.rotation.x = Math.PI / 2; add(g, w, wx, 0.28, wz); } for (const hz of [-0.4, 0.4]) { const hl = sph(0.11, '#fef08a'); hl.material = glowMat('#fef08a', '#fbbf24', 1.6); add(g, hl, 1.26, 0.56, hz); } g.visible = false; propsGroup.add(g); propModels.car = g; }
+{ const g = new THREE.Group(); add(g, cone(2.1, 2.5, '#57534e', 24), 0, 1.25, 0); const cr = cyl(0.58, 0.75, 0.28, '#f97316', 18); cr.material = glowMat('#fb923c', '#ef4444', 1.9); add(g, cr, 0, 2.38, 0); g.visible = false; propsGroup.add(g); propModels.volcano = g; }
+{ const g = new THREE.Group(); add(g, box(1.25, 2.3, 0.14, '#1e293b'), 0, 1.25, 0); const scr = box(1.08, 2.04, 0.04, '#38bdf8'); scr.material = glowMat('#e0f2fe', '#38bdf8', 0.85); add(g, scr, 0, 1.25, 0.08); g.visible = false; propsGroup.add(g); propModels.smartphone_giant = g; }
+{ const g = new THREE.Group(); add(g, box(2.4, 4.2, 2.0, '#64748b'), 0, 2.1, 0); for (let wy = 0.8; wy <= 3.6; wy += 0.85) for (let wx = -0.65; wx <= 0.65; wx += 0.65) { const w = box(0.36, 0.45, 0.06, '#fef08a'); w.material = glowMat('#fef08a', '#fbbf24', 0.9); add(g, w, wx, wy, 1.01); } g.visible = false; propsGroup.add(g); propModels.building = g; }
 
 // Interactive 3D Grand Piano with real-time animated white & black keys!
 const pianoWhiteKeys = [], pianoBlackKeys = [];
@@ -929,14 +939,25 @@ function poseGLB(ch, action, lt, x, y, z, ry) {
   }
 }
 
-// Custom unlimited-location 3D backdrop + shadow catcher
+// Custom unlimited-location 3D backdrop + shadow catcher + Open-Source SVG 3D Prop
 const bgTexMap = {};
+const svgPropTexMap = {};
 const texLoader = new THREE.TextureLoader();
 await Promise.all((SB.scenes || []).map(async (sc) => {
   if (sc.bg_image) {
     try { const tex = await texLoader.loadAsync(sc.bg_image); tex.colorSpace = THREE.SRGBColorSpace; bgTexMap[sc.bg_image] = tex; } catch (_) {}
   }
+  if (sc.prop_svg) {
+    try { const tex = await texLoader.loadAsync(sc.prop_svg); tex.colorSpace = THREE.SRGBColorSpace; svgPropTexMap[sc.prop_svg] = tex; } catch (_) {}
+  }
 }));
+
+const svgPropMesh = new THREE.Mesh(
+  new THREE.PlaneGeometry(1.85, 1.85),
+  new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, alphaTest: 0.05, side: THREE.DoubleSide })
+);
+svgPropMesh.visible = false;
+scene.add(svgPropMesh);
 
 const bgBackdropGroup = new THREE.Group();
 const bgPlane = new THREE.Mesh(new THREE.PlaneGeometry(14.5, 25.8), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
@@ -1084,6 +1105,7 @@ function blendPose(A, B, u) {
 function update(t) {
   Object.values(sets).forEach(s => s.visible = false);
   Object.values(propModels).forEach(p => p.visible = false);
+  svgPropMesh.visible = false;
   if (oceanBoat) { oceanBoat.position.y = Math.sin(t * 2.5) * 0.12; oceanBoat.rotation.z = Math.sin(t * 2) * 0.06; }
   if (spacePlanet) { spacePlanet.rotation.y = t * 0.25; }
   for (const m of pool) m.visible = false;
@@ -1095,6 +1117,7 @@ function update(t) {
 
   el('card').style.opacity = 0; el('mean').style.opacity = 0;
   el('bubble').style.opacity = 0; el('title').style.opacity = 0;
+  el('infographic').style.opacity = 0;
 
   let activeIdx = TL.scenes.length - 1;
   for (let i = 0; i < TL.scenes.length; i++) {
@@ -1138,6 +1161,13 @@ function update(t) {
         pianoBlackKeys[i].m.position.y = pianoBlackKeys[i].baseY - press;
       }
     }
+  }
+  if (sc.prop_svg && svgPropTexMap[sc.prop_svg]) {
+    svgPropMesh.visible = true;
+    svgPropMesh.material.map = svgPropTexMap[sc.prop_svg];
+    svgPropMesh.material.needsUpdate = true;
+    svgPropMesh.position.set(x0 + (sc.prop_x !== undefined ? sc.prop_x : 1.75), 2.15 + 0.12 * Math.sin(t * 2.4), sc.prop_z !== undefined ? sc.prop_z : -1.1);
+    svgPropMesh.rotation.y = Math.sin(t * 1.1) * 0.16;
   }
 
   warmLamp.intensity = (setKey === 'room' || activeProp === 'bed') ? 2.2 : 0;
@@ -1209,11 +1239,11 @@ function update(t) {
         const cur = a.beats[bi];
         const beatLt = Math.max(0, lt - (cur.t || 0) * dur);
         P = actionPose(cur.action || 'talk', beatLt, isSpeaker ? env : 0, x0 + ax, az, a.ry || 0, cur.expression || a.expression || 'happy', hat, lookX);
-        if (bi > 0 && beatLt < 0.48) {
+        if (bi > 0 && beatLt < 0.62) {
           const prev = a.beats[bi - 1];
           const prevLt = Math.max(0, lt - (prev.t || 0) * dur);
           const Pprev = actionPose(prev.action || 'talk', prevLt, isSpeaker ? env : 0, x0 + ax, az, a.ry || 0, prev.expression || a.expression || 'happy', hat, lookX);
-          P = blendPose(Pprev, P, smooth5(beatLt / 0.48));
+          P = blendPose(Pprev, P, smooth5(beatLt / 0.62));
         }
       } else {
         P = actionPose(a.action || 'talk', lt, isSpeaker ? env : 0, x0 + ax, az, a.ry || 0, a.expression || sc.expression || 'happy', hat, lookX);
@@ -1340,6 +1370,39 @@ function update(t) {
     fitText(el('bub1'), sc.card_main || '', 68, 36, 2);
     fitText(el('bub2'), sc.card_sub || '', 44, 26, 2);
     popShow(el('bubble'), tl.start + 0.08, tl.end - 0.08, t);
+  }
+  if (sc.infographic && typeof sc.infographic === 'object') {
+    const inf = sc.infographic;
+    const infEl = el('infographic');
+    infEl.style.setProperty('--c', col);
+    const ip = eio(clamp(lt / Math.max(0.5, dur * 0.68)));
+    const esc = s => String(s || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const tag = inf.tag ? `<span class="info-tag">${esc(inf.tag)}</span>` : '';
+    let body = '';
+    if (inf.type === 'stat_counter') {
+      const target = Number(inf.value || 0);
+      const val = Number.isInteger(target) ? Math.round(target * ip) : (target * ip).toFixed(1);
+      const pct = clamp((Number(inf.percent !== undefined ? inf.percent : target) / 100) * ip) * 100;
+      body = `<div class="info-big">${val}${esc(inf.unit || '')}</div><div class="info-sub">${esc(inf.subtitle || '')}</div><div class="info-pbar"><div class="info-pfill" style="width:${pct.toFixed(1)}%"></div></div>`;
+    } else if (inf.type === 'bar_chart' && Array.isArray(inf.items)) {
+      const maxV = Math.max(1, ...inf.items.map(it => Number(it.value || 0)));
+      body = `<div class="info-bars">${inf.items.slice(0, 4).map(it => {
+        const v = Number(it.value || 0);
+        const w = clamp((v / maxV) * ip) * 100;
+        return `<div class="info-brow"><div class="info-blbl">${esc(it.label)}</div><div class="info-btrack"><div class="info-bfill" style="width:${w.toFixed(1)}%"></div></div><div class="info-bval">${Math.round(v * ip)}${esc(it.unit || '')}</div></div>`;
+      }).join('')}</div>`;
+    } else if (inf.type === 'comparison') {
+      body = `<div class="info-comp"><div class="info-cbox"><h4>${esc(inf.left_title)}</h4><p>${esc(inf.left_text)}</p></div><div class="info-vs">VS</div><div class="info-cbox"><h4>${esc(inf.right_title)}</h4><p>${esc(inf.right_text)}</p></div></div>`;
+    } else if (inf.type === 'step_list' && Array.isArray(inf.items)) {
+      body = `<div class="info-steps">${inf.items.slice(0, 4).map((txt, idx) => {
+        const show = clamp((ip * inf.items.length) - idx * 0.55);
+        return `<div class="info-step" style="opacity:${show.toFixed(2)};transform:translateX(${((1 - show) * -36).toFixed(1)}px)"><div class="info-snum">${idx + 1}</div><div class="info-stxt">${esc(txt)}</div></div>`;
+      }).join('')}</div>`;
+    }
+    if (body) {
+      infEl.innerHTML = `<div class="info-card"><div class="info-head"><div class="info-title">${esc(inf.title || '')}</div>${tag}</div>${body}</div>`;
+      popShow(infEl, tl.start + 0.08, tl.end - 0.08, t);
+    }
   }
   el('badge').style.opacity = 1;
 
