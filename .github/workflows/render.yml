@@ -64,6 +64,7 @@ jobs:
           sudo apt-get install -y -qq ffmpeg google-chrome-stable || sudo apt-get install -y -qq ffmpeg chromium-browser
           pip install -q edge-tts numpy pillow playwright
           if [ -n "${{ inputs.voice_sample_file }}" ]; then
+            pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
             pip install -q coqui-tts
           fi
           npm install @fontsource/nunito
@@ -79,10 +80,10 @@ jobs:
             "${{ inputs.callback_base_url }}/voice_samples/${VFILE}" -o raw_voice.bin || true
           if [ ! -s raw_voice.bin ] || file raw_voice.bin | grep -qiE "HTML|ASCII text"; then
             echo "HTTP download blocked or invalid, falling back to FTPS..."
-            curl -f -sS --ftp-ssl -k -u "$FTP_USER:$FTP_PASS" \
+            curl -f -sS --connect-timeout 15 --max-time 60 --ftp-ssl -k -u "$FTP_USER:$FTP_PASS" \
               "ftp://ftp.conductingtrainer.com/voice_samples/${VFILE}" -o raw_voice.bin
           fi
-          ffmpeg -y -loglevel error -i raw_voice.bin -ar 22050 -ac 1 -af "highpass=f=80,loudnorm" voice_sample.wav
+          ffmpeg -y -loglevel error -i raw_voice.bin -t 30 -ar 22050 -ac 1 -af "highpass=f=80,loudnorm" voice_sample.wav
           ls -lh voice_sample.wav
 
       - name: Generate Storyboard JSON via Gemini API
