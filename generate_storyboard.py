@@ -49,18 +49,20 @@ def gen_bg_gemini(prompt, api_key, out_path):
     return False
 
 def gen_bg_pollinations(prompt, out_path):
-    try:
-        q = urllib.parse.quote(prompt)
-        url = f"https://image.pollinations.ai/prompt/{q}?width=720&height=1280&nologo=true&model=flux"
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            data = resp.read()
-        if len(data) > 5000:
-            with open(out_path, "wb") as f:
-                f.write(data)
-            return True
-    except Exception:
-        pass
+    for attempt in range(2):
+        try:
+            q = urllib.parse.quote(prompt)
+            url = f"https://image.pollinations.ai/prompt/{q}?width=720&height=1280&nologo=true&seed={attempt+1}"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                ctype = resp.headers.get("Content-Type", "")
+                data = resp.read()
+            if "image" in ctype and len(data) > 8000:
+                with open(out_path, "wb") as f:
+                    f.write(data)
+                return True
+        except Exception:
+            pass
     return False
 
 def main():
@@ -87,8 +89,9 @@ def main():
     }
     v_id, v_a, v_b = voice_map.get(lang_mode, voice_map["id_only"])
 
-    system_prompt = f"""Kamu adalah sutradara film animasi kartun 3D pastel vertikal (9:16 TikTok/Reels/Shorts).
-Gaya visual 3D pastel clay & desain karakter chibi-kartun sudah paten, TAPI KARAKTER (umur, gender, baju, jas, jubah, kacamata, jenggot, topi), LOKASI, PROPERTI, KAMERA, DAN KOREOGRAFI GERAKAN 100% BEBAS & FLEKSIBEL mengikuti topik apa pun (politik, agama, budaya, sosial, pendidikan, percintaan, berita, dll)!
+    system_prompt = f"""Kamu adalah sutradara film animasi kartun/game 3D vertikal (9:16 TikTok/Reels/Shorts).
+JANGAN membuat struktur video yang kaku atau berulang-ulang! Setiap video harus unik, sinematik, dan benar-benar sesuai alur cerita & lokasi spesifik dari input user.
+Contoh: jika input tentang "Kampus UPI Bandung", kamu HARUS merakit bangunan ikonik **Villa Isola** (gedung putih Art Deco melengkung, kubah/rotunda tengah, sayap simetris, tangga depan, taman hijau) di `custom_objects` + latar `bg_prompt` yang sesuai, bukan kota generik!
 
 Buatlah JSON storyboard dengan struktur PERSIS seperti ini (hanya JSON valid, tanpa markdown):
 {{
@@ -96,81 +99,62 @@ Buatlah JSON storyboard dengan struktur PERSIS seperti ini (hanya JSON valid, ta
   "badge": "Label kategori atas (maks 24 karakter)",
   "characters": {{
     "tokoh1": {{
-      "gender": "male",
-      "age": "adult",
-      "outfit": "formal_suit",
-      "shirt": "#1e293b",
-      "pants": "#0f172a",
-      "tie": "#dc2626",
-      "skin": "#f3c9a6",
-      "hair": "#3a2a26",
-      "glasses": true,
-      "beard": false,
-      "hat": "none"
-    }},
-    "tokoh2": {{
-      "gender": "female",
-      "age": "adult",
-      "outfit": "casual",
-      "shirt": "#f472b6",
-      "pants": "#334155",
-      "skin": "#ffd9bd",
-      "hair": "#5a3a2e",
-      "glasses": false,
-      "beard": false,
-      "hat": "hijab"
+      "gender": "male", "age": "teen", "outfit": "casual",
+      "shirt": "#dc2626", "pants": "#1e293b", "skin": "#f3c9a6", "hair": "#3a2a26",
+      "glasses": false, "beard": false, "hat": "none"
     }}
   }},
   "scenes": [
     {{
-      "set": "town",
-      "bg_prompt": "Cute 3D pastel clay-style Indonesian parliament building or city hall hall with soft lighting, vertical 9:16, empty foreground floor, no characters, no people, no text",
-      "prop": "podium_mic",
-      "prop_x": 0,
-      "prop_z": 0.45,
-      "fx": "none",
+      "set": "park",
+      "bg_prompt": "Cute 3D pastel clay-style Villa Isola UPI Bandung historic white art deco campus building with lush green garden and blue sky, soft cinematic lighting, vertical 9:16, empty foreground floor, no characters, no people, no text",
+      "custom_objects": [
+        {{"shape": "cylinder", "r": 2.4, "h": 3.4, "col": "#f8fafc", "x": 0, "y": 1.7, "z": -7.5}},
+        {{"shape": "sphere", "r": 1.7, "col": "#e2e8f0", "x": 0, "y": 3.6, "z": -7.5}},
+        {{"shape": "box", "w": 8.5, "h": 2.4, "d": 2.2, "col": "#f1f5f9", "x": 0, "y": 1.2, "z": -8.2}},
+        {{"shape": "box", "w": 3.2, "h": 0.4, "d": 1.6, "col": "#cbd5e1", "x": 0, "y": 0.2, "z": -5.6}}
+      ],
+      "prop": "none",
+      "fx": "sparkles",
+      "time_of_day": "day",
+      "weather": "none",
       "bg_color": "",
-      "camera": "medium",
-      "cam_from": [-1.2, 1.8, 9.2],
-      "cam_to": [0.8, 1.6, 7.4],
+      "camera": "orbit_left",
+      "transition": "match_cut",
+      "cam_from": [-1.8, 2.0, 10.5],
+      "cam_to": [0.6, 1.6, 7.6],
+      "fov_from": 40,
+      "fov_to": 32,
       "actors": [
         {{
-          "who": "tokoh1",
-          "x": 0,
-          "ry": 0.1,
+          "who": "tokoh1", "x": 0, "ry": 0.15,
           "beats": [
-            {{ "t": 0.0, "action": "walk_in", "expression": "curious" }},
-            {{ "t": 0.35, "action": "speech_podium", "expression": "excited" }}
+            {{"t": 0.0, "action": "walk_in", "expression": "excited"}},
+            {{"t": 0.4, "action": "point", "expression": "happy"}}
           ]
         }}
       ],
       "overlay_type": "title",
-      "title_text": "Berita Politik\\nHari Ini!",
-      "card_main": "",
-      "card_sub": "",
-      "card_meaning": "",
-      "accent_color": "#3f8cff",
+      "title_text": "Selamat Datang\\ndi Kampus UPI!",
+      "card_main": "", "card_sub": "", "card_meaning": "",
+      "accent_color": "#dc2626",
       "speaker": "tokoh1",
-      "speech": "Kalimat narasi yang sesuai topik...",
+      "speech": "Ini dia Villa Isola, ikon paling bersejarah di Kampus UPI Bandung!",
       "voice": "{v_id}"
     }}
   ]
 }}
 
-Panduan Fleksibel (JANGAN monoton atau kaku):
-1. "characters": bebas buat 1–3 karakter sesuai cerita!
-   - "age": "kid" | "teen" | "adult" | "elder"
-   - "outfit": "casual" | "formal_suit" (jas+dasi, cocok politik/bisnis/berita) | "robe" (jubah/gamis, cocok agama/budaya)
-   - "hat": "none" | "kopiah" | "hijab" | "cap" | "astronaut" | "crown"
-   - "hair_style": "short" | "long" | "bald"
-2. "prop": "podium_mic" (pidato/politik/edukasi), "park_bench" (percintaan/sosial/santai), "dining_table" (makan/keluarga), "bed" (tidur), "prayer_mat" (sholat/doa), "study_desk" (pendidikan/kerja), "campfire" (alam/malam), "rocket" (antariksa/tekno), "gift_box" (hadiah/kejutan), "none".
-3. "fx": "none" | "sparkles" | "confetti" | "hearts" (untuk percintaan!) | "fire" | "smoke" | "lava" | "rain" | "snow" | "bubbles".
-4. "actors[].beats": buat 2–3 perubahan gerakan & ekspresi di DALAM satu adegan agar terasa hidup seperti film kartun!
-   - "action": "walk_in" | "walk" | "run" | "jump" | "wave" | "point" | "think" | "pray" | "eat" | "sleep" | "read" | "speech_podium" | "debate" | "argue" | "heart_hands" | "sad_sit" | "dance" | "clap" | "laugh" | "shock" | "whisper" | "salute" | "hug" | "high_five" | "bow" | "cheer" | "float" | "talk" | "idle"
-   - "expression": "happy" | "excited" | "surprised" | "sleepy" | "curious" | "sad" | "angry"
-5. "cam_from" & "cam_to": `[x, y, z]` gerak kamera halus di setiap adegan (contoh `[-1.5, 1.8, 9.5]` ke `[0.5, 1.6, 7.2]`).
-6. "overlay_type": "title" | "card" | "bubble" | "none". Teks card_main maks 22 char, card_sub maks 26 char, card_meaning maks 26 char.
-7. "voice": Narator/Indo: "{v_id}", Target A: "{v_a}", Target B: "{v_b}". Mode bahasa: {lang_mode}."""
+Aturan Kebebasan & Kreativitas (WAJIB dipatuhi):
+1. Buat 4 sampai 8 adegan yang mengalir seperti film pendek/game 3D (JANGAN pakai pola "1 hook + 4 kartu" kecuali memang daftar/kosakata!). Gunakan `overlay_type: "none"` atau `"bubble"` di adegan cerita/aksi biar terasa seperti film kartun, bukan presentasi slide!
+2. "custom_objects": WAJIB isi 4–12 objek 3D (`box`, `cylinder`, `sphere`, `cone`, `torus`, `glow: true` untuk lampu/api) untuk membangun **landmark, bangunan, atau dekorasi khas** sesuai topik (misal: Villa Isola UPI, Monas, Masjid, Kafe, Ruang Kelas, Panggung Konser, Pasar, dll) di z = -4 sampai -10!
+3. "bg_prompt": deskripsi bahasa Inggris gaya 3D pastel clay yang sangat spesifik dengan lokasi adegan (tanpa karakter/teks).
+4. "characters": bebas buat 1–3 karakter (`age`: `kid`|`teen`|`adult`|`elder`, `outfit`: `casual`|`formal_suit`|`robe`, `hat`: `none`|`kopiah`|`hijab`|`cap`|`astronaut`|`crown`, `glasses`, `beard`, atau `"glb": "RobotExpressive.glb"` / `"Xbot.glb"`).
+5. "prop": `piano`, `podium_mic`, `park_bench`, `dining_table`, `bed`, `prayer_mat`, `study_desk`, `campfire`, `rocket`, `gift_box`, `none`.
+6. "fx": `none`, `sparkles`, `confetti`, `hearts`, `fire`, `smoke`, `lava`, `rain`, `snow`, `bubbles`.
+7. "actors[].beats": buat 2–3 transisi aksi & ekspresi di dalam satu adegan (`play_piano`, `type_laptop`, `walk_in`, `walk`, `run`, `jump`, `wave`, `point`, `think`, `pray`, `eat`, `sleep`, `read`, `speech_podium`, `debate`, `argue`, `heart_hands`, `sad_sit`, `dance`, `clap`, `laugh`, `shock`, `whisper`, `salute`, `hug`, `high_five`, `bow`, `cheer`, `float`, `talk`, `idle`).
+8. "camera", "transition", "time_of_day", & "weather": WAJIB sesuai suasana! Pilih `"camera"` dari: `establishing_wide`, `zoom_in`, `zoom_out`, `orbit_left`, `orbit_right`, `orbit_360`, `top_down`, `piano_overhead`, `over_the_shoulder`, `macro_hands`, `low_angle`, `high_angle`, `dolly_zoom`, `dutch_dramatic`, `closeup`, `pan_left`, `pan_right`, `medium` (bisa juga isi `"cam_from"`, `"cam_to"`, `"fov_from"`, `"fov_to"`). Pilih `"transition"` dari: `match_cut`, `whip`, `dip_black`, `flash`. Pilih `"time_of_day"` dari: `day`, `morning`, `golden_hour`, `night`, `dramatic`. Pilih `"weather"` dari: `none`, `rainy` (musim hujan), `dry` (musim kemarau), `spring` (musim semi kelopak bunga), `snow` (musim salju).
+9. "voice": Narator/Indo: "{v_id}", Target A: "{v_a}", Target B: "{v_b}". Mode bahasa: {lang_mode}."""
 
     payload = json.dumps({
         "contents": [{"parts": [{"text": system_prompt + "\n\nMATERI INPUT:\n" + content}]}],

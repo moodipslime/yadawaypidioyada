@@ -146,29 +146,56 @@ for d, st in chunks:
 def pop(freq=520):
     L = int(0.16 * SR); x = np.arange(L) / SR
     f = freq * (1 + 1.2 * np.exp(-x * 40))
-    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 24) * 0.35).astype(np.float32)
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 24) * 0.32).astype(np.float32)
+
+def whoosh():
+    L = int(0.26 * SR); x = np.arange(L) / SR
+    rng_w = np.random.default_rng(123)
+    noise = rng_w.normal(0, 1, L).astype(np.float32)
+    env_w = np.sin(np.pi * x / 0.26) ** 1.5
+    # Smooth low-pass sweep feel using moving average + soft sub
+    k = np.ones(18, dtype=np.float32) / 18.0
+    filtered = np.convolve(noise, k, mode="same")
+    sub = np.sin(2 * np.pi * np.cumsum(140 * np.exp(-x * 6) + 55) / SR) * 0.35
+    return ((filtered * 0.28 + sub * 0.18) * env_w).astype(np.float32)
+
+def sparkle_ding():
+    L = int(0.45 * SR); x = np.arange(L) / SR
+    sig = (np.sin(2 * np.pi * 1046.5 * x) * 0.4 + np.sin(2 * np.pi * 1567.98 * x) * 0.3 + np.sin(2 * np.pi * 2093.0 * x) * 0.2)
+    return (sig * np.exp(-x * 9) * (1 - np.exp(-x * 200)) * 0.25).astype(np.float32)
+
+def add_sfx(buf, clip, t_sec):
+    s = int(t_sec * SR)
+    if s < 0 or s >= len(buf): return
+    e = min(len(buf), s + len(clip))
+    buf[s:e] += clip[:e - s]
 
 sfx = np.zeros(n, dtype=np.float32)
 for i, sc in enumerate(sb.get("scenes", [])):
-    if sc.get("overlay_type") in ("card", "bubble") or sc.get("fx") in ("sparkles", "confetti"):
-        st = scenes_tl[i]["start"] + 0.1
-        p = pop()
-        s = int(st * SR)
-        if s >= 0 and s + len(p) <= n:
-            sfx[s:s + len(p)] += p
+    st = scenes_tl[i]["start"]
+    if i > 0:
+        add_sfx(sfx, whoosh(), max(0.0, st - 0.12))
+    if sc.get("overlay_type") in ("card", "bubble", "title"):
+        add_sfx(sfx, pop(560), st + 0.08)
+    if sc.get("fx") in ("sparkles", "confetti", "hearts"):
+        add_sfx(sfx, sparkle_ding(), st + 0.14)
 
 bgm = np.zeros(n, dtype=np.float32)
 chords = [[261.63, 329.63, 392.00, 493.88], [220.0, 261.63, 329.63, 392.0],
           [174.61, 220.0, 261.63, 329.63], [196.0, 246.94, 293.66, 392.0]]
-step = 0.25
+has_piano = any(
+    sc.get("prop") == "piano" or any(a.get("action") == "play_piano" or any(b.get("action") == "play_piano" for b in a.get("beats", [])) for a in sc.get("actors", []))
+    for sc in sb.get("scenes", [])
+)
+step = 0.20 if has_piano else 0.25
 for i in range(int(total / step)):
     ch = chords[(i // 16) % 4]
     f = ch[[0, 1, 2, 3, 2, 1][i % 6]] * (2 if i % 8 == 7 else 1)
-    s = int(i * step * SR); L = min(int(0.5 * SR), n - s)
+    s = int(i * step * SR); L = min(int((0.75 if has_piano else 0.5) * SR), n - s)
     if L <= 0: continue
     x = np.arange(L) / SR
-    note = (np.sin(2 * np.pi * f * x) + 0.25 * np.sin(4 * np.pi * f * x)) * np.exp(-x * 7) * (1 - np.exp(-x * 150))
-    bgm[s:s + L] += note.astype(np.float32) * 0.06
+    note = (np.sin(2 * np.pi * f * x) + 0.35 * np.sin(4 * np.pi * f * x) + 0.12 * np.sin(6 * np.pi * f * x)) * np.exp(-x * (4.5 if has_piano else 7)) * (1 - np.exp(-x * 180))
+    bgm[s:s + L] += note.astype(np.float32) * (0.11 if has_piano else 0.06)
 fade = min(int(1.2 * SR), n)
 if fade > 0:
     bgm[-fade:] *= np.linspace(1, 0, fade)
