@@ -578,7 +578,7 @@ async function init() {
         : [{ who: charList[0].id, x: 0 }]);
 
     if (hasViz) {
-      const vizY = scActors.length ? 650 : 780;
+      const vizY = scActors.length ? 580 : 760;
       const vizScale = scActors.length ? 0.96 : 1.08;
       const vizImg = sc.viz_svg ? imgCache.get(sc.viz_svg) : null;
       drawViz2D(ctx, sc, ct, lt, W * 0.5, vizY, vizScale, vizImg);

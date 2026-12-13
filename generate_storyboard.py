@@ -276,8 +276,8 @@ Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
    - Motion Graphics & Data: `"chart_3d"` (`bars: [{{"label": "A", "value": 80}}]`), `"timeline_3d"` (`steps: ["Tahap 1", "Tahap 2"]`).
    Saat `"viz_3d"` aktif, gunakan aksi `"point"` atau `"talk"` pada aktor agar tangan & tatapan karakter menunjuk ke diagram!
 6. "prop": `piano`, `podium_mic`, `park_bench`, `dining_table`, `bed`, `prayer_mat`, `study_desk`, `campfire`, `rocket`, `gift_box`, `motorcycle`, `car`, `volcano`, `smartphone_giant`, `building`, `none`.
-7. "prop_query": (opsional, jika tidak memakai `viz_3d`) 1–2 kata bahasa Inggris untuk objek tambahan open-source.
-8. "infographic": (opsional pendukung HUD) gunakan hanya bila tidak menumpuk dengan `viz_3d` (`stat_counter`, `bar_chart`, `comparison`, `step_list`). Utamakan objek 3D (`viz_3d`) sebagai pusat informasi!
+7. "prop_query": WAJIB diisi 1–3 kata bahasa Inggris di setiap adegan (misal `"microscope"`, `"rocket"`, `"volcano"`, `"money bag"`, `"stethoscope"`, `"books"`) agar sistem selalu mengunduh ikon/objek SVG berwarna yang sesuai topik adegan tersebut!
+8. "infographic": `none` (utamakan `"viz_3d"` holografis gaya Jarvis agar tidak bertumpuk).
 9. "social_overlay", "keyword_pop", "split_screen", "shake", "lightning": fitur penahan retensi opsional sesuai konteks cerita.
 10. "fx": `none`, `fire`, `smoke`, `lava`, `rain`, `snow`, `bubbles`.
 11. "actors[].beats": buat 2–3 transisi aksi & ekspresi halus di tiap adegan (`point`, `talk`, `think`, `walk_in`, `walk`, `run`, `jump`, `wave`, `raise_hand`, `thumbs_up`, `palm_up`, `play_piano`, `type_laptop`, `pray`, `eat`, `read`, `speech_podium`, `debate`, `argue`, `clap`, `laugh`, `shock`, `salute`, `bow`, `cheer`, `idle`).

@@ -44,25 +44,57 @@ function drawCallout(ctx, x1, y1, x2, y2, label, color = '#38bdf8') {
   ctx.restore();
 }
 
-function drawBackdropPanel(ctx, cx, cy, w, h, title) {
+function drawBackdropPanel(ctx, cx, cy, w, h, title, t = 0) {
   ctx.save();
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
-  ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
-  ctx.shadowBlur = 32;
-  rr(ctx, cx - w / 2, cy - h / 2, w, h, 28);
-  ctx.fill();
-  ctx.shadowBlur = 0;
+  // Cardless Jarvis Hologram HUD: subtle radial glow + rotating dashed rings + corner brackets (NO solid card!)
+  const rg = ctx.createRadialGradient(cx, cy, 20, cx, cy, w * 0.45);
+  rg.addColorStop(0, 'rgba(14, 165, 233, 0.14)');
+  rg.addColorStop(0.65, 'rgba(56, 189, 248, 0.05)');
+  rg.addColorStop(1, 'rgba(14, 165, 233, 0)');
+  ctx.fillStyle = rg;
+  ctx.beginPath(); ctx.arc(cx, cy, w * 0.48, 0, Math.PI * 2); ctx.fill();
 
-  ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
-  ctx.lineWidth = 2.5;
+  // Outer rotating dashed hologram ring
+  ctx.save();
+  ctx.translate(cx, cy + 12);
+  ctx.rotate(t * 0.35);
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.32)';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([18, 12]);
+  ctx.beginPath(); ctx.arc(0, 0, 195, 0, Math.PI * 2); ctx.stroke();
+  ctx.rotate(-t * 0.65);
+  ctx.strokeStyle = 'rgba(34, 211, 238, 0.24)';
+  ctx.setLineDash([8, 14]);
+  ctx.beginPath(); ctx.arc(0, 0, 152, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+
+  // Corner reticle brackets [   ]
+  const x0 = cx - w / 2, x1 = cx + w / 2;
+  const y0 = cy - h / 2, y1 = cy + h / 2;
+  const br = 26;
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.68)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(x0, y0 + br); ctx.lineTo(x0, y0); ctx.lineTo(x0 + br, y0);
+  ctx.moveTo(x1 - br, y0); ctx.lineTo(x1, y0); ctx.lineTo(x1, y0 + br);
+  ctx.moveTo(x0, y1 - br); ctx.lineTo(x0, y1); ctx.lineTo(x0 + br, y1);
+  ctx.moveTo(x1 - br, y1); ctx.lineTo(x1, y1); ctx.lineTo(x1, y1 - br);
   ctx.stroke();
 
   if (title) {
-    ctx.fillStyle = '#38bdf8';
-    ctx.font = '900 22px Nunito, sans-serif';
+    const label = String(title).toUpperCase();
+    ctx.font = '900 20px Nunito, sans-serif';
+    const tw = ctx.measureText(label).width + 36;
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+    rr(ctx, cx - tw / 2, y0 + 8, tw, 34, 999);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.6)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = '#7dd3fc';
     ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    ctx.fillText(String(title).toUpperCase(), cx, cy - h / 2 + 20);
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, cx, y0 + 25);
   }
   ctx.restore();
 }
@@ -165,7 +197,7 @@ export function drawViz2D(ctx, sc, t, lt, cx, cy, scale = 1, vizImg = null) {
     lifecycle: params.title || params.label || 'Siklus Kehidupan',
     cutaway_layers: params.title || params.label || 'Struktur Lapisan',
   };
-  drawBackdropPanel(ctx, 0, 0, W, H, titles[mode] || 'Visualisasi 2D');
+  drawBackdropPanel(ctx, 0, 0, W, H, titles[mode] || 'Visualisasi 2D', t);
 
   // Content area centered at (0, 18)
   ctx.translate(0, 18);
@@ -543,14 +575,20 @@ export function drawViz2D(ctx, sc, t, lt, cx, cy, scale = 1, vizImg = null) {
         ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.stroke();
         drawStageIcon2D(ctx, st.icon || 'circle', 0, 0, 52, col, t);
         ctx.restore();
-        ctx.fillStyle = '#f8fafc';
         ctx.font = '800 18px Nunito, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(String(st.label || `Tahap ${idx + 1}`).slice(0, 16), sx, 58);
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.88)';
+        const lblTxt = String(st.label || `Tahap ${idx + 1}`).slice(0, 16);
+        ctx.strokeText(lblTxt, sx, 58);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillText(lblTxt, sx, 58);
         if (st.sublabel) {
-          ctx.fillStyle = '#94a3b8';
           ctx.font = '700 14px Nunito, sans-serif';
-          ctx.fillText(String(st.sublabel).slice(0, 18), sx, 82);
+          const subTxt = String(st.sublabel).slice(0, 18);
+          ctx.strokeText(subTxt, sx, 82);
+          ctx.fillStyle = '#bae6fd';
+          ctx.fillText(subTxt, sx, 82);
         }
       });
     } else if (Array.isArray(params.layers) && params.layers.length) {

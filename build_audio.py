@@ -142,19 +142,25 @@ def read_wav(p):
     return d
 
 cast_defs = sb.get("characters", {})
+default_char_id = next(iter(cast_defs.keys()), "narrator")
+default_gender = cast_defs.get(default_char_id, {}).get("gender", "male")
 t = 0.0
 scenes_tl = []
 chunks = []
 
 for idx, sc in enumerate(sb.get("scenes", [])):
     lid = f"s{idx}"
-    voice = sc.get("voice") or "id-ID-GadisNeural"
+    voice = sc.get("voice") or ("id-ID-ArdiNeural" if default_gender == "male" else "id-ID-GadisNeural")
     speech = (sc.get("speech") or "...").strip()
-    sp = sc.get("speaker", "girl")
-    gender = sc.get("voice_gender") or cast_defs.get(sp, {}).get("gender", "male" if "Ardi" in voice or "Guy" in voice or "Sardor" in voice or "boy" in sp else "female")
-    if gender == "male" and voice == "id-ID-GadisNeural":
+    sp = sc.get("speaker") or default_char_id
+    sp_def = cast_defs.get(sp) or cast_defs.get(default_char_id) or {}
+    if len(cast_defs) == 1:
+        gender = default_gender
+    else:
+        gender = sc.get("voice_gender") or sp_def.get("gender") or default_gender
+    if gender == "male" and "Gadis" in voice:
         voice = "id-ID-ArdiNeural"
-    elif gender == "female" and voice == "id-ID-ArdiNeural":
+    elif gender == "female" and "Ardi" in voice:
         voice = "id-ID-GadisNeural"
     expr = sc.get("expression", "happy")
     style_map = {
