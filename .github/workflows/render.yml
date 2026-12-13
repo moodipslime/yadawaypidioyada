@@ -92,18 +92,28 @@ jobs:
             -c:a aac -b:a 160k -shortest -movflags +faststart output.mp4
           ls -lh output.mp4
 
+      - name: Save MP4 as GitHub Actions Artifact (Backup)
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.job_uid }}
+          path: output.mp4
+          retention-days: 7
+
       - name: Upload MP4 to Dewaweb Hosting
         run: |
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 output.mp4)
-          TITLE=$(python3 -c "import json; print(json.load(open('storyboard.json')).get('title','Video 3D'))")
+          TITLE=$(python3 -c "import json; print(json.load(open('storyboard.json')).get('title','Video 2D'))")
           SB=$(cat storyboard.json)
-          curl -f -X POST "${{ inputs.callback_base_url }}/upload.php" \
+          RESP=$(curl -sS -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" \
+            -X POST "${{ inputs.callback_base_url }}/upload.php" \
             -F "secret=${{ inputs.upload_secret }}" \
             -F "job_uid=${{ inputs.job_uid }}" \
             -F "title=$TITLE" \
             -F "duration_sec=$DUR" \
             -F "storyboard_json=$SB" \
-            -F "video=@output.mp4"
+            -F "video=@output.mp4")
+          echo "Upload response: ${RESP:0:400}"
+          echo "$RESP" | grep -q '"ok":true' || { echo "Upload ditolak WAF/WebShield Dewaweb! Video tetap bisa didownload di GitHub Actions Artifacts (video-${{ inputs.job_uid }})."; exit 1; }
 
       - name: Notify Dewaweb if failed
         if: failure()
