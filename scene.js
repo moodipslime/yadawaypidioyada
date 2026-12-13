@@ -3,6 +3,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
@@ -188,6 +189,73 @@ composer.addPass(new RenderPass(scene, camera));
 const bloomPass = new UnrealBloomPass(new THREE.Vector2(Math.round(W * RES), Math.round(H * RES)), 0.12, 0.35, 1.25);
 composer.addPass(bloomPass);
 composer.addPass(new OutputPass());
+
+// Cinematic Color Grade + 3-Way Split Tone + Subtle Ink Edge + Film Grain (adopted from claude-animated-shorts grade.ts & STYLE_BIBLE)
+const CinematicGradeShader = {
+  uniforms: {
+    tDiffuse: { value: null },
+    uRes: { value: new THREE.Vector2(Math.round(W * RES), Math.round(H * RES)) },
+    uSeed: { value: 0.0 },
+    uGolden: { value: 0.0 },
+    uPanelDirect: { value: 0.0 },
+  },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `
+    uniform sampler2D tDiffuse;
+    uniform vec2 uRes;
+    uniform float uSeed;
+    uniform float uGolden;
+    uniform float uPanelDirect;
+    varying vec2 vUv;
+    float hash12(vec2 p) {
+      vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+      p3 += dot(p3, p3.yzx + 33.33);
+      return fract((p3.x + p3.y) * p3.z);
+    }
+    void main() {
+      vec4 tex = texture2D(tDiffuse, vUv);
+      vec3 c = tex.rgb;
+      if (uPanelDirect < 0.5) {
+        // Subtle crispness + micro ink-edge definition on 3D geometry
+        vec2 px = 1.0 / uRes;
+        vec3 n = texture2D(tDiffuse, vUv + vec2(0.0, px.y)).rgb;
+        vec3 s = texture2D(tDiffuse, vUv - vec2(0.0, px.y)).rgb;
+        vec3 e = texture2D(tDiffuse, vUv + vec2(px.x, 0.0)).rgb;
+        vec3 w = texture2D(tDiffuse, vUv - vec2(px.x, 0.0)).rgb;
+        float edge = length(abs(n - s) + abs(e - w));
+        float ink = smoothstep(0.28, 0.72, edge) * 0.18;
+        c *= (1.0 - ink);
+      }
+      // S-curve contrast (deep darks, punchy highlights)
+      c = clamp(c, 0.0, 1.0);
+      c = mix(c, c * c * (3.0 - 2.0 * c), 0.24);
+      // Zone-based saturation (rich Pixar / Zelva vibrance)
+      const vec3 W = vec3(0.2126, 0.7152, 0.0722);
+      float y = dot(c, W);
+      float wS = 1.0 - smoothstep(0.0, 0.50, y);
+      float wH = smoothstep(0.45, 1.0, y);
+      float wM = 1.0 - wS - wH;
+      float sat = mix(1.16, 1.05, uGolden) * wM + 0.98 * wS + 1.24 * wH;
+      c = clamp(vec3(y) + sat * (c - vec3(y)), 0.0, 1.0);
+      // 3-way split tone: cool blue/purple shadows + warm key highlights
+      vec3 tintS = mix(vec3(-0.012, -0.004, 0.024), vec3(0.002, -0.008, 0.032), uGolden);
+      vec3 tintH = mix(vec3(0.016, 0.008, -0.008), vec3(0.028, 0.010, -0.014), uGolden);
+      c = clamp(c + wS * tintS + wH * tintH, 0.0, 1.0);
+      // Gentle cinematic vignette
+      vec2 p = vUv * 2.0 - 1.0;
+      float r = length(p) * 0.70710678;
+      float vig = mix(0.11, 0.16, uGolden);
+      c *= 1.0 - vig * smoothstep(0.45, 1.0, r);
+      // Deterministic film grain (strongest in mids, fades in blacks/whites)
+      float gMask = clamp(1.0 - pow(2.0 * y - 1.0, 2.0), 0.0, 1.0);
+      float grain = (hash12(floor(vUv * uRes * 0.65) + uSeed) - 0.5) * 0.026 * gMask;
+      c = clamp(c + grain, 0.0, 1.0);
+      gl_FragColor = vec4(c, tex.a);
+    }
+  `
+};
+const gradePass = new ShaderPass(CinematicGradeShader);
+composer.addPass(gradePass);
 
 // Dual-falloff AO contact shadow texture (tight core + soft wide penumbra)
 const contactTex = (() => {
@@ -1187,7 +1255,8 @@ function update(t) {
     focusY = 1.7;
     focusZ = -9.5;
   } else if (Array.isArray(sc.cam_from) && Array.isArray(sc.cam_to)) {
-    const u = eio(p);
+    // Ease-out gliding burst: crisp initial move decaying into a smooth cinematic hold (STYLE_BIBLE)
+    const u = 1 - Math.pow(1 - clamp(p), 2.35);
     camX = x0 + lerp(sc.cam_from[0], sc.cam_to[0], u);
     camY = lerp(sc.cam_from[1], sc.cam_to[1], u);
     camZ = lerp(sc.cam_from[2], sc.cam_to[2], u);
@@ -1407,6 +1476,10 @@ function update(t) {
   sun.position.set(focus.x + sunX, sunY, focus.z + sunZ); sun.target.position.copy(focus);
   fillLight.position.set(focus.x - 6, 5, focus.z + 5); fillLight.target.position.copy(focus);
   rimLight.position.set(focus.x - 4.5, 6.5, focus.z - 6); rimLight.target.position.copy(focus);
+
+  gradePass.uniforms.uSeed.value = Math.floor(t * 30) * 0.137;
+  gradePass.uniforms.uGolden.value = (tod === 'golden_hour' || tod === 'dramatic') ? 1.0 : 0.0;
+  gradePass.uniforms.uPanelDirect.value = isPanelDirect ? 1.0 : 0.0;
 }
 
 window.renderAt = t => { update(t); composer.render(); return true; };

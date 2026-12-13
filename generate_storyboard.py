@@ -240,15 +240,18 @@ Buatlah JSON storyboard dengan struktur PERSIS seperti ini (hanya JSON valid, ta
   ]
 }}
 
-Aturan Kebebasan & Kreativitas (WAJIB dipatuhi):
-1. Buat 4 sampai 8 adegan yang mengalir seperti film pendek/game 3D (JANGAN pakai pola "1 hook + 4 kartu" kecuali memang daftar/kosakata!). Gunakan `overlay_type: "none"` atau `"bubble"` di adegan cerita/aksi biar terasa seperti film kartun, bukan presentasi slide!
+Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
+1. Formula Naskah Viral:
+   - Kalimat 1 = **HOOK langsung** (paradox/fakta mengejutkan/situasi kocak berisiko, TANPA basa-basi "halo guys" atau intro logo!).
+   - Lanjut **Setting konkret** -> **Eskalasi 2-4 beat** (aksi makin kacau/menegangkan + properti visual yang harfiah menggambarkan kalimat) -> **Momen Misteri / Pivot** -> **Payoff/Punchline singkat** tepat di kalimat terakhir.
+   - Durasi & Tempo: 5–8 adegan mengalir cepat & padat (~10–16 kata per adegan, tanpa jeda kosong). Gunakan `overlay_type: "none"` atau `"bubble"` di adegan cerita biar terasa seperti film kartun, bukan slide presentasi!
 2. "custom_objects": WAJIB isi 4–12 objek 3D (`box`, `cylinder`, `sphere`, `cone`, `torus`, `glow: true` untuk lampu/api) untuk membangun **landmark, bangunan, atau dekorasi khas** sesuai topik (misal: Villa Isola UPI, Monas, Masjid, Kafe, Ruang Kelas, Panggung Konser, Pasar, dll) di z = -4 sampai -10!
-3. "bg_prompt": deskripsi bahasa Inggris gaya 3D pastel clay yang sangat spesifik dengan lokasi adegan (tanpa karakter/teks).
+3. "bg_prompt": deskripsi bahasa Inggris gaya 3D pastel clay / painted toon yang sangat spesifik dengan lokasi adegan (tanpa karakter/teks).
 4. "characters": WAJIB buat karakter yang UNIK dan BERBEDA di setiap video (jangan itu-itu saja!). Pilih `age`: `kid`|`teen`|`adult`|`elder`, `hair_style`: `short_parted`|`spiky`|`bob`|`ponytail`|`twin_buns`|`slick_back`|`bald`, `outfit`: `casual`|`hoodie`|`jacket`|`sport`|`formal_suit`|`robe`, `hat`: `none`|`kopiah`|`hijab`|`cap`|`astronaut`|`crown`, `glasses`, `beard`, warna kulit/rambut/baju bervariasi (atau `"glb": "RobotExpressive.glb"` / `"Xbot.glb"`).
 5. "prop": `piano`, `podium_mic`, `park_bench`, `dining_table`, `bed`, `prayer_mat`, `study_desk`, `campfire`, `rocket`, `gift_box`, `none`.
 6. "fx": `none`, `sparkles`, `confetti`, `hearts`, `fire`, `smoke`, `lava`, `rain`, `snow`, `bubbles`.
 7. "actors[].beats": buat 2–3 transisi aksi & ekspresi di dalam satu adegan (`raise_hand`, `thumbs_up`, `peace`, `fist`, `ok_sign`, `palm_up`, `play_piano`, `type_laptop`, `walk_in`, `walk`, `run`, `jump`, `wave`, `point`, `think`, `pray`, `eat`, `sleep`, `read`, `speech_podium`, `debate`, `argue`, `heart_hands`, `sad_sit`, `dance`, `clap`, `laugh`, `shock`, `whisper`, `salute`, `hug`, `high_five`, `bow`, `cheer`, `float`, `talk`, `idle`).
-8. "camera", "transition", "time_of_day", & "weather": WAJIB sesuai suasana! Pilih `"camera"` dari: `establishing_wide`, `zoom_in`, `zoom_out`, `orbit_left`, `orbit_right`, `orbit_360`, `top_down`, `piano_overhead`, `over_the_shoulder`, `macro_hands`, `low_angle`, `high_angle`, `dolly_zoom`, `dutch_dramatic`, `closeup`, `pan_left`, `pan_right`, `medium` (bisa juga isi `"cam_from"`, `"cam_to"`, `"fov_from"`, `"fov_to"`). Pilih `"transition"` dari: `match_cut`, `whip`, `dip_black`, `flash`. Pilih `"time_of_day"` dari: `day`, `morning`, `golden_hour`, `night`, `dramatic`. Pilih `"weather"` dari: `none`, `rainy` (musim hujan), `dry` (musim kemarau), `spring` (musim semi kelopak bunga), `snow` (musim salju).
+8. "camera", "transition", "time_of_day", & "weather": WAJIB berubah mengikuti emosi cerita (misal pembukaan `day`/`morning` -> eskalasi `golden_hour` -> klimaks/penjelasan `night`/`dramatic`)! Pilih `"camera"` dari: `establishing_wide`, `zoom_in`, `zoom_out`, `orbit_left`, `orbit_right`, `orbit_360`, `top_down`, `piano_overhead`, `over_the_shoulder`, `macro_hands`, `low_angle`, `high_angle`, `dolly_zoom`, `dutch_dramatic`, `closeup`, `pan_left`, `pan_right`, `medium` (dan isi `"cam_from"`, `"cam_to"`, `"fov_from"`, `"fov_to"` untuk kamera *gliding* yang sinematik!). Pilih `"transition"` dari: `match_cut`, `whip`, `dip_black`, `flash`. Pilih `"weather"` dari: `none`, `rainy` (musim hujan), `dry` (musim kemarau), `spring` (musim semi kelopak bunga), `snow` (musim salju).
 9. "voice": Narator/Indo: "{v_id}", Target A: "{v_a}", Target B: "{v_b}". Mode bahasa: {lang_mode}."""
 
     if sb_ref_b64:

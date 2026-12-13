@@ -217,14 +217,49 @@ for i in range(int(total / step)):
     if L <= 0: continue
     x = np.arange(L) / SR
     note = (np.sin(2 * np.pi * f * x) + 0.35 * np.sin(4 * np.pi * f * x) + 0.12 * np.sin(6 * np.pi * f * x)) * np.exp(-x * (4.5 if has_piano else 7)) * (1 - np.exp(-x * 180))
-    bgm[s:s + L] += note.astype(np.float32) * (0.11 if has_piano else 0.06)
+    bgm[s:s + L] += note.astype(np.float32) * (0.12 if has_piano else 0.085)
+    # Warm bass root on every 4th beat (adopted from claude-animated-shorts music bed)
+    if i % 4 == 0:
+        Lb = min(int(0.95 * SR), n - s)
+        xb = np.arange(Lb) / SR
+        bass_f = ch[0] * 0.5
+        bass = np.sin(2 * np.pi * bass_f * xb) * np.exp(-xb * 3.2) * (1 - np.exp(-xb * 80))
+        bgm[s:s + Lb] += bass.astype(np.float32) * 0.09
+
+# Automatic BGM ducking under voiceover (adopted from claude-animated-shorts mix.py)
+duck_target = np.ones(n, dtype=np.float32)
+pre_s, post_s = int(0.08 * SR), int(0.14 * SR)
+for d, st in chunks:
+    s0 = max(0, int(st * SR) - pre_s)
+    e0 = min(n, int(st * SR) + len(d) + post_s)
+    duck_target[s0:e0] = 0.45  # ~ -7 dB while narrator speaks, blooms back up in gaps
+
+# Smooth gain envelope (exponential attack/release)
+win = max(1, int(0.09 * SR))
+kernel = np.ones(win, dtype=np.float32) / win
+duck_env = np.convolve(duck_target, kernel, mode="same")
+bgm *= duck_env
+
 fade = min(int(1.2 * SR), n)
 if fade > 0:
     bgm[-fade:] *= np.linspace(1, 0, fade)
 
-mix = voice_track + sfx + bgm
-mix = np.clip(mix / max(1.0, np.abs(mix).max() / 0.95), -1, 1)
-with wave.open(os.path.join(D, "mix.wav"), "wb") as w:
+mix = voice_track + sfx * 0.95 + bgm
+# Soft-knee limiter + -1.2 dBTP ceiling
+peak = max(1e-6, float(np.abs(mix).max()))
+if peak > 0.87:
+    mix = np.tanh(mix / (peak * 0.95)) * 0.87
+raw_mix = os.path.join(D, "mix_raw.wav")
+final_mix = os.path.join(D, "mix.wav")
+with wave.open(raw_mix, "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((mix * 32767).astype(np.int16).tobytes())
+try:
+    subprocess.run([
+        "ffmpeg", "-y", "-loglevel", "error", "-i", raw_mix,
+        "-af", "loudnorm=I=-15:TP=-1.2:LRA=4", final_mix
+    ], check=True)
+    os.remove(raw_mix)
+except Exception:
+    os.replace(raw_mix, final_mix)
 print("ok")
