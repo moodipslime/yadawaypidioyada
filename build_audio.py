@@ -193,23 +193,54 @@ def add_sfx(buf, clip, t_sec):
     buf[s:e] += clip[:e - s]
 
 sfx = np.zeros(n, dtype=np.float32)
+rng_env = np.random.default_rng(77)
+for i, sc in enumerate(sb.get("scenes", [])):
+    s0 = int(scenes_tl[i]["start"] * SR)
+    s1 = min(n, int(scenes_tl[i]["end"] * SR))
+    L = s1 - s0
+    if L <= 0:
+        continue
+    wth = sc.get("weather", "none")
+    fxn = sc.get("fx", "none")
+    prp = sc.get("prop", "none")
+    if wth in ("rainy", "hujan"):
+        rain = rng_env.normal(0, 1, L).astype(np.float32)
+        rain = np.convolve(rain, np.ones(14, dtype=np.float32) / 14.0, mode="same")
+        sfx[s0:s1] += rain * 0.045
+    if fxn in ("fire", "lava"):
+        x_f = np.arange(L) / SR
+        rumble = (np.sin(2 * np.pi * 62 * x_f) + 0.6 * np.sin(2 * np.pi * 93 * x_f)).astype(np.float32)
+        crackle = (rng_env.random(L) > 0.997).astype(np.float32) * 0.25
+        sfx[s0:s1] += (rumble * 0.04 + crackle)
+    if prp in ("motorcycle", "car"):
+        x_e = np.arange(L) / SR
+        eng = (np.sin(2 * np.pi * 78 * x_e) + 0.5 * np.sin(2 * np.pi * 156 * x_e)).astype(np.float32)
+        sfx[s0:s1] += eng * 0.025
 
 bgm = np.zeros(n, dtype=np.float32)
-chords = [[261.63, 329.63, 392.00, 493.88], [220.0, 261.63, 329.63, 392.0],
-          [174.61, 220.0, 261.63, 329.63], [196.0, 246.94, 293.66, 392.0]]
+mood = (sb.get("mood") or "upbeat").lower()
+mood_presets = {
+    "tense": ([[220.0, 261.63, 329.63, 392.0], [174.61, 220.0, 261.63, 329.63], [146.83, 174.61, 220.0, 261.63], [164.81, 207.65, 246.94, 329.63]], 0.28, 6.5, 0.085),
+    "comedy": ([[261.63, 329.63, 392.0, 523.25], [293.66, 369.99, 440.0, 587.33], [196.0, 246.94, 293.66, 392.0], [261.63, 329.63, 392.0, 523.25]], 0.20, 10.5, 0.095),
+    "warm": ([[174.61, 220.0, 261.63, 329.63], [196.0, 246.94, 293.66, 392.0], [164.81, 196.0, 246.94, 293.66], [220.0, 261.63, 329.63, 392.0]], 0.34, 4.2, 0.08),
+    "lofi": ([[220.0, 261.63, 329.63, 392.0], [196.0, 246.94, 293.66, 349.23], [174.61, 220.0, 261.63, 329.63], [164.81, 196.0, 246.94, 329.63]], 0.30, 5.5, 0.08),
+    "upbeat": ([[261.63, 329.63, 392.0, 493.88], [220.0, 261.63, 329.63, 392.0], [174.61, 220.0, 261.63, 329.63], [196.0, 246.94, 293.66, 392.0]], 0.24, 7.0, 0.088),
+}
+chords, step, decay, amp = mood_presets.get(mood, mood_presets["upbeat"])
 has_piano = any(
     sc.get("prop") == "piano" or any(a.get("action") == "play_piano" or any(b.get("action") == "play_piano" for b in a.get("beats", [])) for a in sc.get("actors", []))
     for sc in sb.get("scenes", [])
 )
-step = 0.20 if has_piano else 0.25
+if has_piano:
+    step, decay, amp = 0.20, 4.5, 0.12
 for i in range(int(total / step)):
     ch = chords[(i // 16) % 4]
     f = ch[[0, 1, 2, 3, 2, 1][i % 6]] * (2 if i % 8 == 7 else 1)
-    s = int(i * step * SR); L = min(int((0.75 if has_piano else 0.5) * SR), n - s)
+    s = int(i * step * SR); L = min(int((0.75 if has_piano else 0.55) * SR), n - s)
     if L <= 0: continue
     x = np.arange(L) / SR
-    note = (np.sin(2 * np.pi * f * x) + 0.35 * np.sin(4 * np.pi * f * x) + 0.12 * np.sin(6 * np.pi * f * x)) * np.exp(-x * (4.5 if has_piano else 7)) * (1 - np.exp(-x * 180))
-    bgm[s:s + L] += note.astype(np.float32) * (0.12 if has_piano else 0.085)
+    note = (np.sin(2 * np.pi * f * x) + 0.35 * np.sin(4 * np.pi * f * x) + 0.12 * np.sin(6 * np.pi * f * x)) * np.exp(-x * decay) * (1 - np.exp(-x * 180))
+    bgm[s:s + L] += note.astype(np.float32) * amp
     # Warm bass root on every 4th beat (adopted from claude-animated-shorts music bed)
     if i % 4 == 0:
         Lb = min(int(0.95 * SR), n - s)

@@ -157,6 +157,12 @@ Buatlah JSON storyboard dengan struktur PERSIS seperti ini (hanya JSON valid, ta
 {{
   "title": "Judul singkat video (maks 60 karakter)",
   "badge": "Label kategori atas (maks 24 karakter)",
+  "mood": "upbeat",
+  "social_meta": {{
+    "hook_title": "Judul hook viral maksimal 70 karakter sesuai prompt",
+    "caption": "Caption sosmed 2-3 kalimat menarik + CTA sesuai prompt",
+    "hashtags": "#edukasi #fakta #shorts #fyp"
+  }},
   "characters": {{
     "tokoh1": {{
       "gender": "male", "age": "teen", "outfit": "casual",
@@ -175,12 +181,11 @@ Buatlah JSON storyboard dengan struktur PERSIS seperti ini (hanya JSON valid, ta
         {{"shape": "box", "w": 3.2, "h": 0.4, "d": 1.6, "col": "#cbd5e1", "x": 0, "y": 0.2, "z": -5.6}}
       ],
       "prop": "none",
-      "fx": "sparkles",
+      "fx": "none",
       "time_of_day": "day",
       "weather": "none",
       "bg_color": "",
       "camera": "orbit_left",
-      "transition": "match_cut",
       "cam_from": [-1.8, 2.0, 10.5],
       "cam_to": [0.6, 1.6, 7.6],
       "fov_from": 40,
@@ -206,8 +211,11 @@ Buatlah JSON storyboard dengan struktur PERSIS seperti ini (hanya JSON valid, ta
 }}
 
 Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
-1. Formula Naskah Viral:
-   - Kalimat 1 = **HOOK langsung** (paradox/fakta mengejutkan/situasi kocak berisiko, TANPA basa-basi "halo guys" atau intro logo!).
+1. Formula Hook & Naskah Viral (WAJIB langsung dari PROMPT user!):
+   - `scenes[0]` WAJIB menjadi **HOOK PENAHAN SCROLL** yang digali langsung dari inti prompt user (fakta mengejutkan/paradoks/ancaman/komedi ekstrem dari topik itu — DILARANG basa-basi "halo guys", "kali ini kita akan membahas", atau intro generik!).
+   - Di `scenes[0]`, WAJIB isi `overlay_type: "title"` dengan `title_text` 3–6 kata paling bikin penasaran dari prompt (misal `"NEKAT NAIK 2 MOTOR?!"`, `"RAHASIA TERSEMBUNYI..."`), ekspresi/aksi dramatis (`shock`, `point`, `laugh`, `jump`), dan kamera `closeup` / `dolly_zoom` / `dutch_dramatic`!
+   - `mood`: pilih `"tense"` (berita serius/bahaya/misteri), `"comedy"` (lucu/konyol), `"warm"` (religi/sedih/inspiratif), `"lofi"` (edukasi/tutorial/penjelasan), atau `"upbeat"` (semangat/promo).
+   - `social_meta`: WAJIB buat `hook_title`, `caption` sosmed siap upload, dan `hashtags` relevan dari prompt.
    - Lanjut **Setting konkret** -> **Eskalasi 2-4 beat** (aksi makin kacau/menegangkan + properti visual yang harfiah menggambarkan kalimat) -> **Momen Misteri / Pivot** -> **Payoff/Punchline singkat** tepat di kalimat terakhir.
    - Durasi & Tempo: 5–8 adegan mengalir cepat & padat (~10–16 kata per adegan, tanpa jeda kosong). Gunakan `overlay_type: "none"` atau `"bubble"` di adegan cerita biar terasa seperti film kartun, bukan slide presentasi!
 2. "custom_objects": WAJIB isi 4–12 objek 3D (`box`, `cylinder`, `sphere`, `cone`, `torus`, `glow: true` untuk lampu/api) untuk membangun **landmark, bangunan, atau dekorasi khas** sesuai topik (misal: Villa Isola UPI, Monas, Masjid, Kafe, Ruang Kelas, Panggung Konser, Pasar, dll) di z = -4 sampai -10!

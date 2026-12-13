@@ -993,12 +993,34 @@ const svgPropMesh = new THREE.Mesh(
 svgPropMesh.visible = false;
 scene.add(svgPropMesh);
 
+const roadTex = (() => {
+  const t = makeNoiseTex(512, 707, (g, s, r) => {
+    g.fillStyle = '#334155'; g.fillRect(0, 0, s, s);
+    for (let i = 0; i < 6000; i++) {
+      const v = 40 + Math.floor(r() * 30);
+      g.fillStyle = `rgb(${v},${v + 6},${v + 14})`;
+      g.fillRect(r() * s, r() * s, 2, 2);
+    }
+    g.fillStyle = '#f8fafc'; g.fillRect(18, 0, 14, s); g.fillRect(s - 32, 0, 14, s);
+    g.fillStyle = '#fbbf24';
+    for (let y = 0; y < s; y += 64) g.fillRect(s / 2 - 7, y, 14, 34);
+  }, 4);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+})();
+
+const themedFloor = new THREE.Mesh(
+  new THREE.PlaneGeometry(24, 18),
+  new THREE.MeshStandardMaterial({ color: '#475569', roughness: 0.85, metalness: 0.05 })
+);
+themedFloor.rotation.x = -Math.PI / 2; themedFloor.position.set(0, 0.0, -0.5); themedFloor.receiveShadow = true;
+
 const bgBackdropGroup = new THREE.Group();
 const bgPlane = new THREE.Mesh(new THREE.PlaneGeometry(14.5, 25.8), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
 bgPlane.position.set(0, 4.2, -9.5);
-const shadowFloor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: 0.36 }));
-shadowFloor.rotation.x = -Math.PI / 2; shadowFloor.position.y = 0.01; shadowFloor.receiveShadow = true;
-bgBackdropGroup.add(bgPlane, shadowFloor); bgBackdropGroup.visible = false;
+const shadowFloor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: 0.38 }));
+shadowFloor.rotation.x = -Math.PI / 2; shadowFloor.position.y = 0.015; shadowFloor.receiveShadow = true;
+bgBackdropGroup.add(bgPlane, themedFloor, shadowFloor); bgBackdropGroup.visible = false;
 scene.add(bgBackdropGroup);
 
 // Dynamic 3D Custom Landmark / Environment Objects per scene!
@@ -1168,6 +1190,14 @@ function update(t) {
     bgBackdropGroup.visible = true; bgBackdropGroup.position.x = x0;
     bgPlane.material.map = customTex; bgPlane.material.needsUpdate = true;
     bgPlane.position.set(0, 4.2, -9.5);
+    themedFloor.visible = true;
+    if (setKey === 'city') { themedFloor.material.map = roadTex; themedFloor.material.color.set('#ffffff'); }
+    else if (setKey === 'park') { themedFloor.material.map = grassColorTex; themedFloor.material.color.set('#ffffff'); }
+    else if (setKey === 'room') { themedFloor.material.map = null; themedFloor.material.color.set('#d4a373'); }
+    else if (setKey === 'ocean') { themedFloor.material.map = null; themedFloor.material.color.set('#e9c46a'); }
+    else if (setKey === 'space') { themedFloor.material.map = null; themedFloor.material.color.set('#1e293b'); }
+    else { themedFloor.material.map = null; themedFloor.material.color.set('#475569'); }
+    themedFloor.material.needsUpdate = true;
     shadowFloor.visible = true;
   } else {
     bgBackdropGroup.visible = false; sets[setKey].visible = true;
