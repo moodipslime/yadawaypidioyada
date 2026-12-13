@@ -221,11 +221,7 @@ Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
    - **Pattern Interrupt (<3.5 detik/adegan)**: 5–8 adegan mengalir cepat & padat (~9–15 kata per adegan, tanpa jeda kosong). Gunakan `overlay_type: "none"`, `"bubble"`, atau `infographic` di adegan cerita biar terasa seperti film kartun modern!
 2. "custom_objects": WAJIB isi 4–12 objek 3D (`box`, `cylinder`, `sphere`, `cone`, `torus`, `glow: true` untuk lampu/api) untuk membangun **landmark, bangunan, atau dekorasi khas** sesuai topik (misal: Villa Isola UPI, Monas, Masjid, Kafe, Ruang Kelas, Panggung Konser, Pasar, dll) di z = -4 sampai -10!
 3. "bg_prompt": deskripsi bahasa Inggris gaya 3D pastel clay / painted toon yang sangat spesifik dengan lokasi adegan (tanpa karakter/teks).
-4. "characters": WAJIB pakai model 3D `.glb` hasil download (JANGAN pakai karakter manual polos!) dan buat BERBEDA di setiap video! Pilih `"glb"` dari:
-   - Animasi tulang penuh (skeletal rigged): `"Soldier.glb"`, `"Michelle.glb"`, `"RobotExpressive.glb"`, `"Xbot.glb"`
-   - Cowok Sloyd: `"sloyd:0d5pz78p"` (Boy), `"sloyd:wyqwqeu0"` (Adventure), `"sloyd:98qwjwad"` (Action Hero), `"sloyd:30pk5rmo"` (Adventurer Boy), `"sloyd:6ei8w3ie"` (Chibi), `"sloyd:8hddbgna"` (Roblox), `"sloyd:q2acw69n"` (Robot)
-   - Cewek Sloyd: `"sloyd:lw9oz2u1"` (Girl), `"sloyd:k81l5ayt"` (Princess), `"sloyd:yjd3gt8y"` (Onesie)
-   - WAJIB isi variasi `"build"` (`"normal"` | `"fat"` | `"chubby"` | `"slim"` | `"athletic"` | `"tall"`), `"shirt"` (hex), `"pants"` (hex), `"shoe"` (hex), `"hair"` (hex), dan `"gender"` (`"male"` | `"female"`)!
+4. "characters": gunakan karakter 3D artikulasi penuh bawaan (JANGAN pakai `"glb"`) dan buat tampilannya BERBEDA di setiap video! Variasikan `"gender"` (`"male"` | `"female"`), `"age"` (`"kid"` | `"teen"` | `"adult"`), `"outfit"` (`"casual"` | `"formal"` | `"sport"` | `"school"`), `"hair_style"` (`"short_parted"` | `"bob"` | `"ponytail"` | `"twin_buns"` | `"spiky"` | `"slick_back"`), `"shirt"` (hex), `"pants"` (hex), `"skin"` (hex), `"hair"` (hex), `"glasses"` (bool), `"beard"` (bool), `"hat"` (`"none"` | `"kopiah"` | `"hijab"` | `"cap"` | `"crown"`), dan `"hijab_color"` (hex jika hijab)!
 5. "prop": `piano`, `podium_mic`, `park_bench`, `dining_table`, `bed`, `prayer_mat`, `study_desk`, `campfire`, `rocket`, `gift_box`, `motorcycle`, `car`, `volcano`, `smartphone_giant`, `building`, `none`.
 6. "prop_query": (OPSIONAL tapi SANGAT DIANJURKAN!) 1–2 kata bahasa Inggris untuk objek apa saja di dunia nyata (mesin akan otomatis mencocokkan ke **64 model 3D `.glb` Sloyd** seperti `Boy Character`, `Dinosaur`, `Robotic Wolf`, `Penguin Plush`, `Spiked Baseball Cap`, `Shop`, atau **200.000+ ilustrasi open-source Iconify** seperti `"hospital"`, `"airplane"`, `"pizza"`, `"money bag"`, `"police car"`, `"earth globe"`).
 7. "infographic": (WAJIB pakai di 2–4 adegan jika materi berisi data/fakta/edukasi/berita/perbandingan/langkah!) Objek JSON untuk infografis animasi bergerak:
@@ -292,48 +288,10 @@ Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
     raw_json = re.sub(r"^```json\s*|\s*```$", "", raw_json, flags=re.M)
     sb = json.loads(raw_json)
 
-    # On-demand Sloyd 372-model GLB downloader (keeps repo lightweight while unlocking all 372 models)
-    try:
-        cat_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sloyd_catalog.json")
-        sloyd_cat = json.load(open(cat_path, encoding="utf-8")) if os.path.exists(cat_path) else []
-        if sloyd_cat:
-            male_ids = ["0d5pz78p", "wyqwqeu0", "98qwjwad", "30pk5rmo", "6ei8w3ie", "8hddbgna", "q2acw69n"]
-            female_ids = ["lw9oz2u1", "k81l5ayt", "yjd3gt8y"]
-            os.makedirs("models", exist_ok=True)
-            for c_idx, (ck, cv) in enumerate((sb.get("characters") or {}).items()):
-                g = str(cv.get("glb") or "")
-                if not g:
-                    pool = female_ids if cv.get("gender") == "female" else male_ids
-                    pick = pool[(abs(hash(raw_input + ck)) + c_idx) % len(pool)]
-                    g = f"sloyd:{pick}"
-                if g in ("Soldier.glb", "Michelle.glb"):
-                    fpath = os.path.join("models", g)
-                    if not os.path.exists(fpath):
-                        url = f"https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/{g}"
-                        raw_glb = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=25).read()
-                        if len(raw_glb) > 10000:
-                            with open(fpath, "wb") as gf:
-                                gf.write(raw_glb)
-                    if os.path.exists(fpath):
-                        print(f"Downloaded rigged 3D GLB for {ck} -> models/{g}")
-                    continue
-                if g.startswith("sloyd:"):
-                    sid = g.split(":", 1)[1].strip()
-                    entry = next((x for x in sloyd_cat if x["id"] == sid), sloyd_cat[abs(hash(raw_input + ck)) % len(sloyd_cat)])
-                    fname = f"sloyd_{entry['id']}.glb"
-                    fpath = os.path.join("models", fname)
-                    if not os.path.exists(fpath):
-                        raw_glb = urllib.request.urlopen(urllib.request.Request(entry["url"], headers={"User-Agent": "Mozilla/5.0"}), timeout=25).read()
-                        if len(raw_glb) > 10000:
-                            with open(fpath, "wb") as gf:
-                                gf.write(raw_glb)
-                    if os.path.exists(fpath):
-                        cv["glb"] = fname
-                        print(f"Downloaded Sloyd 3D GLB for {ck} -> models/{fname}")
-                    else:
-                        cv.pop("glb", None)
-    except Exception as e:
-        print("Warning Sloyd GLB fetch:", e)
+    # Ensure characters always use built-in articulated 3D Pixar-style rigs (no downloaded GLB characters)
+    for cv in (sb.get("characters") or {}).values():
+        if isinstance(cv, dict):
+            cv.pop("glb", None)
 
     # Generate clean 3D-styled background images & open-source SVG props per scene
     for idx, sc in enumerate(sb.get("scenes", [])):

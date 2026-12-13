@@ -991,11 +991,7 @@ async function makeGLBCharacter(spec) {
 }
 
 for (const [key, spec] of Object.entries(charDefs)) {
-  let ch = null;
-  if (spec.glb) {
-    try { ch = await makeGLBCharacter(spec); } catch (e) { console.warn('GLB load failed, fallback:', e); }
-  }
-  if (!ch) ch = makeCharacter(spec, seedIdx++);
+  const ch = makeCharacter(spec, seedIdx++);
   scene.add(ch.root);
   cast[key] = ch;
 }
