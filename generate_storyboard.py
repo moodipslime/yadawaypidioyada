@@ -183,8 +183,8 @@ Buat minimal 2 karakter berbeda di `"characters"` (cowok & cewek / yunior & ahli
     }
     extra_style_block = style_directives.get(video_style, "")
 
-    system_prompt = f"""Kamu adalah sutradara film animasi 3D profesional, dokumenter sains internasional, & motion graphics edukasi vertikal (9:16 TikTok/Reels/Shorts).
-JANGAN membuat struktur video yang kaku atau berulang-ulang! Setiap video harus sinematik, kaya visual 3D, dan benar-benar menyesuaikan topik, mekanisme, & lokasi spesifik dari input user.
+    system_prompt = f"""Kamu adalah sutradara film animasi 2D vektor profesional (gaya Kurzgesagt/Vox/kartun modern), dokumenter sains internasional, & motion graphics edukasi vertikal (9:16 TikTok/Reels/Shorts).
+JANGAN membuat struktur video yang kaku atau berulang-ulang! Setiap video harus sinematik, kaya visual 2D animasi & infografis, dan benar-benar menyesuaikan topik, mekanisme, & lokasi spesifik dari input user.
 {extra_style_block}
 
 Buatlah JSON storyboard dengan struktur PERSIS seperti ini (hanya JSON valid, tanpa markdown):
