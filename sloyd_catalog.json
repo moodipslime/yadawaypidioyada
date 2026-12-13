@@ -1,1490 +1,4430 @@
 [
   {
-    "id": "rhuf7ozl",
-    "url": "https://api.sloyd.ai/api/jobs/rhuf7ozl/download?format=glb"
-  },
-  {
-    "id": "x29vgjrt",
-    "url": "https://api.sloyd.ai/api/jobs/x29vgjrt/download?format=glb"
-  },
-  {
-    "id": "56bc2sms",
-    "url": "https://api.sloyd.ai/api/jobs/56bc2sms/download?format=glb"
-  },
-  {
-    "id": "u09o4sdo",
-    "url": "https://api.sloyd.ai/api/jobs/u09o4sdo/download?format=glb"
-  },
-  {
-    "id": "wc2psfcz",
-    "url": "https://api.sloyd.ai/api/jobs/wc2psfcz/download?format=glb"
-  },
-  {
-    "id": "urw6es6e",
-    "url": "https://api.sloyd.ai/api/jobs/urw6es6e/download?format=glb"
-  },
-  {
-    "id": "q2acw69n",
-    "url": "https://api.sloyd.ai/api/jobs/q2acw69n/download?format=glb"
-  },
-  {
-    "id": "5rdq2fos",
-    "url": "https://api.sloyd.ai/api/jobs/5rdq2fos/download?format=glb"
-  },
-  {
-    "id": "2koepd4v",
-    "url": "https://api.sloyd.ai/api/jobs/2koepd4v/download?format=glb"
-  },
-  {
     "id": "oj0uinrx",
+    "name": "oj0uinrx",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/oj0uinrx/download?format=glb"
   },
   {
+    "id": "rhuf7ozl",
+    "name": "Free characters 3D models",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/rhuf7ozl/download?format=glb"
+  },
+  {
+    "id": "2koepd4v",
+    "name": "Free fantasy &amp; medieval 3D models",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/2koepd4v/download?format=glb"
+  },
+  {
+    "id": "5gbangns",
+    "name": "Free animals &amp; creatures 3D models",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/5gbangns/download?format=glb"
+  },
+  {
+    "id": "nb94mf09",
+    "name": "Free props &amp; items 3D models",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/nb94mf09/download?format=glb"
+  },
+  {
+    "id": "tvqd336n",
+    "name": "Free 3d printing 3D models",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/tvqd336n/download?format=glb"
+  },
+  {
+    "id": "wc2psfcz",
+    "name": "Free toys &amp; collectibles 3D models",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/wc2psfcz/download?format=glb"
+  },
+  {
+    "id": "56bc2sms",
+    "name": "Free weapons &amp; armor 3D models",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/56bc2sms/download?format=glb"
+  },
+  {
+    "id": "u5mfamp3",
+    "name": "Free sci-fi &amp; technology 3D models",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/u5mfamp3/download?format=glb"
+  },
+  {
+    "id": "femx0hxu",
+    "name": "Free architecture &amp; buildings 3D models",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/femx0hxu/download?format=glb"
+  },
+  {
+    "id": "aue29sw6",
+    "name": "Free nature &amp; plants 3D models",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/aue29sw6/download?format=glb"
+  },
+  {
+    "id": "7nj0wgx6",
+    "name": "Free vehicles 3D models",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/7nj0wgx6/download?format=glb"
+  },
+  {
+    "id": "ql03qslm",
+    "name": "Free products &amp; e-commerce 3D models",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ql03qslm/download?format=glb"
+  },
+  {
+    "id": "8hddbgna",
+    "name": "Free roblox 3D models",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/8hddbgna/download?format=glb"
+  },
+  {
     "id": "gm7nfw9y",
+    "name": "Free furniture &amp; home 3D models",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/gm7nfw9y/download?format=glb"
   },
   {
     "id": "w1y2cssl",
+    "name": "GardenGnome",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/w1y2cssl/download?format=glb"
   },
   {
+    "id": "p5lgrhq7",
+    "name": "Sword",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/p5lgrhq7/download?format=glb"
+  },
+  {
+    "id": "1elv4kb9",
+    "name": "Sofa",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1elv4kb9/download?format=glb"
+  },
+  {
     "id": "sdg3ol88",
+    "name": "SkateboardingTeenBoy",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/sdg3ol88/download?format=glb"
   },
   {
     "id": "s68cy9mr",
+    "name": "FitnessWoman",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/s68cy9mr/download?format=glb"
   },
   {
-    "id": "tvqd336n",
-    "url": "https://api.sloyd.ai/api/jobs/tvqd336n/download?format=glb"
+    "id": "xe2y6ict",
+    "name": "Car",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/xe2y6ict/download?format=glb"
   },
   {
     "id": "ukgyhh82",
+    "name": "AdventurerCharacter",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/ukgyhh82/download?format=glb"
   },
   {
+    "id": "b285j8v9",
+    "name": "Sneaker",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/b285j8v9/download?format=glb"
+  },
+  {
+    "id": "15xwds62",
+    "name": "Torch",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/15xwds62/download?format=glb"
+  },
+  {
+    "id": "yjghgwcv",
+    "name": "Octopus",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/yjghgwcv/download?format=glb"
+  },
+  {
+    "id": "8x6s6woa",
+    "name": "Robotic Wolf",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/8x6s6woa/download?format=glb"
+  },
+  {
     "id": "0d5pz78p",
+    "name": "Boy Character",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/0d5pz78p/download?format=glb"
   },
   {
-    "id": "8hddbgna",
-    "url": "https://api.sloyd.ai/api/jobs/8hddbgna/download?format=glb"
+    "id": "ytipshua",
+    "name": "Fresh Fish Bait &amp; Tackle Shop",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ytipshua/download?format=glb"
+  },
+  {
+    "id": "ca003v4g",
+    "name": "Abstract Logo",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ca003v4g/download?format=glb"
+  },
+  {
+    "id": "q2acw69n",
+    "name": "Robot Character",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/q2acw69n/download?format=glb"
+  },
+  {
+    "id": "s5y7tu1n",
+    "name": "Penguin Plush",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/s5y7tu1n/download?format=glb"
+  },
+  {
+    "id": "h3pnwg3j",
+    "name": "Dinosaur",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/h3pnwg3j/download?format=glb"
+  },
+  {
+    "id": "6xno4wty",
+    "name": "Spiked Baseball Cap",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/6xno4wty/download?format=glb"
   },
   {
     "id": "m6zy4dll",
+    "name": "AlienWarrior",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/m6zy4dll/download?format=glb"
   },
   {
     "id": "h51z06mg",
+    "name": "GingerbreadCookie",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/h51z06mg/download?format=glb"
   },
   {
     "id": "lu9fs9km",
+    "name": "Purple Cat Character",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/lu9fs9km/download?format=glb"
   },
   {
     "id": "yjd3gt8y",
+    "name": "CowOnesieCharacter",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/yjd3gt8y/download?format=glb"
   },
   {
     "id": "n1eh9iju",
+    "name": "CartoonCat",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/n1eh9iju/download?format=glb"
   },
   {
     "id": "91asbzhc",
+    "name": "AdventurerCat",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/91asbzhc/download?format=glb"
   },
   {
     "id": "9j87hrf1",
+    "name": "Frog Character",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/9j87hrf1/download?format=glb"
   },
   {
+    "id": "or9arjbu",
+    "name": "Mak A Big 3d Elephant",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/or9arjbu/download?format=glb"
+  },
+  {
+    "id": "s7c2mwut",
+    "name": "s7c2mwut",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/s7c2mwut/download?format=glb"
+  },
+  {
     "id": "9aqsf9mf",
+    "name": "9aqsf9mf",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/9aqsf9mf/download?format=glb"
   },
   {
+    "id": "3tspg3rw",
+    "name": "3tspg3rw",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/3tspg3rw/download?format=glb"
+  },
+  {
     "id": "xtm5ecqz",
+    "name": "High Poly Pensive Gloomy Gargoyle",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/xtm5ecqz/download?format=glb"
   },
   {
+    "id": "urw6es6e",
+    "name": "urw6es6e",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/urw6es6e/download?format=glb"
+  },
+  {
+    "id": "y2fln77b",
+    "name": "Detailed Leaf Pendant",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/y2fln77b/download?format=glb"
+  },
+  {
+    "id": "qcybsvdr",
+    "name": "qcybsvdr",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/qcybsvdr/download?format=glb"
+  },
+  {
+    "id": "dp67grms",
+    "name": "Cartoon Cupcake",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/dp67grms/download?format=glb"
+  },
+  {
+    "id": "0v1k49y7",
+    "name": "0v1k49y7",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/0v1k49y7/download?format=glb"
+  },
+  {
     "id": "nijbacb3",
+    "name": "Un Nounours Qui Tient Un Coeur Fa\u00e7on Orlinski",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/nijbacb3/download?format=glb"
   },
   {
     "id": "3b0x59dn",
+    "name": "3b0x59dn",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/3b0x59dn/download?format=glb"
   },
   {
     "id": "sk69xv52",
+    "name": "sk69xv52",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/sk69xv52/download?format=glb"
   },
   {
+    "id": "nkgr2gg0",
+    "name": "nkgr2gg0",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/nkgr2gg0/download?format=glb"
+  },
+  {
+    "id": "eezjyo2a",
+    "name": "Cube Cartoonish Style Shark",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/eezjyo2a/download?format=glb"
+  },
+  {
+    "id": "oc3ojiy1",
+    "name": "A Slingshot",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/oc3ojiy1/download?format=glb"
+  },
+  {
+    "id": "l4gdq6g5",
+    "name": "A Roblox Flare Gun",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/l4gdq6g5/download?format=glb"
+  },
+  {
+    "id": "rzw92don",
+    "name": "A Roblox Rocket Laucher",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/rzw92don/download?format=glb"
+  },
+  {
     "id": "dqfy0kqg",
+    "name": "A Roblox Rpg",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/dqfy0kqg/download?format=glb"
   },
   {
+    "id": "9tdyc0g2",
+    "name": "A Staff",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/9tdyc0g2/download?format=glb"
+  },
+  {
+    "id": "h9xuer0x",
+    "name": "A Roblox Spear",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/h9xuer0x/download?format=glb"
+  },
+  {
+    "id": "vqpkq6im",
+    "name": "A Roblox Grenade",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vqpkq6im/download?format=glb"
+  },
+  {
     "id": "bdzudph4",
+    "name": "bdzudph4",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/bdzudph4/download?format=glb"
   },
   {
     "id": "wh63ab6b",
+    "name": "Space Man",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/wh63ab6b/download?format=glb"
   },
   {
     "id": "5sv5pzc6",
+    "name": "5sv5pzc6",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/5sv5pzc6/download?format=glb"
   },
   {
     "id": "u1uo73on",
+    "name": "u1uo73on",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/u1uo73on/download?format=glb"
   },
   {
+    "id": "xxdvjqbk",
+    "name": "xxdvjqbk",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/xxdvjqbk/download?format=glb"
+  },
+  {
+    "id": "3xut4x98",
+    "name": "3xut4x98",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/3xut4x98/download?format=glb"
+  },
+  {
+    "id": "lp2sbs70",
+    "name": "Pinker Cupcake In Roblox Style",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/lp2sbs70/download?format=glb"
+  },
+  {
+    "id": "oyqsgfgl",
+    "name": "oyqsgfgl",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/oyqsgfgl/download?format=glb"
+  },
+  {
+    "id": "cprtjpcd",
+    "name": "White Wolf",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/cprtjpcd/download?format=glb"
+  },
+  {
+    "id": "hgub5keu",
+    "name": "Potion Bottle Filled With Lava",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/hgub5keu/download?format=glb"
+  },
+  {
+    "id": "ws0rl9ra",
+    "name": "A Treasure Chest",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ws0rl9ra/download?format=glb"
+  },
+  {
+    "id": "mz4ystck",
+    "name": "Fantasy Bushes",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/mz4ystck/download?format=glb"
+  },
+  {
+    "id": "d58i5hif",
+    "name": "d58i5hif",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/d58i5hif/download?format=glb"
+  },
+  {
+    "id": "z7m9g4wm",
+    "name": "Wooden Barrel",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/z7m9g4wm/download?format=glb"
+  },
+  {
+    "id": "pbzch44m",
+    "name": "Ore Refiner",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/pbzch44m/download?format=glb"
+  },
+  {
     "id": "bromon2m",
+    "name": "bromon2m",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/bromon2m/download?format=glb"
   },
   {
     "id": "m094vpsp",
+    "name": "A Tortoise Demon Hunter",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/m094vpsp/download?format=glb"
   },
   {
+    "id": "1x9e6qbf",
+    "name": "Demon Crocodile Monster Fire",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1x9e6qbf/download?format=glb"
+  },
+  {
     "id": "idqss4ck",
+    "name": "idqss4ck",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/idqss4ck/download?format=glb"
   },
   {
     "id": "6hckmi93",
+    "name": "6hckmi93",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/6hckmi93/download?format=glb"
   },
   {
     "id": "zxeasrgx",
+    "name": "zxeasrgx",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/zxeasrgx/download?format=glb"
   },
   {
-    "id": "6ei8w3ie",
-    "url": "https://api.sloyd.ai/api/jobs/6ei8w3ie/download?format=glb"
-  },
-  {
-    "id": "44mhb32o",
-    "url": "https://api.sloyd.ai/api/jobs/44mhb32o/download?format=glb"
-  },
-  {
-    "id": "7ki1za4f",
-    "url": "https://api.sloyd.ai/api/jobs/7ki1za4f/download?format=glb"
-  },
-  {
-    "id": "wyqwqeu0",
-    "url": "https://api.sloyd.ai/api/jobs/wyqwqeu0/download?format=glb"
-  },
-  {
-    "id": "p2ss5fyh",
-    "url": "https://api.sloyd.ai/api/jobs/p2ss5fyh/download?format=glb"
-  },
-  {
-    "id": "bdv5pare",
-    "url": "https://api.sloyd.ai/api/jobs/bdv5pare/download?format=glb"
-  },
-  {
-    "id": "k81l5ayt",
-    "url": "https://api.sloyd.ai/api/jobs/k81l5ayt/download?format=glb"
-  },
-  {
-    "id": "98qwjwad",
-    "url": "https://api.sloyd.ai/api/jobs/98qwjwad/download?format=glb"
-  },
-  {
-    "id": "i4zoca8d",
-    "url": "https://api.sloyd.ai/api/jobs/i4zoca8d/download?format=glb"
-  },
-  {
-    "id": "qtuyroiq",
-    "url": "https://api.sloyd.ai/api/jobs/qtuyroiq/download?format=glb"
-  },
-  {
-    "id": "2fv2lxd6",
-    "url": "https://api.sloyd.ai/api/jobs/2fv2lxd6/download?format=glb"
-  },
-  {
-    "id": "vyauzscc",
-    "url": "https://api.sloyd.ai/api/jobs/vyauzscc/download?format=glb"
-  },
-  {
-    "id": "kxkvgl75",
-    "url": "https://api.sloyd.ai/api/jobs/kxkvgl75/download?format=glb"
-  },
-  {
-    "id": "q1r7649w",
-    "url": "https://api.sloyd.ai/api/jobs/q1r7649w/download?format=glb"
-  },
-  {
-    "id": "g39wy74p",
-    "url": "https://api.sloyd.ai/api/jobs/g39wy74p/download?format=glb"
-  },
-  {
-    "id": "b8z2sk1c",
-    "url": "https://api.sloyd.ai/api/jobs/b8z2sk1c/download?format=glb"
-  },
-  {
-    "id": "30pk5rmo",
-    "url": "https://api.sloyd.ai/api/jobs/30pk5rmo/download?format=glb"
-  },
-  {
-    "id": "tc1wswqr",
-    "url": "https://api.sloyd.ai/api/jobs/tc1wswqr/download?format=glb"
-  },
-  {
-    "id": "ctiuc9nz",
-    "url": "https://api.sloyd.ai/api/jobs/ctiuc9nz/download?format=glb"
-  },
-  {
-    "id": "es6437v8",
-    "url": "https://api.sloyd.ai/api/jobs/es6437v8/download?format=glb"
-  },
-  {
-    "id": "m4zgxn2h",
-    "url": "https://api.sloyd.ai/api/jobs/m4zgxn2h/download?format=glb"
-  },
-  {
-    "id": "iypg4mwt",
-    "url": "https://api.sloyd.ai/api/jobs/iypg4mwt/download?format=glb"
-  },
-  {
-    "id": "a6cel6pl",
-    "url": "https://api.sloyd.ai/api/jobs/a6cel6pl/download?format=glb"
-  },
-  {
-    "id": "psd6x3mv",
-    "url": "https://api.sloyd.ai/api/jobs/psd6x3mv/download?format=glb"
-  },
-  {
-    "id": "ltg8b7rr",
-    "url": "https://api.sloyd.ai/api/jobs/ltg8b7rr/download?format=glb"
-  },
-  {
-    "id": "2a0ysl87",
-    "url": "https://api.sloyd.ai/api/jobs/2a0ysl87/download?format=glb"
-  },
-  {
-    "id": "4tu50t27",
-    "url": "https://api.sloyd.ai/api/jobs/4tu50t27/download?format=glb"
-  },
-  {
-    "id": "owa69p2r",
-    "url": "https://api.sloyd.ai/api/jobs/owa69p2r/download?format=glb"
-  },
-  {
-    "id": "5001wz7l",
-    "url": "https://api.sloyd.ai/api/jobs/5001wz7l/download?format=glb"
-  },
-  {
-    "id": "z10z9i2g",
-    "url": "https://api.sloyd.ai/api/jobs/z10z9i2g/download?format=glb"
-  },
-  {
-    "id": "uebm6zfo",
-    "url": "https://api.sloyd.ai/api/jobs/uebm6zfo/download?format=glb"
-  },
-  {
-    "id": "388gakzj",
-    "url": "https://api.sloyd.ai/api/jobs/388gakzj/download?format=glb"
-  },
-  {
-    "id": "e2v8kscx",
-    "url": "https://api.sloyd.ai/api/jobs/e2v8kscx/download?format=glb"
-  },
-  {
-    "id": "wgjjc229",
-    "url": "https://api.sloyd.ai/api/jobs/wgjjc229/download?format=glb"
-  },
-  {
-    "id": "sfbs0szt",
-    "url": "https://api.sloyd.ai/api/jobs/sfbs0szt/download?format=glb"
-  },
-  {
-    "id": "rtdrjquz",
-    "url": "https://api.sloyd.ai/api/jobs/rtdrjquz/download?format=glb"
-  },
-  {
-    "id": "32kin1lv",
-    "url": "https://api.sloyd.ai/api/jobs/32kin1lv/download?format=glb"
-  },
-  {
-    "id": "ay7q5pb8",
-    "url": "https://api.sloyd.ai/api/jobs/ay7q5pb8/download?format=glb"
-  },
-  {
-    "id": "dlxw78ez",
-    "url": "https://api.sloyd.ai/api/jobs/dlxw78ez/download?format=glb"
-  },
-  {
-    "id": "xg76u3ue",
-    "url": "https://api.sloyd.ai/api/jobs/xg76u3ue/download?format=glb"
-  },
-  {
-    "id": "4x4q3w72",
-    "url": "https://api.sloyd.ai/api/jobs/4x4q3w72/download?format=glb"
-  },
-  {
-    "id": "ver1w2m6",
-    "url": "https://api.sloyd.ai/api/jobs/ver1w2m6/download?format=glb"
-  },
-  {
-    "id": "iwhg6w2p",
-    "url": "https://api.sloyd.ai/api/jobs/iwhg6w2p/download?format=glb"
-  },
-  {
-    "id": "lw9oz2u1",
-    "url": "https://api.sloyd.ai/api/jobs/lw9oz2u1/download?format=glb"
+    "id": "t8bvcxtb",
+    "name": "t8bvcxtb",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/t8bvcxtb/download?format=glb"
   },
   {
     "id": "cxkc2n1r",
+    "name": "cxkc2n1r",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/cxkc2n1r/download?format=glb"
   },
   {
     "id": "415il5vc",
+    "name": "415il5vc",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/415il5vc/download?format=glb"
   },
   {
-    "id": "bjreszno",
-    "url": "https://api.sloyd.ai/api/jobs/bjreszno/download?format=glb"
+    "id": "nt413shm",
+    "name": "nt413shm",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/nt413shm/download?format=glb"
   },
   {
-    "id": "5xn7g783",
-    "url": "https://api.sloyd.ai/api/jobs/5xn7g783/download?format=glb"
-  },
-  {
-    "id": "0opiaedm",
-    "url": "https://api.sloyd.ai/api/jobs/0opiaedm/download?format=glb"
-  },
-  {
-    "id": "eu27nmwl",
-    "url": "https://api.sloyd.ai/api/jobs/eu27nmwl/download?format=glb"
-  },
-  {
-    "id": "c2z9moox",
-    "url": "https://api.sloyd.ai/api/jobs/c2z9moox/download?format=glb"
-  },
-  {
-    "id": "8rimgiub",
-    "url": "https://api.sloyd.ai/api/jobs/8rimgiub/download?format=glb"
-  },
-  {
-    "id": "ecvfg1p2",
-    "url": "https://api.sloyd.ai/api/jobs/ecvfg1p2/download?format=glb"
-  },
-  {
-    "id": "05538e3y",
-    "url": "https://api.sloyd.ai/api/jobs/05538e3y/download?format=glb"
-  },
-  {
-    "id": "vf8ujlgm",
-    "url": "https://api.sloyd.ai/api/jobs/vf8ujlgm/download?format=glb"
-  },
-  {
-    "id": "0m54cu6s",
-    "url": "https://api.sloyd.ai/api/jobs/0m54cu6s/download?format=glb"
-  },
-  {
-    "id": "m2ztof5l",
-    "url": "https://api.sloyd.ai/api/jobs/m2ztof5l/download?format=glb"
-  },
-  {
-    "id": "qwt9984a",
-    "url": "https://api.sloyd.ai/api/jobs/qwt9984a/download?format=glb"
-  },
-  {
-    "id": "283cj6av",
-    "url": "https://api.sloyd.ai/api/jobs/283cj6av/download?format=glb"
-  },
-  {
-    "id": "6yzq8ohc",
-    "url": "https://api.sloyd.ai/api/jobs/6yzq8ohc/download?format=glb"
-  },
-  {
-    "id": "lyv3q5ik",
-    "url": "https://api.sloyd.ai/api/jobs/lyv3q5ik/download?format=glb"
-  },
-  {
-    "id": "4l1mzcyj",
-    "url": "https://api.sloyd.ai/api/jobs/4l1mzcyj/download?format=glb"
-  },
-  {
-    "id": "h5xret2s",
-    "url": "https://api.sloyd.ai/api/jobs/h5xret2s/download?format=glb"
-  },
-  {
-    "id": "iodzcx37",
-    "url": "https://api.sloyd.ai/api/jobs/iodzcx37/download?format=glb"
-  },
-  {
-    "id": "anv2qazq",
-    "url": "https://api.sloyd.ai/api/jobs/anv2qazq/download?format=glb"
-  },
-  {
-    "id": "0va31bxo",
-    "url": "https://api.sloyd.ai/api/jobs/0va31bxo/download?format=glb"
-  },
-  {
-    "id": "vsqb4ncm",
-    "url": "https://api.sloyd.ai/api/jobs/vsqb4ncm/download?format=glb"
-  },
-  {
-    "id": "jap54wlp",
-    "url": "https://api.sloyd.ai/api/jobs/jap54wlp/download?format=glb"
-  },
-  {
-    "id": "5p9df7aj",
-    "url": "https://api.sloyd.ai/api/jobs/5p9df7aj/download?format=glb"
+    "id": "rl4huacb",
+    "name": "rl4huacb",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/rl4huacb/download?format=glb"
   },
   {
     "id": "c44d6tuk",
+    "name": "c44d6tuk",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/c44d6tuk/download?format=glb"
   },
   {
     "id": "1ubx560r",
+    "name": "1ubx560r",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/1ubx560r/download?format=glb"
   },
   {
     "id": "6kko2od1",
+    "name": "6kko2od1",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/6kko2od1/download?format=glb"
   },
   {
     "id": "6esu32eq",
+    "name": "6esu32eq",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/6esu32eq/download?format=glb"
   },
   {
-    "id": "t2ewhg0k",
-    "url": "https://api.sloyd.ai/api/jobs/t2ewhg0k/download?format=glb"
-  },
-  {
-    "id": "9cx6j2wo",
-    "url": "https://api.sloyd.ai/api/jobs/9cx6j2wo/download?format=glb"
-  },
-  {
-    "id": "o8vunj3f",
-    "url": "https://api.sloyd.ai/api/jobs/o8vunj3f/download?format=glb"
-  },
-  {
-    "id": "vwskkhhq",
-    "url": "https://api.sloyd.ai/api/jobs/vwskkhhq/download?format=glb"
-  },
-  {
-    "id": "7tb4aqnw",
-    "url": "https://api.sloyd.ai/api/jobs/7tb4aqnw/download?format=glb"
-  },
-  {
-    "id": "aiw6o9u2",
-    "url": "https://api.sloyd.ai/api/jobs/aiw6o9u2/download?format=glb"
-  },
-  {
-    "id": "z3p26yeh",
-    "url": "https://api.sloyd.ai/api/jobs/z3p26yeh/download?format=glb"
-  },
-  {
-    "id": "1qitzblk",
-    "url": "https://api.sloyd.ai/api/jobs/1qitzblk/download?format=glb"
-  },
-  {
-    "id": "9qgy90zo",
-    "url": "https://api.sloyd.ai/api/jobs/9qgy90zo/download?format=glb"
-  },
-  {
-    "id": "mxfg2dru",
-    "url": "https://api.sloyd.ai/api/jobs/mxfg2dru/download?format=glb"
-  },
-  {
-    "id": "vdxtwx14",
-    "url": "https://api.sloyd.ai/api/jobs/vdxtwx14/download?format=glb"
-  },
-  {
-    "id": "t6zhhnze",
-    "url": "https://api.sloyd.ai/api/jobs/t6zhhnze/download?format=glb"
-  },
-  {
-    "id": "ov14tvod",
-    "url": "https://api.sloyd.ai/api/jobs/ov14tvod/download?format=glb"
-  },
-  {
-    "id": "0ph5tean",
-    "url": "https://api.sloyd.ai/api/jobs/0ph5tean/download?format=glb"
-  },
-  {
-    "id": "besttt2i",
-    "url": "https://api.sloyd.ai/api/jobs/besttt2i/download?format=glb"
-  },
-  {
-    "id": "vvcgrr8n",
-    "url": "https://api.sloyd.ai/api/jobs/vvcgrr8n/download?format=glb"
-  },
-  {
-    "id": "6vh9b8j8",
-    "url": "https://api.sloyd.ai/api/jobs/6vh9b8j8/download?format=glb"
-  },
-  {
-    "id": "a9joyiqr",
-    "url": "https://api.sloyd.ai/api/jobs/a9joyiqr/download?format=glb"
-  },
-  {
-    "id": "ypejn4s3",
-    "url": "https://api.sloyd.ai/api/jobs/ypejn4s3/download?format=glb"
-  },
-  {
-    "id": "tl1lpa54",
-    "url": "https://api.sloyd.ai/api/jobs/tl1lpa54/download?format=glb"
-  },
-  {
-    "id": "5ya3j1ac",
-    "url": "https://api.sloyd.ai/api/jobs/5ya3j1ac/download?format=glb"
-  },
-  {
-    "id": "oh5diuuf",
-    "url": "https://api.sloyd.ai/api/jobs/oh5diuuf/download?format=glb"
-  },
-  {
-    "id": "rdaierc3",
-    "url": "https://api.sloyd.ai/api/jobs/rdaierc3/download?format=glb"
-  },
-  {
-    "id": "2ech3zgx",
-    "url": "https://api.sloyd.ai/api/jobs/2ech3zgx/download?format=glb"
-  },
-  {
-    "id": "rg141uu1",
-    "url": "https://api.sloyd.ai/api/jobs/rg141uu1/download?format=glb"
-  },
-  {
-    "id": "pwm9pxpz",
-    "url": "https://api.sloyd.ai/api/jobs/pwm9pxpz/download?format=glb"
-  },
-  {
-    "id": "1w8dghru",
-    "url": "https://api.sloyd.ai/api/jobs/1w8dghru/download?format=glb"
-  },
-  {
-    "id": "y5xqryyc",
-    "url": "https://api.sloyd.ai/api/jobs/y5xqryyc/download?format=glb"
-  },
-  {
-    "id": "r8ahim18",
-    "url": "https://api.sloyd.ai/api/jobs/r8ahim18/download?format=glb"
-  },
-  {
-    "id": "rfsxybbz",
-    "url": "https://api.sloyd.ai/api/jobs/rfsxybbz/download?format=glb"
-  },
-  {
-    "id": "tc4miiai",
-    "url": "https://api.sloyd.ai/api/jobs/tc4miiai/download?format=glb"
-  },
-  {
-    "id": "8ghq8isq",
-    "url": "https://api.sloyd.ai/api/jobs/8ghq8isq/download?format=glb"
-  },
-  {
-    "id": "tcsnc6aj",
-    "url": "https://api.sloyd.ai/api/jobs/tcsnc6aj/download?format=glb"
-  },
-  {
-    "id": "pmjrv5b5",
-    "url": "https://api.sloyd.ai/api/jobs/pmjrv5b5/download?format=glb"
-  },
-  {
-    "id": "6r2p9k6t",
-    "url": "https://api.sloyd.ai/api/jobs/6r2p9k6t/download?format=glb"
-  },
-  {
-    "id": "t4dhr8nc",
-    "url": "https://api.sloyd.ai/api/jobs/t4dhr8nc/download?format=glb"
-  },
-  {
-    "id": "smt4yy5h",
-    "url": "https://api.sloyd.ai/api/jobs/smt4yy5h/download?format=glb"
-  },
-  {
-    "id": "n2hw3r6g",
-    "url": "https://api.sloyd.ai/api/jobs/n2hw3r6g/download?format=glb"
-  },
-  {
     "id": "kh33cc31",
+    "name": "kh33cc31",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/kh33cc31/download?format=glb"
   },
   {
     "id": "9avf4rsj",
+    "name": "9avf4rsj",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/9avf4rsj/download?format=glb"
   },
   {
-    "id": "lpgrabyy",
-    "url": "https://api.sloyd.ai/api/jobs/lpgrabyy/download?format=glb"
-  },
-  {
-    "id": "sjfny7oo",
-    "url": "https://api.sloyd.ai/api/jobs/sjfny7oo/download?format=glb"
-  },
-  {
-    "id": "e4awm25z",
-    "url": "https://api.sloyd.ai/api/jobs/e4awm25z/download?format=glb"
-  },
-  {
-    "id": "r8m6tp7u",
-    "url": "https://api.sloyd.ai/api/jobs/r8m6tp7u/download?format=glb"
-  },
-  {
-    "id": "599y2wz0",
-    "url": "https://api.sloyd.ai/api/jobs/599y2wz0/download?format=glb"
-  },
-  {
-    "id": "pn4eseuo",
-    "url": "https://api.sloyd.ai/api/jobs/pn4eseuo/download?format=glb"
-  },
-  {
-    "id": "24xs413p",
-    "url": "https://api.sloyd.ai/api/jobs/24xs413p/download?format=glb"
-  },
-  {
-    "id": "rlzqm0ov",
-    "url": "https://api.sloyd.ai/api/jobs/rlzqm0ov/download?format=glb"
-  },
-  {
-    "id": "8uzqoys8",
-    "url": "https://api.sloyd.ai/api/jobs/8uzqoys8/download?format=glb"
-  },
-  {
-    "id": "b9zugu42",
-    "url": "https://api.sloyd.ai/api/jobs/b9zugu42/download?format=glb"
-  },
-  {
-    "id": "v07xlhyj",
-    "url": "https://api.sloyd.ai/api/jobs/v07xlhyj/download?format=glb"
-  },
-  {
-    "id": "8j6uz01d",
-    "url": "https://api.sloyd.ai/api/jobs/8j6uz01d/download?format=glb"
-  },
-  {
-    "id": "76qk1lpg",
-    "url": "https://api.sloyd.ai/api/jobs/76qk1lpg/download?format=glb"
-  },
-  {
-    "id": "e3g25h26",
-    "url": "https://api.sloyd.ai/api/jobs/e3g25h26/download?format=glb"
-  },
-  {
-    "id": "w4qwhgma",
-    "url": "https://api.sloyd.ai/api/jobs/w4qwhgma/download?format=glb"
-  },
-  {
-    "id": "npm29cbr",
-    "url": "https://api.sloyd.ai/api/jobs/npm29cbr/download?format=glb"
-  },
-  {
-    "id": "czl3oe4t",
-    "url": "https://api.sloyd.ai/api/jobs/czl3oe4t/download?format=glb"
-  },
-  {
-    "id": "jdqvstwm",
-    "url": "https://api.sloyd.ai/api/jobs/jdqvstwm/download?format=glb"
-  },
-  {
-    "id": "1sn2yoqf",
-    "url": "https://api.sloyd.ai/api/jobs/1sn2yoqf/download?format=glb"
-  },
-  {
-    "id": "i4c0o3mf",
-    "url": "https://api.sloyd.ai/api/jobs/i4c0o3mf/download?format=glb"
-  },
-  {
-    "id": "la6riy77",
-    "url": "https://api.sloyd.ai/api/jobs/la6riy77/download?format=glb"
-  },
-  {
-    "id": "3w98tvre",
-    "url": "https://api.sloyd.ai/api/jobs/3w98tvre/download?format=glb"
-  },
-  {
-    "id": "dad3749u",
-    "url": "https://api.sloyd.ai/api/jobs/dad3749u/download?format=glb"
-  },
-  {
-    "id": "od3kqod6",
-    "url": "https://api.sloyd.ai/api/jobs/od3kqod6/download?format=glb"
-  },
-  {
-    "id": "vfcn37vk",
-    "url": "https://api.sloyd.ai/api/jobs/vfcn37vk/download?format=glb"
-  },
-  {
-    "id": "0duma3w6",
-    "url": "https://api.sloyd.ai/api/jobs/0duma3w6/download?format=glb"
-  },
-  {
-    "id": "046ovoef",
-    "url": "https://api.sloyd.ai/api/jobs/046ovoef/download?format=glb"
-  },
-  {
-    "id": "t4755daf",
-    "url": "https://api.sloyd.ai/api/jobs/t4755daf/download?format=glb"
-  },
-  {
-    "id": "ggnqe4md",
-    "url": "https://api.sloyd.ai/api/jobs/ggnqe4md/download?format=glb"
-  },
-  {
-    "id": "y2syod0q",
-    "url": "https://api.sloyd.ai/api/jobs/y2syod0q/download?format=glb"
-  },
-  {
-    "id": "dgjw20l5",
-    "url": "https://api.sloyd.ai/api/jobs/dgjw20l5/download?format=glb"
-  },
-  {
-    "id": "9r5et4qt",
-    "url": "https://api.sloyd.ai/api/jobs/9r5et4qt/download?format=glb"
-  },
-  {
-    "id": "7z17p7kg",
-    "url": "https://api.sloyd.ai/api/jobs/7z17p7kg/download?format=glb"
-  },
-  {
-    "id": "vgesl78y",
-    "url": "https://api.sloyd.ai/api/jobs/vgesl78y/download?format=glb"
-  },
-  {
-    "id": "go5l1eox",
-    "url": "https://api.sloyd.ai/api/jobs/go5l1eox/download?format=glb"
-  },
-  {
-    "id": "zpne9l2o",
-    "url": "https://api.sloyd.ai/api/jobs/zpne9l2o/download?format=glb"
-  },
-  {
-    "id": "dyafwkm7",
-    "url": "https://api.sloyd.ai/api/jobs/dyafwkm7/download?format=glb"
+    "id": "yy6apenx",
+    "name": "yy6apenx",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/yy6apenx/download?format=glb"
   },
   {
     "id": "hn6ci4yj",
+    "name": "hn6ci4yj",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/hn6ci4yj/download?format=glb"
   },
   {
     "id": "6dz4a459",
+    "name": "6dz4a459",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/6dz4a459/download?format=glb"
   },
   {
     "id": "vk4d0xgi",
+    "name": "vk4d0xgi",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/vk4d0xgi/download?format=glb"
   },
   {
-    "id": "8u67aapj",
-    "url": "https://api.sloyd.ai/api/jobs/8u67aapj/download?format=glb"
+    "id": "uebm6zfo",
+    "name": "uebm6zfo",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/uebm6zfo/download?format=glb"
   },
   {
-    "id": "psxq2b0v",
-    "url": "https://api.sloyd.ai/api/jobs/psxq2b0v/download?format=glb"
+    "id": "a1mm1",
+    "name": "a1mm1",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/a1mm1/download?format=glb"
   },
   {
-    "id": "yrk0qpfy",
-    "url": "https://api.sloyd.ai/api/jobs/yrk0qpfy/download?format=glb"
-  },
-  {
-    "id": "bxbi4ejo",
-    "url": "https://api.sloyd.ai/api/jobs/bxbi4ejo/download?format=glb"
-  },
-  {
-    "id": "o46k606x",
-    "url": "https://api.sloyd.ai/api/jobs/o46k606x/download?format=glb"
-  },
-  {
-    "id": "cz0c8mf2",
-    "url": "https://api.sloyd.ai/api/jobs/cz0c8mf2/download?format=glb"
-  },
-  {
-    "id": "ljhzv78v",
-    "url": "https://api.sloyd.ai/api/jobs/ljhzv78v/download?format=glb"
-  },
-  {
-    "id": "hb3ii4pg",
-    "url": "https://api.sloyd.ai/api/jobs/hb3ii4pg/download?format=glb"
-  },
-  {
-    "id": "mkgtfjut",
-    "url": "https://api.sloyd.ai/api/jobs/mkgtfjut/download?format=glb"
-  },
-  {
-    "id": "1ac2kupo",
-    "url": "https://api.sloyd.ai/api/jobs/1ac2kupo/download?format=glb"
-  },
-  {
-    "id": "3tvq74qv",
-    "url": "https://api.sloyd.ai/api/jobs/3tvq74qv/download?format=glb"
-  },
-  {
-    "id": "juh3l5xg",
-    "url": "https://api.sloyd.ai/api/jobs/juh3l5xg/download?format=glb"
-  },
-  {
-    "id": "lqowowf2",
-    "url": "https://api.sloyd.ai/api/jobs/lqowowf2/download?format=glb"
-  },
-  {
-    "id": "n8pd0k26",
-    "url": "https://api.sloyd.ai/api/jobs/n8pd0k26/download?format=glb"
-  },
-  {
-    "id": "e967d",
-    "url": "https://api.sloyd.ai/api/jobs/e967d/download?format=glb"
-  },
-  {
-    "id": "qmk3o",
-    "url": "https://api.sloyd.ai/api/jobs/qmk3o/download?format=glb"
-  },
-  {
-    "id": "matc1",
-    "url": "https://api.sloyd.ai/api/jobs/matc1/download?format=glb"
-  },
-  {
-    "id": "vdsu7",
-    "url": "https://api.sloyd.ai/api/jobs/vdsu7/download?format=glb"
-  },
-  {
-    "id": "1unbn",
-    "url": "https://api.sloyd.ai/api/jobs/1unbn/download?format=glb"
-  },
-  {
-    "id": "7dndx",
-    "url": "https://api.sloyd.ai/api/jobs/7dndx/download?format=glb"
-  },
-  {
-    "id": "9gaed",
-    "url": "https://api.sloyd.ai/api/jobs/9gaed/download?format=glb"
-  },
-  {
-    "id": "77sly",
-    "url": "https://api.sloyd.ai/api/jobs/77sly/download?format=glb"
-  },
-  {
-    "id": "4qqb7",
-    "url": "https://api.sloyd.ai/api/jobs/4qqb7/download?format=glb"
-  },
-  {
-    "id": "w3jzj",
-    "url": "https://api.sloyd.ai/api/jobs/w3jzj/download?format=glb"
-  },
-  {
-    "id": "uyq9x",
-    "url": "https://api.sloyd.ai/api/jobs/uyq9x/download?format=glb"
-  },
-  {
-    "id": "ytuuh",
-    "url": "https://api.sloyd.ai/api/jobs/ytuuh/download?format=glb"
-  },
-  {
-    "id": "anpj4",
-    "url": "https://api.sloyd.ai/api/jobs/anpj4/download?format=glb"
-  },
-  {
-    "id": "1klkb",
-    "url": "https://api.sloyd.ai/api/jobs/1klkb/download?format=glb"
-  },
-  {
-    "id": "vlt21",
-    "url": "https://api.sloyd.ai/api/jobs/vlt21/download?format=glb"
-  },
-  {
-    "id": "woyyr",
-    "url": "https://api.sloyd.ai/api/jobs/woyyr/download?format=glb"
-  },
-  {
-    "id": "ug69l",
-    "url": "https://api.sloyd.ai/api/jobs/ug69l/download?format=glb"
-  },
-  {
-    "id": "s7col",
-    "url": "https://api.sloyd.ai/api/jobs/s7col/download?format=glb"
+    "id": "ll3xu",
+    "name": "ll3xu",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ll3xu/download?format=glb"
   },
   {
     "id": "4j9ye",
+    "name": "4j9ye",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/4j9ye/download?format=glb"
   },
   {
-    "id": "2i7ax",
-    "url": "https://api.sloyd.ai/api/jobs/2i7ax/download?format=glb"
-  },
-  {
-    "id": "plhat",
-    "url": "https://api.sloyd.ai/api/jobs/plhat/download?format=glb"
-  },
-  {
-    "id": "gsysn",
-    "url": "https://api.sloyd.ai/api/jobs/gsysn/download?format=glb"
-  },
-  {
-    "id": "v1qml",
-    "url": "https://api.sloyd.ai/api/jobs/v1qml/download?format=glb"
-  },
-  {
-    "id": "b3uk9",
-    "url": "https://api.sloyd.ai/api/jobs/b3uk9/download?format=glb"
-  },
-  {
-    "id": "al0u6",
-    "url": "https://api.sloyd.ai/api/jobs/al0u6/download?format=glb"
-  },
-  {
-    "id": "aarop",
-    "url": "https://api.sloyd.ai/api/jobs/aarop/download?format=glb"
-  },
-  {
-    "id": "h0qce",
-    "url": "https://api.sloyd.ai/api/jobs/h0qce/download?format=glb"
-  },
-  {
-    "id": "l3ynl",
-    "url": "https://api.sloyd.ai/api/jobs/l3ynl/download?format=glb"
-  },
-  {
-    "id": "mym6eoxr",
-    "url": "https://api.sloyd.ai/api/jobs/mym6eoxr/download?format=glb"
-  },
-  {
-    "id": "gbh9273n",
-    "url": "https://api.sloyd.ai/api/jobs/gbh9273n/download?format=glb"
-  },
-  {
-    "id": "oh56j0cg",
-    "url": "https://api.sloyd.ai/api/jobs/oh56j0cg/download?format=glb"
-  },
-  {
-    "id": "wqxyp0wj",
-    "url": "https://api.sloyd.ai/api/jobs/wqxyp0wj/download?format=glb"
-  },
-  {
-    "id": "ep7tl6kr",
-    "url": "https://api.sloyd.ai/api/jobs/ep7tl6kr/download?format=glb"
-  },
-  {
-    "id": "gl9vya2w",
-    "url": "https://api.sloyd.ai/api/jobs/gl9vya2w/download?format=glb"
-  },
-  {
-    "id": "bwz8xn5b",
-    "url": "https://api.sloyd.ai/api/jobs/bwz8xn5b/download?format=glb"
-  },
-  {
-    "id": "i6dwxcka",
-    "url": "https://api.sloyd.ai/api/jobs/i6dwxcka/download?format=glb"
-  },
-  {
-    "id": "5wsmizl3",
-    "url": "https://api.sloyd.ai/api/jobs/5wsmizl3/download?format=glb"
-  },
-  {
-    "id": "ukrhhl8f",
-    "url": "https://api.sloyd.ai/api/jobs/ukrhhl8f/download?format=glb"
-  },
-  {
-    "id": "uo9y7b23",
-    "url": "https://api.sloyd.ai/api/jobs/uo9y7b23/download?format=glb"
+    "id": "60ncj",
+    "name": "60ncj",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/60ncj/download?format=glb"
   },
   {
     "id": "iztjqwu5",
+    "name": "iztjqwu5",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/iztjqwu5/download?format=glb"
   },
   {
     "id": "9155m2p4",
+    "name": "9155m2p4",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/9155m2p4/download?format=glb"
   },
   {
     "id": "2djm9jgl",
+    "name": "2djm9jgl",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/2djm9jgl/download?format=glb"
   },
   {
-    "id": "dgiriwr3",
-    "url": "https://api.sloyd.ai/api/jobs/dgiriwr3/download?format=glb"
-  },
-  {
-    "id": "peza9h5v",
-    "url": "https://api.sloyd.ai/api/jobs/peza9h5v/download?format=glb"
-  },
-  {
-    "id": "xr4enzsf",
-    "url": "https://api.sloyd.ai/api/jobs/xr4enzsf/download?format=glb"
-  },
-  {
-    "id": "6tbww59j",
-    "url": "https://api.sloyd.ai/api/jobs/6tbww59j/download?format=glb"
-  },
-  {
-    "id": "81umt8x1",
-    "url": "https://api.sloyd.ai/api/jobs/81umt8x1/download?format=glb"
-  },
-  {
-    "id": "nmywxwvh",
-    "url": "https://api.sloyd.ai/api/jobs/nmywxwvh/download?format=glb"
-  },
-  {
-    "id": "oakyxa35",
-    "url": "https://api.sloyd.ai/api/jobs/oakyxa35/download?format=glb"
-  },
-  {
-    "id": "4vo9ufze",
-    "url": "https://api.sloyd.ai/api/jobs/4vo9ufze/download?format=glb"
-  },
-  {
-    "id": "9w9iacu1",
-    "url": "https://api.sloyd.ai/api/jobs/9w9iacu1/download?format=glb"
-  },
-  {
-    "id": "e6bwgmap",
-    "url": "https://api.sloyd.ai/api/jobs/e6bwgmap/download?format=glb"
-  },
-  {
-    "id": "p7a2wm48",
-    "url": "https://api.sloyd.ai/api/jobs/p7a2wm48/download?format=glb"
-  },
-  {
-    "id": "k7dv2x4x",
-    "url": "https://api.sloyd.ai/api/jobs/k7dv2x4x/download?format=glb"
-  },
-  {
-    "id": "lxhkihud",
-    "url": "https://api.sloyd.ai/api/jobs/lxhkihud/download?format=glb"
-  },
-  {
-    "id": "sp72vmwc",
-    "url": "https://api.sloyd.ai/api/jobs/sp72vmwc/download?format=glb"
-  },
-  {
-    "id": "hf2j33tu",
-    "url": "https://api.sloyd.ai/api/jobs/hf2j33tu/download?format=glb"
-  },
-  {
-    "id": "qdki2yh0",
-    "url": "https://api.sloyd.ai/api/jobs/qdki2yh0/download?format=glb"
-  },
-  {
-    "id": "aw7o6ot8",
-    "url": "https://api.sloyd.ai/api/jobs/aw7o6ot8/download?format=glb"
-  },
-  {
-    "id": "vksccp6p",
-    "url": "https://api.sloyd.ai/api/jobs/vksccp6p/download?format=glb"
-  },
-  {
-    "id": "ix6r0v3y",
-    "url": "https://api.sloyd.ai/api/jobs/ix6r0v3y/download?format=glb"
-  },
-  {
-    "id": "azmqt7be",
-    "url": "https://api.sloyd.ai/api/jobs/azmqt7be/download?format=glb"
-  },
-  {
-    "id": "44hq2zqh",
-    "url": "https://api.sloyd.ai/api/jobs/44hq2zqh/download?format=glb"
-  },
-  {
-    "id": "gxd8j8nb",
-    "url": "https://api.sloyd.ai/api/jobs/gxd8j8nb/download?format=glb"
-  },
-  {
-    "id": "c92xwje9",
-    "url": "https://api.sloyd.ai/api/jobs/c92xwje9/download?format=glb"
-  },
-  {
-    "id": "cn0gwxlr",
-    "url": "https://api.sloyd.ai/api/jobs/cn0gwxlr/download?format=glb"
-  },
-  {
-    "id": "g0xlmzg3",
-    "url": "https://api.sloyd.ai/api/jobs/g0xlmzg3/download?format=glb"
-  },
-  {
-    "id": "ku8ho682",
-    "url": "https://api.sloyd.ai/api/jobs/ku8ho682/download?format=glb"
-  },
-  {
-    "id": "tggnmltu",
-    "url": "https://api.sloyd.ai/api/jobs/tggnmltu/download?format=glb"
+    "id": "hoh5gq6t",
+    "name": "hoh5gq6t",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/hoh5gq6t/download?format=glb"
   },
   {
     "id": "pasqggnd",
+    "name": "pasqggnd",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/pasqggnd/download?format=glb"
   },
   {
     "id": "sk18hv12",
+    "name": "sk18hv12",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/sk18hv12/download?format=glb"
   },
   {
-    "id": "3tm8kv6n",
-    "url": "https://api.sloyd.ai/api/jobs/3tm8kv6n/download?format=glb"
-  },
-  {
-    "id": "14ik3w2w",
-    "url": "https://api.sloyd.ai/api/jobs/14ik3w2w/download?format=glb"
-  },
-  {
-    "id": "562zciop",
-    "url": "https://api.sloyd.ai/api/jobs/562zciop/download?format=glb"
-  },
-  {
-    "id": "82c2dvwm",
-    "url": "https://api.sloyd.ai/api/jobs/82c2dvwm/download?format=glb"
-  },
-  {
-    "id": "tivhj7u6",
-    "url": "https://api.sloyd.ai/api/jobs/tivhj7u6/download?format=glb"
-  },
-  {
-    "id": "xn6hgwcd",
-    "url": "https://api.sloyd.ai/api/jobs/xn6hgwcd/download?format=glb"
-  },
-  {
-    "id": "5pwc50te",
-    "url": "https://api.sloyd.ai/api/jobs/5pwc50te/download?format=glb"
-  },
-  {
-    "id": "7e3v1936",
-    "url": "https://api.sloyd.ai/api/jobs/7e3v1936/download?format=glb"
-  },
-  {
-    "id": "o9vpllw9",
-    "url": "https://api.sloyd.ai/api/jobs/o9vpllw9/download?format=glb"
-  },
-  {
-    "id": "0weyab9z",
-    "url": "https://api.sloyd.ai/api/jobs/0weyab9z/download?format=glb"
-  },
-  {
-    "id": "rbbetibd",
-    "url": "https://api.sloyd.ai/api/jobs/rbbetibd/download?format=glb"
-  },
-  {
-    "id": "whhd489h",
-    "url": "https://api.sloyd.ai/api/jobs/whhd489h/download?format=glb"
-  },
-  {
-    "id": "no07py5y",
-    "url": "https://api.sloyd.ai/api/jobs/no07py5y/download?format=glb"
-  },
-  {
-    "id": "e69xh88a",
-    "url": "https://api.sloyd.ai/api/jobs/e69xh88a/download?format=glb"
-  },
-  {
-    "id": "scuhqr26",
-    "url": "https://api.sloyd.ai/api/jobs/scuhqr26/download?format=glb"
-  },
-  {
-    "id": "8uz78eaa",
-    "url": "https://api.sloyd.ai/api/jobs/8uz78eaa/download?format=glb"
-  },
-  {
-    "id": "8jwmddpg",
-    "url": "https://api.sloyd.ai/api/jobs/8jwmddpg/download?format=glb"
-  },
-  {
-    "id": "90j4t3vh",
-    "url": "https://api.sloyd.ai/api/jobs/90j4t3vh/download?format=glb"
-  },
-  {
-    "id": "5gow7xew",
-    "url": "https://api.sloyd.ai/api/jobs/5gow7xew/download?format=glb"
-  },
-  {
-    "id": "pq15yhll",
-    "url": "https://api.sloyd.ai/api/jobs/pq15yhll/download?format=glb"
-  },
-  {
-    "id": "lugvwqar",
-    "url": "https://api.sloyd.ai/api/jobs/lugvwqar/download?format=glb"
-  },
-  {
-    "id": "2yz16th9",
-    "url": "https://api.sloyd.ai/api/jobs/2yz16th9/download?format=glb"
-  },
-  {
-    "id": "060zwq78",
-    "url": "https://api.sloyd.ai/api/jobs/060zwq78/download?format=glb"
-  },
-  {
-    "id": "zgvgvqgd",
-    "url": "https://api.sloyd.ai/api/jobs/zgvgvqgd/download?format=glb"
-  },
-  {
     "id": "ji7cv022",
+    "name": "ji7cv022",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/ji7cv022/download?format=glb"
   },
   {
     "id": "176g6sm3",
+    "name": "176g6sm3",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/176g6sm3/download?format=glb"
   },
   {
-    "id": "pzwrcm55",
-    "url": "https://api.sloyd.ai/api/jobs/pzwrcm55/download?format=glb"
+    "id": "bygdy6y4",
+    "name": "bygdy6y4",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/bygdy6y4/download?format=glb"
   },
   {
-    "id": "i2tzszkx",
-    "url": "https://api.sloyd.ai/api/jobs/i2tzszkx/download?format=glb"
+    "id": "cofgx",
+    "name": "cofgx",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/cofgx/download?format=glb"
   },
   {
-    "id": "p8isfkl6",
-    "url": "https://api.sloyd.ai/api/jobs/p8isfkl6/download?format=glb"
-  },
-  {
-    "id": "eronnrsz",
-    "url": "https://api.sloyd.ai/api/jobs/eronnrsz/download?format=glb"
-  },
-  {
-    "id": "z52jx5py",
-    "url": "https://api.sloyd.ai/api/jobs/z52jx5py/download?format=glb"
-  },
-  {
-    "id": "3d69kafk",
-    "url": "https://api.sloyd.ai/api/jobs/3d69kafk/download?format=glb"
-  },
-  {
-    "id": "41medvw2",
-    "url": "https://api.sloyd.ai/api/jobs/41medvw2/download?format=glb"
-  },
-  {
-    "id": "qqvp9",
-    "url": "https://api.sloyd.ai/api/jobs/qqvp9/download?format=glb"
-  },
-  {
-    "id": "d2l2j",
-    "url": "https://api.sloyd.ai/api/jobs/d2l2j/download?format=glb"
-  },
-  {
-    "id": "lxe0j",
-    "url": "https://api.sloyd.ai/api/jobs/lxe0j/download?format=glb"
-  },
-  {
-    "id": "jlz4i",
-    "url": "https://api.sloyd.ai/api/jobs/jlz4i/download?format=glb"
-  },
-  {
-    "id": "r9w4q",
-    "url": "https://api.sloyd.ai/api/jobs/r9w4q/download?format=glb"
-  },
-  {
-    "id": "dou3i",
-    "url": "https://api.sloyd.ai/api/jobs/dou3i/download?format=glb"
-  },
-  {
-    "id": "5dz8h",
-    "url": "https://api.sloyd.ai/api/jobs/5dz8h/download?format=glb"
-  },
-  {
-    "id": "8ony0",
-    "url": "https://api.sloyd.ai/api/jobs/8ony0/download?format=glb"
-  },
-  {
-    "id": "vxk6b",
-    "url": "https://api.sloyd.ai/api/jobs/vxk6b/download?format=glb"
-  },
-  {
-    "id": "ynay8",
-    "url": "https://api.sloyd.ai/api/jobs/ynay8/download?format=glb"
-  },
-  {
-    "id": "vwg63",
-    "url": "https://api.sloyd.ai/api/jobs/vwg63/download?format=glb"
-  },
-  {
-    "id": "g4y5h",
-    "url": "https://api.sloyd.ai/api/jobs/g4y5h/download?format=glb"
-  },
-  {
-    "id": "cvpuo",
-    "url": "https://api.sloyd.ai/api/jobs/cvpuo/download?format=glb"
+    "id": "buqi0",
+    "name": "buqi0",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/buqi0/download?format=glb"
   },
   {
     "id": "6e6m1",
+    "name": "6e6m1",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/6e6m1/download?format=glb"
   },
   {
-    "id": "u6iol8a2",
-    "url": "https://api.sloyd.ai/api/jobs/u6iol8a2/download?format=glb"
+    "id": "f5bdy",
+    "name": "f5bdy",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/f5bdy/download?format=glb"
   },
   {
-    "id": "jo100ate",
-    "url": "https://api.sloyd.ai/api/jobs/jo100ate/download?format=glb"
-  },
-  {
-    "id": "kpjt3yee",
-    "url": "https://api.sloyd.ai/api/jobs/kpjt3yee/download?format=glb"
-  },
-  {
-    "id": "mmjn20j8",
-    "url": "https://api.sloyd.ai/api/jobs/mmjn20j8/download?format=glb"
-  },
-  {
-    "id": "1044ctmo",
-    "url": "https://api.sloyd.ai/api/jobs/1044ctmo/download?format=glb"
-  },
-  {
-    "id": "oio925ct",
-    "url": "https://api.sloyd.ai/api/jobs/oio925ct/download?format=glb"
-  },
-  {
-    "id": "1zb7r0vu",
-    "url": "https://api.sloyd.ai/api/jobs/1zb7r0vu/download?format=glb"
-  },
-  {
-    "id": "9w8mnyg8",
-    "url": "https://api.sloyd.ai/api/jobs/9w8mnyg8/download?format=glb"
-  },
-  {
-    "id": "o7artrct",
-    "url": "https://api.sloyd.ai/api/jobs/o7artrct/download?format=glb"
-  },
-  {
-    "id": "t0yo7ajh",
-    "url": "https://api.sloyd.ai/api/jobs/t0yo7ajh/download?format=glb"
-  },
-  {
-    "id": "vqvdmqub",
-    "url": "https://api.sloyd.ai/api/jobs/vqvdmqub/download?format=glb"
-  },
-  {
-    "id": "u2yjqkm8",
-    "url": "https://api.sloyd.ai/api/jobs/u2yjqkm8/download?format=glb"
-  },
-  {
-    "id": "k18chpvk",
-    "url": "https://api.sloyd.ai/api/jobs/k18chpvk/download?format=glb"
-  },
-  {
-    "id": "jbwryson",
-    "url": "https://api.sloyd.ai/api/jobs/jbwryson/download?format=glb"
-  },
-  {
-    "id": "g0aoem1s",
-    "url": "https://api.sloyd.ai/api/jobs/g0aoem1s/download?format=glb"
-  },
-  {
-    "id": "u5epms78",
-    "url": "https://api.sloyd.ai/api/jobs/u5epms78/download?format=glb"
-  },
-  {
-    "id": "hx98qddp",
-    "url": "https://api.sloyd.ai/api/jobs/hx98qddp/download?format=glb"
-  },
-  {
-    "id": "he58yy1d",
-    "url": "https://api.sloyd.ai/api/jobs/he58yy1d/download?format=glb"
-  },
-  {
-    "id": "2r7x5gda",
-    "url": "https://api.sloyd.ai/api/jobs/2r7x5gda/download?format=glb"
-  },
-  {
-    "id": "hvigiilr",
-    "url": "https://api.sloyd.ai/api/jobs/hvigiilr/download?format=glb"
-  },
-  {
-    "id": "58ba1cgy",
-    "url": "https://api.sloyd.ai/api/jobs/58ba1cgy/download?format=glb"
-  },
-  {
-    "id": "xrabpgz1",
-    "url": "https://api.sloyd.ai/api/jobs/xrabpgz1/download?format=glb"
-  },
-  {
-    "id": "nf5glkqg",
-    "url": "https://api.sloyd.ai/api/jobs/nf5glkqg/download?format=glb"
-  },
-  {
-    "id": "qlizx0zz",
-    "url": "https://api.sloyd.ai/api/jobs/qlizx0zz/download?format=glb"
-  },
-  {
-    "id": "pyhpejpz",
-    "url": "https://api.sloyd.ai/api/jobs/pyhpejpz/download?format=glb"
-  },
-  {
-    "id": "tn9qb5by",
-    "url": "https://api.sloyd.ai/api/jobs/tn9qb5by/download?format=glb"
-  },
-  {
-    "id": "algmmdqp",
-    "url": "https://api.sloyd.ai/api/jobs/algmmdqp/download?format=glb"
-  },
-  {
-    "id": "dy22wu9v",
-    "url": "https://api.sloyd.ai/api/jobs/dy22wu9v/download?format=glb"
+    "id": "qqz22ywt",
+    "name": "qqz22ywt",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/qqz22ywt/download?format=glb"
   },
   {
     "id": "b8u4z8wp",
+    "name": "b8u4z8wp",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/b8u4z8wp/download?format=glb"
   },
   {
     "id": "hxihtvxm",
+    "name": "hxihtvxm",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/hxihtvxm/download?format=glb"
   },
   {
+    "id": "qtdrsiig",
+    "name": "qtdrsiig",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/qtdrsiig/download?format=glb"
+  },
+  {
+    "id": "6ei8w3ie",
+    "name": "6ei8w3ie",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/6ei8w3ie/download?format=glb"
+  },
+  {
+    "id": "u09o4sdo",
+    "name": "u09o4sdo",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/u09o4sdo/download?format=glb"
+  },
+  {
+    "id": "jrtb7ivq",
+    "name": "jrtb7ivq",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/jrtb7ivq/download?format=glb"
+  },
+  {
+    "id": "r1irnve8",
+    "name": "r1irnve8",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/r1irnve8/download?format=glb"
+  },
+  {
+    "id": "44mhb32o",
+    "name": "44mhb32o",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/44mhb32o/download?format=glb"
+  },
+  {
+    "id": "7ki1za4f",
+    "name": "7ki1za4f",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/7ki1za4f/download?format=glb"
+  },
+  {
+    "id": "wyqwqeu0",
+    "name": "wyqwqeu0",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/wyqwqeu0/download?format=glb"
+  },
+  {
+    "id": "p2ss5fyh",
+    "name": "p2ss5fyh",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/p2ss5fyh/download?format=glb"
+  },
+  {
+    "id": "akzl7obg",
+    "name": "akzl7obg",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/akzl7obg/download?format=glb"
+  },
+  {
+    "id": "bdv5pare",
+    "name": "bdv5pare",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/bdv5pare/download?format=glb"
+  },
+  {
+    "id": "k81l5ayt",
+    "name": "k81l5ayt",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/k81l5ayt/download?format=glb"
+  },
+  {
+    "id": "98qwjwad",
+    "name": "98qwjwad",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/98qwjwad/download?format=glb"
+  },
+  {
+    "id": "jgnl067c",
+    "name": "jgnl067c",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/jgnl067c/download?format=glb"
+  },
+  {
+    "id": "b6to1ixs",
+    "name": "b6to1ixs",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/b6to1ixs/download?format=glb"
+  },
+  {
+    "id": "i4zoca8d",
+    "name": "i4zoca8d",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/i4zoca8d/download?format=glb"
+  },
+  {
+    "id": "qtuyroiq",
+    "name": "qtuyroiq",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/qtuyroiq/download?format=glb"
+  },
+  {
+    "id": "0w41wyyg",
+    "name": "0w41wyyg",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/0w41wyyg/download?format=glb"
+  },
+  {
+    "id": "2fv2lxd6",
+    "name": "2fv2lxd6",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/2fv2lxd6/download?format=glb"
+  },
+  {
+    "id": "1bm4dyvb",
+    "name": "1bm4dyvb",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1bm4dyvb/download?format=glb"
+  },
+  {
+    "id": "vyauzscc",
+    "name": "vyauzscc",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vyauzscc/download?format=glb"
+  },
+  {
+    "id": "kxkvgl75",
+    "name": "kxkvgl75",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/kxkvgl75/download?format=glb"
+  },
+  {
+    "id": "16lkt0s0",
+    "name": "16lkt0s0",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/16lkt0s0/download?format=glb"
+  },
+  {
+    "id": "q1r7649w",
+    "name": "q1r7649w",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/q1r7649w/download?format=glb"
+  },
+  {
+    "id": "2wx8pvcx",
+    "name": "2wx8pvcx",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/2wx8pvcx/download?format=glb"
+  },
+  {
+    "id": "g39wy74p",
+    "name": "g39wy74p",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/g39wy74p/download?format=glb"
+  },
+  {
+    "id": "b8z2sk1c",
+    "name": "b8z2sk1c",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/b8z2sk1c/download?format=glb"
+  },
+  {
+    "id": "30pk5rmo",
+    "name": "30pk5rmo",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/30pk5rmo/download?format=glb"
+  },
+  {
+    "id": "we7resz6",
+    "name": "we7resz6",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/we7resz6/download?format=glb"
+  },
+  {
+    "id": "sl44dz93",
+    "name": "sl44dz93",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/sl44dz93/download?format=glb"
+  },
+  {
+    "id": "tc1wswqr",
+    "name": "tc1wswqr",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/tc1wswqr/download?format=glb"
+  },
+  {
+    "id": "ctiuc9nz",
+    "name": "ctiuc9nz",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ctiuc9nz/download?format=glb"
+  },
+  {
+    "id": "wfj9m7tf",
+    "name": "wfj9m7tf",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/wfj9m7tf/download?format=glb"
+  },
+  {
+    "id": "a0aprzqr",
+    "name": "a0aprzqr",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/a0aprzqr/download?format=glb"
+  },
+  {
+    "id": "j7wcnx2b",
+    "name": "j7wcnx2b",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/j7wcnx2b/download?format=glb"
+  },
+  {
+    "id": "es6437v8",
+    "name": "es6437v8",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/es6437v8/download?format=glb"
+  },
+  {
+    "id": "wk1l37ux",
+    "name": "wk1l37ux",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/wk1l37ux/download?format=glb"
+  },
+  {
+    "id": "m4zgxn2h",
+    "name": "m4zgxn2h",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/m4zgxn2h/download?format=glb"
+  },
+  {
+    "id": "c2c5osqp",
+    "name": "c2c5osqp",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/c2c5osqp/download?format=glb"
+  },
+  {
+    "id": "ban9mqbv",
+    "name": "ban9mqbv",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ban9mqbv/download?format=glb"
+  },
+  {
+    "id": "9cw90byb",
+    "name": "9cw90byb",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/9cw90byb/download?format=glb"
+  },
+  {
+    "id": "tcpm4bxy",
+    "name": "tcpm4bxy",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/tcpm4bxy/download?format=glb"
+  },
+  {
+    "id": "iypg4mwt",
+    "name": "iypg4mwt",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/iypg4mwt/download?format=glb"
+  },
+  {
+    "id": "6yknvh02",
+    "name": "6yknvh02",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/6yknvh02/download?format=glb"
+  },
+  {
+    "id": "cos5rhxp",
+    "name": "cos5rhxp",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/cos5rhxp/download?format=glb"
+  },
+  {
+    "id": "y9e8y4ym",
+    "name": "y9e8y4ym",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/y9e8y4ym/download?format=glb"
+  },
+  {
+    "id": "a6cel6pl",
+    "name": "a6cel6pl",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/a6cel6pl/download?format=glb"
+  },
+  {
+    "id": "psd6x3mv",
+    "name": "psd6x3mv",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/psd6x3mv/download?format=glb"
+  },
+  {
+    "id": "d99vx7ro",
+    "name": "d99vx7ro",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/d99vx7ro/download?format=glb"
+  },
+  {
+    "id": "ltg8b7rr",
+    "name": "ltg8b7rr",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ltg8b7rr/download?format=glb"
+  },
+  {
+    "id": "2a0ysl87",
+    "name": "2a0ysl87",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/2a0ysl87/download?format=glb"
+  },
+  {
+    "id": "46nev1n9",
+    "name": "46nev1n9",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/46nev1n9/download?format=glb"
+  },
+  {
+    "id": "lw9oz2u1",
+    "name": "lw9oz2u1",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/lw9oz2u1/download?format=glb"
+  },
+  {
+    "id": "slhxbfgs",
+    "name": "slhxbfgs",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/slhxbfgs/download?format=glb"
+  },
+  {
+    "id": "qnxab6yn",
+    "name": "qnxab6yn",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/qnxab6yn/download?format=glb"
+  },
+  {
+    "id": "puiwi7fg",
+    "name": "puiwi7fg",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/puiwi7fg/download?format=glb"
+  },
+  {
+    "id": "jih88joq",
+    "name": "jih88joq",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/jih88joq/download?format=glb"
+  },
+  {
+    "id": "bjreszno",
+    "name": "bjreszno",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/bjreszno/download?format=glb"
+  },
+  {
+    "id": "5xn7g783",
+    "name": "5xn7g783",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/5xn7g783/download?format=glb"
+  },
+  {
+    "id": "0opiaedm",
+    "name": "0opiaedm",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/0opiaedm/download?format=glb"
+  },
+  {
+    "id": "eu27nmwl",
+    "name": "eu27nmwl",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/eu27nmwl/download?format=glb"
+  },
+  {
+    "id": "c2z9moox",
+    "name": "c2z9moox",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/c2z9moox/download?format=glb"
+  },
+  {
+    "id": "fifkrobe",
+    "name": "fifkrobe",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/fifkrobe/download?format=glb"
+  },
+  {
+    "id": "8rimgiub",
+    "name": "8rimgiub",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/8rimgiub/download?format=glb"
+  },
+  {
+    "id": "ecvfg1p2",
+    "name": "ecvfg1p2",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ecvfg1p2/download?format=glb"
+  },
+  {
+    "id": "05538e3y",
+    "name": "05538e3y",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/05538e3y/download?format=glb"
+  },
+  {
+    "id": "vf8ujlgm",
+    "name": "vf8ujlgm",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vf8ujlgm/download?format=glb"
+  },
+  {
+    "id": "stphx17b",
+    "name": "stphx17b",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/stphx17b/download?format=glb"
+  },
+  {
+    "id": "m6opkwuh",
+    "name": "m6opkwuh",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/m6opkwuh/download?format=glb"
+  },
+  {
+    "id": "0m54cu6s",
+    "name": "0m54cu6s",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/0m54cu6s/download?format=glb"
+  },
+  {
+    "id": "m2ztof5l",
+    "name": "m2ztof5l",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/m2ztof5l/download?format=glb"
+  },
+  {
+    "id": "qwt9984a",
+    "name": "qwt9984a",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/qwt9984a/download?format=glb"
+  },
+  {
+    "id": "ba90ptwu",
+    "name": "ba90ptwu",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ba90ptwu/download?format=glb"
+  },
+  {
+    "id": "283cj6av",
+    "name": "283cj6av",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/283cj6av/download?format=glb"
+  },
+  {
+    "id": "6yzq8ohc",
+    "name": "6yzq8ohc",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/6yzq8ohc/download?format=glb"
+  },
+  {
+    "id": "2bcppdik",
+    "name": "2bcppdik",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/2bcppdik/download?format=glb"
+  },
+  {
+    "id": "3zm5smpz",
+    "name": "3zm5smpz",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/3zm5smpz/download?format=glb"
+  },
+  {
+    "id": "kb4sdfir",
+    "name": "kb4sdfir",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/kb4sdfir/download?format=glb"
+  },
+  {
+    "id": "3uj6jmve",
+    "name": "3uj6jmve",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/3uj6jmve/download?format=glb"
+  },
+  {
+    "id": "lyv3q5ik",
+    "name": "lyv3q5ik",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/lyv3q5ik/download?format=glb"
+  },
+  {
+    "id": "arzkrhrr",
+    "name": "arzkrhrr",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/arzkrhrr/download?format=glb"
+  },
+  {
+    "id": "9t3527t9",
+    "name": "9t3527t9",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/9t3527t9/download?format=glb"
+  },
+  {
+    "id": "6iyr3x5i",
+    "name": "6iyr3x5i",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/6iyr3x5i/download?format=glb"
+  },
+  {
+    "id": "rflqlw84",
+    "name": "rflqlw84",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/rflqlw84/download?format=glb"
+  },
+  {
+    "id": "xjiek0jg",
+    "name": "xjiek0jg",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/xjiek0jg/download?format=glb"
+  },
+  {
+    "id": "x29vgjrt",
+    "name": "x29vgjrt",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/x29vgjrt/download?format=glb"
+  },
+  {
+    "id": "3z3f4ahy",
+    "name": "3z3f4ahy",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/3z3f4ahy/download?format=glb"
+  },
+  {
+    "id": "5s39xjbw",
+    "name": "5s39xjbw",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/5s39xjbw/download?format=glb"
+  },
+  {
+    "id": "zddq3mix",
+    "name": "zddq3mix",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/zddq3mix/download?format=glb"
+  },
+  {
+    "id": "5rdq2fos",
+    "name": "5rdq2fos",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/5rdq2fos/download?format=glb"
+  },
+  {
+    "id": "4l1mzcyj",
+    "name": "4l1mzcyj",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/4l1mzcyj/download?format=glb"
+  },
+  {
+    "id": "8l0va5n4",
+    "name": "8l0va5n4",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/8l0va5n4/download?format=glb"
+  },
+  {
+    "id": "vcvuag90",
+    "name": "vcvuag90",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vcvuag90/download?format=glb"
+  },
+  {
+    "id": "h5xret2s",
+    "name": "h5xret2s",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/h5xret2s/download?format=glb"
+  },
+  {
+    "id": "4ulk1lig",
+    "name": "4ulk1lig",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/4ulk1lig/download?format=glb"
+  },
+  {
+    "id": "n5cybw6x",
+    "name": "n5cybw6x",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/n5cybw6x/download?format=glb"
+  },
+  {
+    "id": "jhe4xcpj",
+    "name": "jhe4xcpj",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/jhe4xcpj/download?format=glb"
+  },
+  {
+    "id": "iodzcx37",
+    "name": "iodzcx37",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/iodzcx37/download?format=glb"
+  },
+  {
+    "id": "cc1wchid",
+    "name": "cc1wchid",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/cc1wchid/download?format=glb"
+  },
+  {
+    "id": "anv2qazq",
+    "name": "anv2qazq",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/anv2qazq/download?format=glb"
+  },
+  {
+    "id": "on9drai1",
+    "name": "on9drai1",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/on9drai1/download?format=glb"
+  },
+  {
+    "id": "bsvvqs9l",
+    "name": "bsvvqs9l",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/bsvvqs9l/download?format=glb"
+  },
+  {
+    "id": "0va31bxo",
+    "name": "0va31bxo",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/0va31bxo/download?format=glb"
+  },
+  {
+    "id": "jliekc29",
+    "name": "jliekc29",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/jliekc29/download?format=glb"
+  },
+  {
+    "id": "vsqb4ncm",
+    "name": "vsqb4ncm",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vsqb4ncm/download?format=glb"
+  },
+  {
+    "id": "jap54wlp",
+    "name": "jap54wlp",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/jap54wlp/download?format=glb"
+  },
+  {
+    "id": "0v24r2mw",
+    "name": "0v24r2mw",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/0v24r2mw/download?format=glb"
+  },
+  {
+    "id": "4snjhv20",
+    "name": "4snjhv20",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/4snjhv20/download?format=glb"
+  },
+  {
+    "id": "110acwk3",
+    "name": "110acwk3",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/110acwk3/download?format=glb"
+  },
+  {
+    "id": "kkt85mj2",
+    "name": "kkt85mj2",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/kkt85mj2/download?format=glb"
+  },
+  {
+    "id": "9rpixxam",
+    "name": "9rpixxam",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/9rpixxam/download?format=glb"
+  },
+  {
+    "id": "5p9df7aj",
+    "name": "5p9df7aj",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/5p9df7aj/download?format=glb"
+  },
+  {
+    "id": "f7sron5k",
+    "name": "f7sron5k",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/f7sron5k/download?format=glb"
+  },
+  {
+    "id": "t2ewhg0k",
+    "name": "t2ewhg0k",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/t2ewhg0k/download?format=glb"
+  },
+  {
+    "id": "9cx6j2wo",
+    "name": "9cx6j2wo",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/9cx6j2wo/download?format=glb"
+  },
+  {
+    "id": "o8vunj3f",
+    "name": "o8vunj3f",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/o8vunj3f/download?format=glb"
+  },
+  {
+    "id": "vwskkhhq",
+    "name": "vwskkhhq",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vwskkhhq/download?format=glb"
+  },
+  {
+    "id": "o4glnrgw",
+    "name": "o4glnrgw",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/o4glnrgw/download?format=glb"
+  },
+  {
+    "id": "lv9tsqyx",
+    "name": "lv9tsqyx",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/lv9tsqyx/download?format=glb"
+  },
+  {
+    "id": "39blkodm",
+    "name": "39blkodm",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/39blkodm/download?format=glb"
+  },
+  {
+    "id": "mujylhwy",
+    "name": "mujylhwy",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/mujylhwy/download?format=glb"
+  },
+  {
+    "id": "697la5kh",
+    "name": "697la5kh",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/697la5kh/download?format=glb"
+  },
+  {
+    "id": "ogfiqwdb",
+    "name": "ogfiqwdb",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ogfiqwdb/download?format=glb"
+  },
+  {
+    "id": "soqfqe4w",
+    "name": "soqfqe4w",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/soqfqe4w/download?format=glb"
+  },
+  {
+    "id": "7tb4aqnw",
+    "name": "7tb4aqnw",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/7tb4aqnw/download?format=glb"
+  },
+  {
+    "id": "aiw6o9u2",
+    "name": "aiw6o9u2",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/aiw6o9u2/download?format=glb"
+  },
+  {
+    "id": "z3p26yeh",
+    "name": "z3p26yeh",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/z3p26yeh/download?format=glb"
+  },
+  {
+    "id": "1qitzblk",
+    "name": "1qitzblk",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1qitzblk/download?format=glb"
+  },
+  {
+    "id": "9qgy90zo",
+    "name": "9qgy90zo",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/9qgy90zo/download?format=glb"
+  },
+  {
+    "id": "mxfg2dru",
+    "name": "mxfg2dru",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/mxfg2dru/download?format=glb"
+  },
+  {
+    "id": "vdxtwx14",
+    "name": "vdxtwx14",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vdxtwx14/download?format=glb"
+  },
+  {
+    "id": "t6zhhnze",
+    "name": "t6zhhnze",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/t6zhhnze/download?format=glb"
+  },
+  {
+    "id": "ov14tvod",
+    "name": "ov14tvod",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ov14tvod/download?format=glb"
+  },
+  {
+    "id": "0ph5tean",
+    "name": "0ph5tean",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/0ph5tean/download?format=glb"
+  },
+  {
+    "id": "besttt2i",
+    "name": "besttt2i",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/besttt2i/download?format=glb"
+  },
+  {
+    "id": "vvcgrr8n",
+    "name": "vvcgrr8n",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vvcgrr8n/download?format=glb"
+  },
+  {
+    "id": "6vh9b8j8",
+    "name": "6vh9b8j8",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/6vh9b8j8/download?format=glb"
+  },
+  {
+    "id": "a9joyiqr",
+    "name": "a9joyiqr",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/a9joyiqr/download?format=glb"
+  },
+  {
+    "id": "ypejn4s3",
+    "name": "ypejn4s3",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ypejn4s3/download?format=glb"
+  },
+  {
+    "id": "tl1lpa54",
+    "name": "tl1lpa54",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/tl1lpa54/download?format=glb"
+  },
+  {
+    "id": "5ya3j1ac",
+    "name": "5ya3j1ac",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/5ya3j1ac/download?format=glb"
+  },
+  {
+    "id": "oh5diuuf",
+    "name": "oh5diuuf",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/oh5diuuf/download?format=glb"
+  },
+  {
+    "id": "rdaierc3",
+    "name": "rdaierc3",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/rdaierc3/download?format=glb"
+  },
+  {
+    "id": "2ech3zgx",
+    "name": "2ech3zgx",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/2ech3zgx/download?format=glb"
+  },
+  {
+    "id": "4tu50t27",
+    "name": "4tu50t27",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/4tu50t27/download?format=glb"
+  },
+  {
+    "id": "owa69p2r",
+    "name": "owa69p2r",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/owa69p2r/download?format=glb"
+  },
+  {
+    "id": "5001wz7l",
+    "name": "5001wz7l",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/5001wz7l/download?format=glb"
+  },
+  {
+    "id": "z10z9i2g",
+    "name": "z10z9i2g",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/z10z9i2g/download?format=glb"
+  },
+  {
+    "id": "rg141uu1",
+    "name": "rg141uu1",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/rg141uu1/download?format=glb"
+  },
+  {
+    "id": "pwm9pxpz",
+    "name": "pwm9pxpz",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/pwm9pxpz/download?format=glb"
+  },
+  {
+    "id": "1w8dghru",
+    "name": "1w8dghru",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1w8dghru/download?format=glb"
+  },
+  {
+    "id": "y5xqryyc",
+    "name": "y5xqryyc",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/y5xqryyc/download?format=glb"
+  },
+  {
+    "id": "r8ahim18",
+    "name": "r8ahim18",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/r8ahim18/download?format=glb"
+  },
+  {
+    "id": "rfsxybbz",
+    "name": "rfsxybbz",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/rfsxybbz/download?format=glb"
+  },
+  {
+    "id": "tc4miiai",
+    "name": "tc4miiai",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/tc4miiai/download?format=glb"
+  },
+  {
+    "id": "8ghq8isq",
+    "name": "8ghq8isq",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/8ghq8isq/download?format=glb"
+  },
+  {
+    "id": "tcsnc6aj",
+    "name": "tcsnc6aj",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/tcsnc6aj/download?format=glb"
+  },
+  {
+    "id": "pmjrv5b5",
+    "name": "pmjrv5b5",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/pmjrv5b5/download?format=glb"
+  },
+  {
+    "id": "6r2p9k6t",
+    "name": "6r2p9k6t",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/6r2p9k6t/download?format=glb"
+  },
+  {
+    "id": "pog082c0",
+    "name": "pog082c0",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/pog082c0/download?format=glb"
+  },
+  {
+    "id": "w5f04x03",
+    "name": "w5f04x03",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/w5f04x03/download?format=glb"
+  },
+  {
+    "id": "t4dhr8nc",
+    "name": "t4dhr8nc",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/t4dhr8nc/download?format=glb"
+  },
+  {
+    "id": "ugakh16l",
+    "name": "ugakh16l",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ugakh16l/download?format=glb"
+  },
+  {
+    "id": "j9eeu4sj",
+    "name": "j9eeu4sj",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/j9eeu4sj/download?format=glb"
+  },
+  {
+    "id": "07o0zg4p",
+    "name": "07o0zg4p",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/07o0zg4p/download?format=glb"
+  },
+  {
+    "id": "rriihb0q",
+    "name": "rriihb0q",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/rriihb0q/download?format=glb"
+  },
+  {
+    "id": "rh7mck19",
+    "name": "rh7mck19",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/rh7mck19/download?format=glb"
+  },
+  {
+    "id": "smt4yy5h",
+    "name": "smt4yy5h",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/smt4yy5h/download?format=glb"
+  },
+  {
+    "id": "n2hw3r6g",
+    "name": "n2hw3r6g",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/n2hw3r6g/download?format=glb"
+  },
+  {
+    "id": "jiadx706",
+    "name": "jiadx706",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/jiadx706/download?format=glb"
+  },
+  {
+    "id": "l7pysgcy",
+    "name": "l7pysgcy",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/l7pysgcy/download?format=glb"
+  },
+  {
+    "id": "9fmehhmt",
+    "name": "9fmehhmt",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/9fmehhmt/download?format=glb"
+  },
+  {
+    "id": "lpgrabyy",
+    "name": "lpgrabyy",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/lpgrabyy/download?format=glb"
+  },
+  {
+    "id": "sjfny7oo",
+    "name": "sjfny7oo",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/sjfny7oo/download?format=glb"
+  },
+  {
+    "id": "e4awm25z",
+    "name": "e4awm25z",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/e4awm25z/download?format=glb"
+  },
+  {
+    "id": "r8m6tp7u",
+    "name": "r8m6tp7u",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/r8m6tp7u/download?format=glb"
+  },
+  {
+    "id": "s0pp3r4b",
+    "name": "s0pp3r4b",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/s0pp3r4b/download?format=glb"
+  },
+  {
+    "id": "599y2wz0",
+    "name": "599y2wz0",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/599y2wz0/download?format=glb"
+  },
+  {
+    "id": "pn4eseuo",
+    "name": "pn4eseuo",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/pn4eseuo/download?format=glb"
+  },
+  {
+    "id": "z50jnru1",
+    "name": "z50jnru1",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/z50jnru1/download?format=glb"
+  },
+  {
+    "id": "24xs413p",
+    "name": "24xs413p",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/24xs413p/download?format=glb"
+  },
+  {
+    "id": "t1cxio1f",
+    "name": "t1cxio1f",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/t1cxio1f/download?format=glb"
+  },
+  {
+    "id": "jpuy05jr",
+    "name": "jpuy05jr",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/jpuy05jr/download?format=glb"
+  },
+  {
+    "id": "rlzqm0ov",
+    "name": "rlzqm0ov",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/rlzqm0ov/download?format=glb"
+  },
+  {
+    "id": "27bkyexn",
+    "name": "27bkyexn",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/27bkyexn/download?format=glb"
+  },
+  {
+    "id": "vuvh4m5a",
+    "name": "vuvh4m5a",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vuvh4m5a/download?format=glb"
+  },
+  {
+    "id": "8uzqoys8",
+    "name": "8uzqoys8",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/8uzqoys8/download?format=glb"
+  },
+  {
+    "id": "icbudgyj",
+    "name": "icbudgyj",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/icbudgyj/download?format=glb"
+  },
+  {
+    "id": "2tpjegk4",
+    "name": "2tpjegk4",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/2tpjegk4/download?format=glb"
+  },
+  {
+    "id": "i0fv0lgh",
+    "name": "i0fv0lgh",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/i0fv0lgh/download?format=glb"
+  },
+  {
+    "id": "i3hviw0q",
+    "name": "i3hviw0q",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/i3hviw0q/download?format=glb"
+  },
+  {
+    "id": "b9zugu42",
+    "name": "b9zugu42",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/b9zugu42/download?format=glb"
+  },
+  {
+    "id": "v07xlhyj",
+    "name": "v07xlhyj",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/v07xlhyj/download?format=glb"
+  },
+  {
+    "id": "8j6uz01d",
+    "name": "8j6uz01d",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/8j6uz01d/download?format=glb"
+  },
+  {
+    "id": "76qk1lpg",
+    "name": "76qk1lpg",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/76qk1lpg/download?format=glb"
+  },
+  {
+    "id": "e3g25h26",
+    "name": "e3g25h26",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/e3g25h26/download?format=glb"
+  },
+  {
+    "id": "1dwrf37a",
+    "name": "1dwrf37a",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1dwrf37a/download?format=glb"
+  },
+  {
+    "id": "w4qwhgma",
+    "name": "w4qwhgma",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/w4qwhgma/download?format=glb"
+  },
+  {
+    "id": "npm29cbr",
+    "name": "npm29cbr",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/npm29cbr/download?format=glb"
+  },
+  {
+    "id": "czl3oe4t",
+    "name": "czl3oe4t",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/czl3oe4t/download?format=glb"
+  },
+  {
+    "id": "jdqvstwm",
+    "name": "jdqvstwm",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/jdqvstwm/download?format=glb"
+  },
+  {
+    "id": "1sn2yoqf",
+    "name": "1sn2yoqf",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1sn2yoqf/download?format=glb"
+  },
+  {
+    "id": "i4c0o3mf",
+    "name": "i4c0o3mf",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/i4c0o3mf/download?format=glb"
+  },
+  {
+    "id": "la6riy77",
+    "name": "la6riy77",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/la6riy77/download?format=glb"
+  },
+  {
+    "id": "hlljv6yb",
+    "name": "hlljv6yb",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/hlljv6yb/download?format=glb"
+  },
+  {
+    "id": "3w98tvre",
+    "name": "3w98tvre",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/3w98tvre/download?format=glb"
+  },
+  {
+    "id": "f6t58x8i",
+    "name": "f6t58x8i",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/f6t58x8i/download?format=glb"
+  },
+  {
+    "id": "dad3749u",
+    "name": "dad3749u",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/dad3749u/download?format=glb"
+  },
+  {
+    "id": "od3kqod6",
+    "name": "od3kqod6",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/od3kqod6/download?format=glb"
+  },
+  {
+    "id": "nqn2ow5g",
+    "name": "nqn2ow5g",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/nqn2ow5g/download?format=glb"
+  },
+  {
+    "id": "vfcn37vk",
+    "name": "vfcn37vk",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vfcn37vk/download?format=glb"
+  },
+  {
+    "id": "ttpqmy4m",
+    "name": "ttpqmy4m",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ttpqmy4m/download?format=glb"
+  },
+  {
+    "id": "0duma3w6",
+    "name": "0duma3w6",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/0duma3w6/download?format=glb"
+  },
+  {
+    "id": "046ovoef",
+    "name": "046ovoef",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/046ovoef/download?format=glb"
+  },
+  {
+    "id": "t4755daf",
+    "name": "t4755daf",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/t4755daf/download?format=glb"
+  },
+  {
+    "id": "ggnqe4md",
+    "name": "ggnqe4md",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ggnqe4md/download?format=glb"
+  },
+  {
+    "id": "sxpm4wtg",
+    "name": "sxpm4wtg",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/sxpm4wtg/download?format=glb"
+  },
+  {
+    "id": "y2syod0q",
+    "name": "y2syod0q",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/y2syod0q/download?format=glb"
+  },
+  {
+    "id": "dgjw20l5",
+    "name": "dgjw20l5",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/dgjw20l5/download?format=glb"
+  },
+  {
+    "id": "9r5et4qt",
+    "name": "9r5et4qt",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/9r5et4qt/download?format=glb"
+  },
+  {
+    "id": "7z17p7kg",
+    "name": "7z17p7kg",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/7z17p7kg/download?format=glb"
+  },
+  {
+    "id": "ph3evhda",
+    "name": "ph3evhda",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ph3evhda/download?format=glb"
+  },
+  {
+    "id": "vgesl78y",
+    "name": "vgesl78y",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vgesl78y/download?format=glb"
+  },
+  {
+    "id": "go5l1eox",
+    "name": "go5l1eox",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/go5l1eox/download?format=glb"
+  },
+  {
+    "id": "zpne9l2o",
+    "name": "zpne9l2o",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/zpne9l2o/download?format=glb"
+  },
+  {
+    "id": "dyafwkm7",
+    "name": "dyafwkm7",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/dyafwkm7/download?format=glb"
+  },
+  {
+    "id": "388gakzj",
+    "name": "388gakzj",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/388gakzj/download?format=glb"
+  },
+  {
+    "id": "e2v8kscx",
+    "name": "e2v8kscx",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/e2v8kscx/download?format=glb"
+  },
+  {
+    "id": "wgjjc229",
+    "name": "wgjjc229",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/wgjjc229/download?format=glb"
+  },
+  {
+    "id": "eenlj1wf",
+    "name": "eenlj1wf",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/eenlj1wf/download?format=glb"
+  },
+  {
+    "id": "1dlzzpcd",
+    "name": "1dlzzpcd",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1dlzzpcd/download?format=glb"
+  },
+  {
+    "id": "8u67aapj",
+    "name": "8u67aapj",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/8u67aapj/download?format=glb"
+  },
+  {
+    "id": "psxq2b0v",
+    "name": "psxq2b0v",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/psxq2b0v/download?format=glb"
+  },
+  {
+    "id": "z4jhnxaj",
+    "name": "z4jhnxaj",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/z4jhnxaj/download?format=glb"
+  },
+  {
+    "id": "yrk0qpfy",
+    "name": "yrk0qpfy",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/yrk0qpfy/download?format=glb"
+  },
+  {
+    "id": "bxbi4ejo",
+    "name": "bxbi4ejo",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/bxbi4ejo/download?format=glb"
+  },
+  {
+    "id": "o46k606x",
+    "name": "o46k606x",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/o46k606x/download?format=glb"
+  },
+  {
+    "id": "cz0c8mf2",
+    "name": "cz0c8mf2",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/cz0c8mf2/download?format=glb"
+  },
+  {
+    "id": "ljhzv78v",
+    "name": "ljhzv78v",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ljhzv78v/download?format=glb"
+  },
+  {
+    "id": "hb3ii4pg",
+    "name": "hb3ii4pg",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/hb3ii4pg/download?format=glb"
+  },
+  {
+    "id": "mkgtfjut",
+    "name": "mkgtfjut",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/mkgtfjut/download?format=glb"
+  },
+  {
+    "id": "1ac2kupo",
+    "name": "1ac2kupo",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1ac2kupo/download?format=glb"
+  },
+  {
+    "id": "3tvq74qv",
+    "name": "3tvq74qv",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/3tvq74qv/download?format=glb"
+  },
+  {
+    "id": "juh3l5xg",
+    "name": "juh3l5xg",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/juh3l5xg/download?format=glb"
+  },
+  {
+    "id": "lqowowf2",
+    "name": "lqowowf2",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/lqowowf2/download?format=glb"
+  },
+  {
+    "id": "7zfjdheg",
+    "name": "7zfjdheg",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/7zfjdheg/download?format=glb"
+  },
+  {
+    "id": "n8pd0k26",
+    "name": "n8pd0k26",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/n8pd0k26/download?format=glb"
+  },
+  {
+    "id": "ncyzady3",
+    "name": "ncyzady3",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ncyzady3/download?format=glb"
+  },
+  {
+    "id": "e967d",
+    "name": "e967d",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/e967d/download?format=glb"
+  },
+  {
+    "id": "qmyz2",
+    "name": "qmyz2",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/qmyz2/download?format=glb"
+  },
+  {
+    "id": "qmk3o",
+    "name": "qmk3o",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/qmk3o/download?format=glb"
+  },
+  {
+    "id": "matc1",
+    "name": "matc1",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/matc1/download?format=glb"
+  },
+  {
+    "id": "pas04",
+    "name": "pas04",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/pas04/download?format=glb"
+  },
+  {
+    "id": "m3nyl",
+    "name": "m3nyl",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/m3nyl/download?format=glb"
+  },
+  {
+    "id": "vdsu7",
+    "name": "vdsu7",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vdsu7/download?format=glb"
+  },
+  {
+    "id": "1unbn",
+    "name": "1unbn",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1unbn/download?format=glb"
+  },
+  {
+    "id": "s53as",
+    "name": "s53as",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/s53as/download?format=glb"
+  },
+  {
+    "id": "8ijdb",
+    "name": "8ijdb",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/8ijdb/download?format=glb"
+  },
+  {
+    "id": "7dndx",
+    "name": "7dndx",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/7dndx/download?format=glb"
+  },
+  {
+    "id": "9gaed",
+    "name": "9gaed",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/9gaed/download?format=glb"
+  },
+  {
+    "id": "zmeuu",
+    "name": "zmeuu",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/zmeuu/download?format=glb"
+  },
+  {
+    "id": "77sly",
+    "name": "77sly",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/77sly/download?format=glb"
+  },
+  {
+    "id": "4qqb7",
+    "name": "4qqb7",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/4qqb7/download?format=glb"
+  },
+  {
+    "id": "w3jzj",
+    "name": "w3jzj",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/w3jzj/download?format=glb"
+  },
+  {
+    "id": "ud1nc",
+    "name": "ud1nc",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ud1nc/download?format=glb"
+  },
+  {
+    "id": "uyq9x",
+    "name": "uyq9x",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/uyq9x/download?format=glb"
+  },
+  {
+    "id": "ytuuh",
+    "name": "ytuuh",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ytuuh/download?format=glb"
+  },
+  {
+    "id": "anpj4",
+    "name": "anpj4",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/anpj4/download?format=glb"
+  },
+  {
+    "id": "ji7qg",
+    "name": "ji7qg",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ji7qg/download?format=glb"
+  },
+  {
+    "id": "1klkb",
+    "name": "1klkb",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1klkb/download?format=glb"
+  },
+  {
+    "id": "lle5h",
+    "name": "lle5h",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/lle5h/download?format=glb"
+  },
+  {
+    "id": "vlt21",
+    "name": "vlt21",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vlt21/download?format=glb"
+  },
+  {
+    "id": "d0lbq",
+    "name": "d0lbq",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/d0lbq/download?format=glb"
+  },
+  {
+    "id": "woyyr",
+    "name": "woyyr",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/woyyr/download?format=glb"
+  },
+  {
+    "id": "ug69l",
+    "name": "ug69l",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ug69l/download?format=glb"
+  },
+  {
+    "id": "s7col",
+    "name": "s7col",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/s7col/download?format=glb"
+  },
+  {
+    "id": "er8uq",
+    "name": "er8uq",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/er8uq/download?format=glb"
+  },
+  {
+    "id": "ekwk3",
+    "name": "ekwk3",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ekwk3/download?format=glb"
+  },
+  {
+    "id": "3yiw7",
+    "name": "3yiw7",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/3yiw7/download?format=glb"
+  },
+  {
+    "id": "krya0",
+    "name": "krya0",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/krya0/download?format=glb"
+  },
+  {
+    "id": "z8zn8",
+    "name": "z8zn8",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/z8zn8/download?format=glb"
+  },
+  {
+    "id": "1jxo2",
+    "name": "1jxo2",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1jxo2/download?format=glb"
+  },
+  {
+    "id": "dlugj",
+    "name": "dlugj",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/dlugj/download?format=glb"
+  },
+  {
+    "id": "8dypa",
+    "name": "8dypa",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/8dypa/download?format=glb"
+  },
+  {
+    "id": "2i7ax",
+    "name": "2i7ax",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/2i7ax/download?format=glb"
+  },
+  {
+    "id": "80exw",
+    "name": "80exw",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/80exw/download?format=glb"
+  },
+  {
+    "id": "dlhli",
+    "name": "dlhli",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/dlhli/download?format=glb"
+  },
+  {
+    "id": "84uuc",
+    "name": "84uuc",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/84uuc/download?format=glb"
+  },
+  {
+    "id": "0sg3d",
+    "name": "0sg3d",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/0sg3d/download?format=glb"
+  },
+  {
+    "id": "z32yz",
+    "name": "z32yz",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/z32yz/download?format=glb"
+  },
+  {
+    "id": "plhat",
+    "name": "plhat",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/plhat/download?format=glb"
+  },
+  {
+    "id": "f37pz",
+    "name": "f37pz",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/f37pz/download?format=glb"
+  },
+  {
+    "id": "a8xdz",
+    "name": "a8xdz",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/a8xdz/download?format=glb"
+  },
+  {
+    "id": "lx2iq",
+    "name": "lx2iq",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/lx2iq/download?format=glb"
+  },
+  {
+    "id": "gsysn",
+    "name": "gsysn",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/gsysn/download?format=glb"
+  },
+  {
+    "id": "jqxmc",
+    "name": "jqxmc",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/jqxmc/download?format=glb"
+  },
+  {
+    "id": "v1qml",
+    "name": "v1qml",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/v1qml/download?format=glb"
+  },
+  {
+    "id": "vv06h",
+    "name": "vv06h",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vv06h/download?format=glb"
+  },
+  {
+    "id": "wriqe",
+    "name": "wriqe",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/wriqe/download?format=glb"
+  },
+  {
+    "id": "b3uk9",
+    "name": "b3uk9",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/b3uk9/download?format=glb"
+  },
+  {
+    "id": "al0u6",
+    "name": "al0u6",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/al0u6/download?format=glb"
+  },
+  {
+    "id": "1ften",
+    "name": "1ften",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1ften/download?format=glb"
+  },
+  {
+    "id": "r35xb",
+    "name": "r35xb",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/r35xb/download?format=glb"
+  },
+  {
+    "id": "aarop",
+    "name": "aarop",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/aarop/download?format=glb"
+  },
+  {
+    "id": "502nq",
+    "name": "502nq",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/502nq/download?format=glb"
+  },
+  {
+    "id": "8v7tz",
+    "name": "8v7tz",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/8v7tz/download?format=glb"
+  },
+  {
+    "id": "nsp4n",
+    "name": "nsp4n",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/nsp4n/download?format=glb"
+  },
+  {
+    "id": "r6wt5",
+    "name": "r6wt5",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/r6wt5/download?format=glb"
+  },
+  {
+    "id": "h0qce",
+    "name": "h0qce",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/h0qce/download?format=glb"
+  },
+  {
+    "id": "l3ynl",
+    "name": "l3ynl",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/l3ynl/download?format=glb"
+  },
+  {
+    "id": "u08pf",
+    "name": "u08pf",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/u08pf/download?format=glb"
+  },
+  {
+    "id": "mym6eoxr",
+    "name": "mym6eoxr",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/mym6eoxr/download?format=glb"
+  },
+  {
+    "id": "97nhoht2",
+    "name": "97nhoht2",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/97nhoht2/download?format=glb"
+  },
+  {
+    "id": "gbh9273n",
+    "name": "gbh9273n",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/gbh9273n/download?format=glb"
+  },
+  {
+    "id": "oh56j0cg",
+    "name": "oh56j0cg",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/oh56j0cg/download?format=glb"
+  },
+  {
+    "id": "0j0kvqlf",
+    "name": "0j0kvqlf",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/0j0kvqlf/download?format=glb"
+  },
+  {
+    "id": "404tjkt6",
+    "name": "404tjkt6",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/404tjkt6/download?format=glb"
+  },
+  {
+    "id": "p99i7i6l",
+    "name": "p99i7i6l",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/p99i7i6l/download?format=glb"
+  },
+  {
+    "id": "j72tysdl",
+    "name": "j72tysdl",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/j72tysdl/download?format=glb"
+  },
+  {
+    "id": "wqxyp0wj",
+    "name": "wqxyp0wj",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/wqxyp0wj/download?format=glb"
+  },
+  {
+    "id": "u95rrqrn",
+    "name": "u95rrqrn",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/u95rrqrn/download?format=glb"
+  },
+  {
+    "id": "sd8ayl72",
+    "name": "sd8ayl72",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/sd8ayl72/download?format=glb"
+  },
+  {
+    "id": "ep7tl6kr",
+    "name": "ep7tl6kr",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ep7tl6kr/download?format=glb"
+  },
+  {
+    "id": "63n3tzm1",
+    "name": "63n3tzm1",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/63n3tzm1/download?format=glb"
+  },
+  {
+    "id": "hee5vc26",
+    "name": "hee5vc26",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/hee5vc26/download?format=glb"
+  },
+  {
+    "id": "gl9vya2w",
+    "name": "gl9vya2w",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/gl9vya2w/download?format=glb"
+  },
+  {
+    "id": "bwz8xn5b",
+    "name": "bwz8xn5b",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/bwz8xn5b/download?format=glb"
+  },
+  {
+    "id": "i6dwxcka",
+    "name": "i6dwxcka",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/i6dwxcka/download?format=glb"
+  },
+  {
+    "id": "1rnl51n3",
+    "name": "1rnl51n3",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1rnl51n3/download?format=glb"
+  },
+  {
+    "id": "5wsmizl3",
+    "name": "5wsmizl3",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/5wsmizl3/download?format=glb"
+  },
+  {
+    "id": "ko5xjxpd",
+    "name": "ko5xjxpd",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ko5xjxpd/download?format=glb"
+  },
+  {
+    "id": "ukrhhl8f",
+    "name": "ukrhhl8f",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ukrhhl8f/download?format=glb"
+  },
+  {
+    "id": "37goctul",
+    "name": "37goctul",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/37goctul/download?format=glb"
+  },
+  {
+    "id": "uo9y7b23",
+    "name": "uo9y7b23",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/uo9y7b23/download?format=glb"
+  },
+  {
+    "id": "mjuflva1",
+    "name": "mjuflva1",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/mjuflva1/download?format=glb"
+  },
+  {
+    "id": "0pamplol",
+    "name": "0pamplol",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/0pamplol/download?format=glb"
+  },
+  {
+    "id": "fw3uax2z",
+    "name": "fw3uax2z",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/fw3uax2z/download?format=glb"
+  },
+  {
+    "id": "hgy6si1l",
+    "name": "hgy6si1l",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/hgy6si1l/download?format=glb"
+  },
+  {
+    "id": "sfbs0szt",
+    "name": "sfbs0szt",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/sfbs0szt/download?format=glb"
+  },
+  {
+    "id": "rtdrjquz",
+    "name": "rtdrjquz",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/rtdrjquz/download?format=glb"
+  },
+  {
+    "id": "veep0715",
+    "name": "veep0715",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/veep0715/download?format=glb"
+  },
+  {
+    "id": "zytl9ijy",
+    "name": "zytl9ijy",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/zytl9ijy/download?format=glb"
+  },
+  {
+    "id": "zilgjoaa",
+    "name": "zilgjoaa",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/zilgjoaa/download?format=glb"
+  },
+  {
+    "id": "32kin1lv",
+    "name": "32kin1lv",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/32kin1lv/download?format=glb"
+  },
+  {
+    "id": "dgiriwr3",
+    "name": "dgiriwr3",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/dgiriwr3/download?format=glb"
+  },
+  {
+    "id": "peza9h5v",
+    "name": "peza9h5v",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/peza9h5v/download?format=glb"
+  },
+  {
+    "id": "7e3j4ben",
+    "name": "7e3j4ben",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/7e3j4ben/download?format=glb"
+  },
+  {
+    "id": "hjsgbtw8",
+    "name": "hjsgbtw8",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/hjsgbtw8/download?format=glb"
+  },
+  {
+    "id": "xr4enzsf",
+    "name": "xr4enzsf",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/xr4enzsf/download?format=glb"
+  },
+  {
+    "id": "ksps4p7t",
+    "name": "ksps4p7t",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ksps4p7t/download?format=glb"
+  },
+  {
+    "id": "73m062zs",
+    "name": "73m062zs",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/73m062zs/download?format=glb"
+  },
+  {
+    "id": "fr0aqs2o",
+    "name": "fr0aqs2o",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/fr0aqs2o/download?format=glb"
+  },
+  {
+    "id": "q4xizrgs",
+    "name": "q4xizrgs",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/q4xizrgs/download?format=glb"
+  },
+  {
+    "id": "6tbww59j",
+    "name": "6tbww59j",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/6tbww59j/download?format=glb"
+  },
+  {
+    "id": "zdaldeml",
+    "name": "zdaldeml",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/zdaldeml/download?format=glb"
+  },
+  {
+    "id": "81umt8x1",
+    "name": "81umt8x1",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/81umt8x1/download?format=glb"
+  },
+  {
+    "id": "wv4riot9",
+    "name": "wv4riot9",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/wv4riot9/download?format=glb"
+  },
+  {
+    "id": "2wff58rs",
+    "name": "2wff58rs",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/2wff58rs/download?format=glb"
+  },
+  {
+    "id": "yv0zs9w5",
+    "name": "yv0zs9w5",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/yv0zs9w5/download?format=glb"
+  },
+  {
+    "id": "nmywxwvh",
+    "name": "nmywxwvh",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/nmywxwvh/download?format=glb"
+  },
+  {
+    "id": "qr9pfekk",
+    "name": "qr9pfekk",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/qr9pfekk/download?format=glb"
+  },
+  {
+    "id": "86mwzvu5",
+    "name": "86mwzvu5",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/86mwzvu5/download?format=glb"
+  },
+  {
+    "id": "j0c3lqqd",
+    "name": "j0c3lqqd",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/j0c3lqqd/download?format=glb"
+  },
+  {
+    "id": "1corsluu",
+    "name": "1corsluu",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1corsluu/download?format=glb"
+  },
+  {
+    "id": "u57fentx",
+    "name": "u57fentx",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/u57fentx/download?format=glb"
+  },
+  {
+    "id": "1rabwrem",
+    "name": "1rabwrem",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1rabwrem/download?format=glb"
+  },
+  {
+    "id": "zt97euee",
+    "name": "zt97euee",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/zt97euee/download?format=glb"
+  },
+  {
+    "id": "oakyxa35",
+    "name": "oakyxa35",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/oakyxa35/download?format=glb"
+  },
+  {
+    "id": "4vo9ufze",
+    "name": "4vo9ufze",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/4vo9ufze/download?format=glb"
+  },
+  {
+    "id": "9w9iacu1",
+    "name": "9w9iacu1",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/9w9iacu1/download?format=glb"
+  },
+  {
+    "id": "cvwppv52",
+    "name": "cvwppv52",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/cvwppv52/download?format=glb"
+  },
+  {
+    "id": "e6bwgmap",
+    "name": "e6bwgmap",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/e6bwgmap/download?format=glb"
+  },
+  {
+    "id": "nvqq10du",
+    "name": "nvqq10du",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/nvqq10du/download?format=glb"
+  },
+  {
+    "id": "p7a2wm48",
+    "name": "p7a2wm48",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/p7a2wm48/download?format=glb"
+  },
+  {
+    "id": "k7dv2x4x",
+    "name": "k7dv2x4x",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/k7dv2x4x/download?format=glb"
+  },
+  {
+    "id": "lxhkihud",
+    "name": "lxhkihud",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/lxhkihud/download?format=glb"
+  },
+  {
+    "id": "sp72vmwc",
+    "name": "sp72vmwc",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/sp72vmwc/download?format=glb"
+  },
+  {
+    "id": "hf2j33tu",
+    "name": "hf2j33tu",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/hf2j33tu/download?format=glb"
+  },
+  {
+    "id": "qdki2yh0",
+    "name": "qdki2yh0",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/qdki2yh0/download?format=glb"
+  },
+  {
+    "id": "aw7o6ot8",
+    "name": "aw7o6ot8",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/aw7o6ot8/download?format=glb"
+  },
+  {
+    "id": "vksccp6p",
+    "name": "vksccp6p",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vksccp6p/download?format=glb"
+  },
+  {
+    "id": "ix6r0v3y",
+    "name": "ix6r0v3y",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ix6r0v3y/download?format=glb"
+  },
+  {
+    "id": "jk2v8qut",
+    "name": "jk2v8qut",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/jk2v8qut/download?format=glb"
+  },
+  {
+    "id": "azmqt7be",
+    "name": "azmqt7be",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/azmqt7be/download?format=glb"
+  },
+  {
+    "id": "44hq2zqh",
+    "name": "44hq2zqh",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/44hq2zqh/download?format=glb"
+  },
+  {
+    "id": "gxd8j8nb",
+    "name": "gxd8j8nb",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/gxd8j8nb/download?format=glb"
+  },
+  {
+    "id": "c92xwje9",
+    "name": "c92xwje9",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/c92xwje9/download?format=glb"
+  },
+  {
+    "id": "cn0gwxlr",
+    "name": "cn0gwxlr",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/cn0gwxlr/download?format=glb"
+  },
+  {
+    "id": "h44u33ai",
+    "name": "h44u33ai",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/h44u33ai/download?format=glb"
+  },
+  {
+    "id": "g0xlmzg3",
+    "name": "g0xlmzg3",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/g0xlmzg3/download?format=glb"
+  },
+  {
+    "id": "8khhx6l6",
+    "name": "8khhx6l6",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/8khhx6l6/download?format=glb"
+  },
+  {
+    "id": "ku8ho682",
+    "name": "ku8ho682",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ku8ho682/download?format=glb"
+  },
+  {
+    "id": "7io0rutd",
+    "name": "7io0rutd",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/7io0rutd/download?format=glb"
+  },
+  {
+    "id": "tggnmltu",
+    "name": "tggnmltu",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/tggnmltu/download?format=glb"
+  },
+  {
+    "id": "war7zo9l",
+    "name": "war7zo9l",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/war7zo9l/download?format=glb"
+  },
+  {
+    "id": "ibt3o62h",
+    "name": "ibt3o62h",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ibt3o62h/download?format=glb"
+  },
+  {
+    "id": "xup6pb1w",
+    "name": "xup6pb1w",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/xup6pb1w/download?format=glb"
+  },
+  {
+    "id": "uln902bc",
+    "name": "uln902bc",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/uln902bc/download?format=glb"
+  },
+  {
+    "id": "nn6t2tyh",
+    "name": "nn6t2tyh",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/nn6t2tyh/download?format=glb"
+  },
+  {
+    "id": "5drg1r4g",
+    "name": "5drg1r4g",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/5drg1r4g/download?format=glb"
+  },
+  {
+    "id": "spntv054",
+    "name": "spntv054",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/spntv054/download?format=glb"
+  },
+  {
+    "id": "g8vby3ke",
+    "name": "g8vby3ke",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/g8vby3ke/download?format=glb"
+  },
+  {
+    "id": "ti5ipbs9",
+    "name": "ti5ipbs9",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ti5ipbs9/download?format=glb"
+  },
+  {
+    "id": "akpiigr1",
+    "name": "akpiigr1",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/akpiigr1/download?format=glb"
+  },
+  {
+    "id": "3bsobj1z",
+    "name": "3bsobj1z",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/3bsobj1z/download?format=glb"
+  },
+  {
+    "id": "n7k97j0o",
+    "name": "n7k97j0o",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/n7k97j0o/download?format=glb"
+  },
+  {
+    "id": "1rffmcfn",
+    "name": "1rffmcfn",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1rffmcfn/download?format=glb"
+  },
+  {
+    "id": "3tm8kv6n",
+    "name": "3tm8kv6n",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/3tm8kv6n/download?format=glb"
+  },
+  {
+    "id": "14ik3w2w",
+    "name": "14ik3w2w",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/14ik3w2w/download?format=glb"
+  },
+  {
+    "id": "562zciop",
+    "name": "562zciop",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/562zciop/download?format=glb"
+  },
+  {
+    "id": "82c2dvwm",
+    "name": "82c2dvwm",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/82c2dvwm/download?format=glb"
+  },
+  {
+    "id": "tivhj7u6",
+    "name": "tivhj7u6",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/tivhj7u6/download?format=glb"
+  },
+  {
+    "id": "j77taa60",
+    "name": "j77taa60",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/j77taa60/download?format=glb"
+  },
+  {
+    "id": "5d4sht7b",
+    "name": "5d4sht7b",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/5d4sht7b/download?format=glb"
+  },
+  {
+    "id": "yw1xenar",
+    "name": "yw1xenar",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/yw1xenar/download?format=glb"
+  },
+  {
+    "id": "zcrzqqon",
+    "name": "zcrzqqon",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/zcrzqqon/download?format=glb"
+  },
+  {
+    "id": "ipo25pv7",
+    "name": "ipo25pv7",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ipo25pv7/download?format=glb"
+  },
+  {
+    "id": "xn6hgwcd",
+    "name": "xn6hgwcd",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/xn6hgwcd/download?format=glb"
+  },
+  {
+    "id": "5pwc50te",
+    "name": "5pwc50te",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/5pwc50te/download?format=glb"
+  },
+  {
+    "id": "x58mofys",
+    "name": "x58mofys",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/x58mofys/download?format=glb"
+  },
+  {
+    "id": "gh524xfv",
+    "name": "gh524xfv",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/gh524xfv/download?format=glb"
+  },
+  {
+    "id": "7e3v1936",
+    "name": "7e3v1936",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/7e3v1936/download?format=glb"
+  },
+  {
+    "id": "cxqiqc6r",
+    "name": "cxqiqc6r",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/cxqiqc6r/download?format=glb"
+  },
+  {
+    "id": "o9vpllw9",
+    "name": "o9vpllw9",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/o9vpllw9/download?format=glb"
+  },
+  {
+    "id": "0weyab9z",
+    "name": "0weyab9z",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/0weyab9z/download?format=glb"
+  },
+  {
+    "id": "rbbetibd",
+    "name": "rbbetibd",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/rbbetibd/download?format=glb"
+  },
+  {
+    "id": "q214mc5l",
+    "name": "q214mc5l",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/q214mc5l/download?format=glb"
+  },
+  {
+    "id": "xzbuth97",
+    "name": "xzbuth97",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/xzbuth97/download?format=glb"
+  },
+  {
+    "id": "rf2sm8kj",
+    "name": "rf2sm8kj",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/rf2sm8kj/download?format=glb"
+  },
+  {
+    "id": "whhd489h",
+    "name": "whhd489h",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/whhd489h/download?format=glb"
+  },
+  {
+    "id": "no07py5y",
+    "name": "no07py5y",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/no07py5y/download?format=glb"
+  },
+  {
+    "id": "e69xh88a",
+    "name": "e69xh88a",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/e69xh88a/download?format=glb"
+  },
+  {
+    "id": "zskoogk2",
+    "name": "zskoogk2",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/zskoogk2/download?format=glb"
+  },
+  {
+    "id": "scuhqr26",
+    "name": "scuhqr26",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/scuhqr26/download?format=glb"
+  },
+  {
+    "id": "8uz78eaa",
+    "name": "8uz78eaa",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/8uz78eaa/download?format=glb"
+  },
+  {
+    "id": "2fy3htf8",
+    "name": "2fy3htf8",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/2fy3htf8/download?format=glb"
+  },
+  {
+    "id": "vt64910e",
+    "name": "vt64910e",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vt64910e/download?format=glb"
+  },
+  {
+    "id": "4cmojbsq",
+    "name": "4cmojbsq",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/4cmojbsq/download?format=glb"
+  },
+  {
+    "id": "8jwmddpg",
+    "name": "8jwmddpg",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/8jwmddpg/download?format=glb"
+  },
+  {
+    "id": "90j4t3vh",
+    "name": "90j4t3vh",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/90j4t3vh/download?format=glb"
+  },
+  {
+    "id": "5gow7xew",
+    "name": "5gow7xew",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/5gow7xew/download?format=glb"
+  },
+  {
+    "id": "nnkq9zq9",
+    "name": "nnkq9zq9",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/nnkq9zq9/download?format=glb"
+  },
+  {
+    "id": "pijpqu8i",
+    "name": "pijpqu8i",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/pijpqu8i/download?format=glb"
+  },
+  {
+    "id": "pq15yhll",
+    "name": "pq15yhll",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/pq15yhll/download?format=glb"
+  },
+  {
+    "id": "vnef8yht",
+    "name": "vnef8yht",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vnef8yht/download?format=glb"
+  },
+  {
+    "id": "lugvwqar",
+    "name": "lugvwqar",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/lugvwqar/download?format=glb"
+  },
+  {
+    "id": "ttuictsp",
+    "name": "ttuictsp",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ttuictsp/download?format=glb"
+  },
+  {
+    "id": "rz86c4nh",
+    "name": "rz86c4nh",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/rz86c4nh/download?format=glb"
+  },
+  {
+    "id": "2yz16th9",
+    "name": "2yz16th9",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/2yz16th9/download?format=glb"
+  },
+  {
+    "id": "060zwq78",
+    "name": "060zwq78",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/060zwq78/download?format=glb"
+  },
+  {
+    "id": "zgvgvqgd",
+    "name": "zgvgvqgd",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/zgvgvqgd/download?format=glb"
+  },
+  {
+    "id": "chl90umm",
+    "name": "chl90umm",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/chl90umm/download?format=glb"
+  },
+  {
+    "id": "pzwrcm55",
+    "name": "pzwrcm55",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/pzwrcm55/download?format=glb"
+  },
+  {
+    "id": "p6c7xaq9",
+    "name": "p6c7xaq9",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/p6c7xaq9/download?format=glb"
+  },
+  {
+    "id": "i2tzszkx",
+    "name": "i2tzszkx",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/i2tzszkx/download?format=glb"
+  },
+  {
+    "id": "az746qdi",
+    "name": "az746qdi",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/az746qdi/download?format=glb"
+  },
+  {
+    "id": "y07e381z",
+    "name": "y07e381z",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/y07e381z/download?format=glb"
+  },
+  {
+    "id": "ay7q5pb8",
+    "name": "ay7q5pb8",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ay7q5pb8/download?format=glb"
+  },
+  {
+    "id": "dlxw78ez",
+    "name": "dlxw78ez",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/dlxw78ez/download?format=glb"
+  },
+  {
+    "id": "xg76u3ue",
+    "name": "xg76u3ue",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/xg76u3ue/download?format=glb"
+  },
+  {
+    "id": "nkq30y11",
+    "name": "nkq30y11",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/nkq30y11/download?format=glb"
+  },
+  {
+    "id": "p8isfkl6",
+    "name": "p8isfkl6",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/p8isfkl6/download?format=glb"
+  },
+  {
+    "id": "eronnrsz",
+    "name": "eronnrsz",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/eronnrsz/download?format=glb"
+  },
+  {
+    "id": "z52jx5py",
+    "name": "z52jx5py",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/z52jx5py/download?format=glb"
+  },
+  {
+    "id": "3d69kafk",
+    "name": "3d69kafk",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/3d69kafk/download?format=glb"
+  },
+  {
+    "id": "41medvw2",
+    "name": "41medvw2",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/41medvw2/download?format=glb"
+  },
+  {
+    "id": "qqvp9",
+    "name": "qqvp9",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/qqvp9/download?format=glb"
+  },
+  {
+    "id": "dbsbt",
+    "name": "dbsbt",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/dbsbt/download?format=glb"
+  },
+  {
+    "id": "d2l2j",
+    "name": "d2l2j",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/d2l2j/download?format=glb"
+  },
+  {
+    "id": "lxe0j",
+    "name": "lxe0j",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/lxe0j/download?format=glb"
+  },
+  {
+    "id": "x2nyw",
+    "name": "x2nyw",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/x2nyw/download?format=glb"
+  },
+  {
+    "id": "eebgg",
+    "name": "eebgg",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/eebgg/download?format=glb"
+  },
+  {
+    "id": "pwcmo",
+    "name": "pwcmo",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/pwcmo/download?format=glb"
+  },
+  {
+    "id": "la1gl",
+    "name": "la1gl",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/la1gl/download?format=glb"
+  },
+  {
+    "id": "losou",
+    "name": "losou",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/losou/download?format=glb"
+  },
+  {
+    "id": "jlz4i",
+    "name": "jlz4i",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/jlz4i/download?format=glb"
+  },
+  {
+    "id": "r9w4q",
+    "name": "r9w4q",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/r9w4q/download?format=glb"
+  },
+  {
+    "id": "ypx13",
+    "name": "ypx13",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ypx13/download?format=glb"
+  },
+  {
+    "id": "qu0nu",
+    "name": "qu0nu",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/qu0nu/download?format=glb"
+  },
+  {
+    "id": "dou3i",
+    "name": "dou3i",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/dou3i/download?format=glb"
+  },
+  {
+    "id": "5dz8h",
+    "name": "5dz8h",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/5dz8h/download?format=glb"
+  },
+  {
+    "id": "8ony0",
+    "name": "8ony0",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/8ony0/download?format=glb"
+  },
+  {
+    "id": "tslrc",
+    "name": "tslrc",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/tslrc/download?format=glb"
+  },
+  {
+    "id": "vgrqx",
+    "name": "vgrqx",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vgrqx/download?format=glb"
+  },
+  {
+    "id": "vxk6b",
+    "name": "vxk6b",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vxk6b/download?format=glb"
+  },
+  {
+    "id": "ydmg6",
+    "name": "ydmg6",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ydmg6/download?format=glb"
+  },
+  {
+    "id": "ynay8",
+    "name": "ynay8",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ynay8/download?format=glb"
+  },
+  {
+    "id": "oqlgc",
+    "name": "oqlgc",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/oqlgc/download?format=glb"
+  },
+  {
+    "id": "vwg63",
+    "name": "vwg63",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vwg63/download?format=glb"
+  },
+  {
+    "id": "g4y5h",
+    "name": "g4y5h",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/g4y5h/download?format=glb"
+  },
+  {
+    "id": "0anub",
+    "name": "0anub",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/0anub/download?format=glb"
+  },
+  {
+    "id": "h1d3l",
+    "name": "h1d3l",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/h1d3l/download?format=glb"
+  },
+  {
+    "id": "spuoz",
+    "name": "spuoz",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/spuoz/download?format=glb"
+  },
+  {
+    "id": "bq7ca",
+    "name": "bq7ca",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/bq7ca/download?format=glb"
+  },
+  {
+    "id": "3rkd1",
+    "name": "3rkd1",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/3rkd1/download?format=glb"
+  },
+  {
+    "id": "cvpuo",
+    "name": "cvpuo",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/cvpuo/download?format=glb"
+  },
+  {
+    "id": "ldxa9",
+    "name": "ldxa9",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ldxa9/download?format=glb"
+  },
+  {
+    "id": "6p0ie",
+    "name": "6p0ie",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/6p0ie/download?format=glb"
+  },
+  {
+    "id": "vfbry",
+    "name": "vfbry",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vfbry/download?format=glb"
+  },
+  {
+    "id": "v7kvi",
+    "name": "v7kvi",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/v7kvi/download?format=glb"
+  },
+  {
+    "id": "a4y4t",
+    "name": "a4y4t",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/a4y4t/download?format=glb"
+  },
+  {
+    "id": "bx3l0",
+    "name": "bx3l0",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/bx3l0/download?format=glb"
+  },
+  {
+    "id": "7u82f",
+    "name": "7u82f",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/7u82f/download?format=glb"
+  },
+  {
+    "id": "q6waj",
+    "name": "q6waj",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/q6waj/download?format=glb"
+  },
+  {
+    "id": "wainf",
+    "name": "wainf",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/wainf/download?format=glb"
+  },
+  {
+    "id": "cpil9",
+    "name": "cpil9",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/cpil9/download?format=glb"
+  },
+  {
+    "id": "us4ss",
+    "name": "us4ss",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/us4ss/download?format=glb"
+  },
+  {
+    "id": "rz48n",
+    "name": "rz48n",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/rz48n/download?format=glb"
+  },
+  {
+    "id": "rx9r5",
+    "name": "rx9r5",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/rx9r5/download?format=glb"
+  },
+  {
+    "id": "dh5ujtzm",
+    "name": "dh5ujtzm",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/dh5ujtzm/download?format=glb"
+  },
+  {
+    "id": "kb6o74nt",
+    "name": "kb6o74nt",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/kb6o74nt/download?format=glb"
+  },
+  {
+    "id": "u6iol8a2",
+    "name": "u6iol8a2",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/u6iol8a2/download?format=glb"
+  },
+  {
+    "id": "1fgr1vb5",
+    "name": "1fgr1vb5",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1fgr1vb5/download?format=glb"
+  },
+  {
+    "id": "jo100ate",
+    "name": "jo100ate",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/jo100ate/download?format=glb"
+  },
+  {
+    "id": "kpjt3yee",
+    "name": "kpjt3yee",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/kpjt3yee/download?format=glb"
+  },
+  {
+    "id": "mmjn20j8",
+    "name": "mmjn20j8",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/mmjn20j8/download?format=glb"
+  },
+  {
+    "id": "1044ctmo",
+    "name": "1044ctmo",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1044ctmo/download?format=glb"
+  },
+  {
+    "id": "adfrl0sk",
+    "name": "adfrl0sk",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/adfrl0sk/download?format=glb"
+  },
+  {
+    "id": "oio925ct",
+    "name": "oio925ct",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/oio925ct/download?format=glb"
+  },
+  {
+    "id": "1zb7r0vu",
+    "name": "1zb7r0vu",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1zb7r0vu/download?format=glb"
+  },
+  {
+    "id": "9w8mnyg8",
+    "name": "9w8mnyg8",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/9w8mnyg8/download?format=glb"
+  },
+  {
+    "id": "wf6q8mzn",
+    "name": "wf6q8mzn",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/wf6q8mzn/download?format=glb"
+  },
+  {
+    "id": "04dtwkw5",
+    "name": "04dtwkw5",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/04dtwkw5/download?format=glb"
+  },
+  {
+    "id": "rqvke",
+    "name": "rqvke",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/rqvke/download?format=glb"
+  },
+  {
+    "id": "qa0br",
+    "name": "qa0br",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/qa0br/download?format=glb"
+  },
+  {
+    "id": "51me5",
+    "name": "51me5",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/51me5/download?format=glb"
+  },
+  {
+    "id": "fl6bwdyw",
+    "name": "fl6bwdyw",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/fl6bwdyw/download?format=glb"
+  },
+  {
+    "id": "msivka4p",
+    "name": "msivka4p",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/msivka4p/download?format=glb"
+  },
+  {
+    "id": "9jg5yf72",
+    "name": "9jg5yf72",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/9jg5yf72/download?format=glb"
+  },
+  {
+    "id": "jh22l",
+    "name": "jh22l",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/jh22l/download?format=glb"
+  },
+  {
+    "id": "4dtrm",
+    "name": "4dtrm",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/4dtrm/download?format=glb"
+  },
+  {
+    "id": "vm8o1k67",
+    "name": "vm8o1k67",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vm8o1k67/download?format=glb"
+  },
+  {
+    "id": "o7artrct",
+    "name": "o7artrct",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/o7artrct/download?format=glb"
+  },
+  {
+    "id": "t0yo7ajh",
+    "name": "t0yo7ajh",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/t0yo7ajh/download?format=glb"
+  },
+  {
+    "id": "vqvdmqub",
+    "name": "vqvdmqub",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/vqvdmqub/download?format=glb"
+  },
+  {
+    "id": "fsp5adb6",
+    "name": "fsp5adb6",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/fsp5adb6/download?format=glb"
+  },
+  {
+    "id": "u2yjqkm8",
+    "name": "u2yjqkm8",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/u2yjqkm8/download?format=glb"
+  },
+  {
+    "id": "k18chpvk",
+    "name": "k18chpvk",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/k18chpvk/download?format=glb"
+  },
+  {
+    "id": "jbwryson",
+    "name": "jbwryson",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/jbwryson/download?format=glb"
+  },
+  {
+    "id": "herkdto7",
+    "name": "herkdto7",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/herkdto7/download?format=glb"
+  },
+  {
+    "id": "g0aoem1s",
+    "name": "g0aoem1s",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/g0aoem1s/download?format=glb"
+  },
+  {
+    "id": "7cltqllp",
+    "name": "7cltqllp",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/7cltqllp/download?format=glb"
+  },
+  {
+    "id": "w6o17b70",
+    "name": "w6o17b70",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/w6o17b70/download?format=glb"
+  },
+  {
+    "id": "agj0dgll",
+    "name": "agj0dgll",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/agj0dgll/download?format=glb"
+  },
+  {
+    "id": "u5epms78",
+    "name": "u5epms78",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/u5epms78/download?format=glb"
+  },
+  {
+    "id": "hx98qddp",
+    "name": "hx98qddp",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/hx98qddp/download?format=glb"
+  },
+  {
+    "id": "he58yy1d",
+    "name": "he58yy1d",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/he58yy1d/download?format=glb"
+  },
+  {
+    "id": "2r7x5gda",
+    "name": "2r7x5gda",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/2r7x5gda/download?format=glb"
+  },
+  {
+    "id": "hvigiilr",
+    "name": "hvigiilr",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/hvigiilr/download?format=glb"
+  },
+  {
+    "id": "58ba1cgy",
+    "name": "58ba1cgy",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/58ba1cgy/download?format=glb"
+  },
+  {
+    "id": "ob8bjkom",
+    "name": "ob8bjkom",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ob8bjkom/download?format=glb"
+  },
+  {
+    "id": "mntgtkq2",
+    "name": "mntgtkq2",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/mntgtkq2/download?format=glb"
+  },
+  {
+    "id": "zd6he0q9",
+    "name": "zd6he0q9",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/zd6he0q9/download?format=glb"
+  },
+  {
+    "id": "sq8k6chs",
+    "name": "sq8k6chs",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/sq8k6chs/download?format=glb"
+  },
+  {
+    "id": "o6bpd1gn",
+    "name": "o6bpd1gn",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/o6bpd1gn/download?format=glb"
+  },
+  {
+    "id": "xrabpgz1",
+    "name": "xrabpgz1",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/xrabpgz1/download?format=glb"
+  },
+  {
+    "id": "lkxsr8xj",
+    "name": "lkxsr8xj",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/lkxsr8xj/download?format=glb"
+  },
+  {
+    "id": "3fde0cdm",
+    "name": "3fde0cdm",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/3fde0cdm/download?format=glb"
+  },
+  {
+    "id": "dg44siqi",
+    "name": "dg44siqi",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/dg44siqi/download?format=glb"
+  },
+  {
+    "id": "nf5glkqg",
+    "name": "nf5glkqg",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/nf5glkqg/download?format=glb"
+  },
+  {
+    "id": "qlizx0zz",
+    "name": "qlizx0zz",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/qlizx0zz/download?format=glb"
+  },
+  {
+    "id": "pyhpejpz",
+    "name": "pyhpejpz",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/pyhpejpz/download?format=glb"
+  },
+  {
+    "id": "tn9qb5by",
+    "name": "tn9qb5by",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/tn9qb5by/download?format=glb"
+  },
+  {
+    "id": "algmmdqp",
+    "name": "algmmdqp",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/algmmdqp/download?format=glb"
+  },
+  {
+    "id": "dy22wu9v",
+    "name": "dy22wu9v",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/dy22wu9v/download?format=glb"
+  },
+  {
+    "id": "euucenyr",
+    "name": "euucenyr",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/euucenyr/download?format=glb"
+  },
+  {
     "id": "54edtukz",
+    "name": "54edtukz",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/54edtukz/download?format=glb"
   },
   {
+    "id": "d4wyghc0",
+    "name": "d4wyghc0",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/d4wyghc0/download?format=glb"
+  },
+  {
+    "id": "ue2n7u6z",
+    "name": "ue2n7u6z",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ue2n7u6z/download?format=glb"
+  },
+  {
     "id": "uq1thlzf",
+    "name": "uq1thlzf",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/uq1thlzf/download?format=glb"
   },
   {
+    "id": "euhil9zi",
+    "name": "euhil9zi",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/euhil9zi/download?format=glb"
+  },
+  {
     "id": "mkvs5854",
+    "name": "mkvs5854",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/mkvs5854/download?format=glb"
   },
   {
     "id": "uv80z58g",
+    "name": "uv80z58g",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/uv80z58g/download?format=glb"
   },
   {
+    "id": "g282aw4q",
+    "name": "g282aw4q",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/g282aw4q/download?format=glb"
+  },
+  {
+    "id": "3z50pn4i",
+    "name": "3z50pn4i",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/3z50pn4i/download?format=glb"
+  },
+  {
+    "id": "0i0m825l",
+    "name": "0i0m825l",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/0i0m825l/download?format=glb"
+  },
+  {
+    "id": "tdi9cad8",
+    "name": "tdi9cad8",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/tdi9cad8/download?format=glb"
+  },
+  {
+    "id": "1xawaw6i",
+    "name": "1xawaw6i",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/1xawaw6i/download?format=glb"
+  },
+  {
+    "id": "5b3e4k7d",
+    "name": "5b3e4k7d",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/5b3e4k7d/download?format=glb"
+  },
+  {
+    "id": "osnnrqm2",
+    "name": "osnnrqm2",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/osnnrqm2/download?format=glb"
+  },
+  {
+    "id": "6uur5gu7",
+    "name": "6uur5gu7",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/6uur5gu7/download?format=glb"
+  },
+  {
+    "id": "i2b72wep",
+    "name": "i2b72wep",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/i2b72wep/download?format=glb"
+  },
+  {
     "id": "x7n744cs",
+    "name": "x7n744cs",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/x7n744cs/download?format=glb"
   },
   {
     "id": "nhggfggm",
+    "name": "nhggfggm",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/nhggfggm/download?format=glb"
   },
   {
+    "id": "kwggndrl",
+    "name": "kwggndrl",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/kwggndrl/download?format=glb"
+  },
+  {
+    "id": "q39idf88",
+    "name": "q39idf88",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/q39idf88/download?format=glb"
+  },
+  {
+    "id": "bz9y6am6",
+    "name": "bz9y6am6",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/bz9y6am6/download?format=glb"
+  },
+  {
+    "id": "z9ynypix",
+    "name": "z9ynypix",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/z9ynypix/download?format=glb"
+  },
+  {
+    "id": "79te33wn",
+    "name": "79te33wn",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/79te33wn/download?format=glb"
+  },
+  {
+    "id": "80u0mzdm",
+    "name": "80u0mzdm",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/80u0mzdm/download?format=glb"
+  },
+  {
     "id": "kq3w9vaw",
+    "name": "kq3w9vaw",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/kq3w9vaw/download?format=glb"
   },
   {
+    "id": "9llwakxp",
+    "name": "9llwakxp",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/9llwakxp/download?format=glb"
+  },
+  {
     "id": "lmmfdolj",
+    "name": "lmmfdolj",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/lmmfdolj/download?format=glb"
   },
   {
+    "id": "tl52mg74",
+    "name": "tl52mg74",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/tl52mg74/download?format=glb"
+  },
+  {
+    "id": "4x4q3w72",
+    "name": "4x4q3w72",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/4x4q3w72/download?format=glb"
+  },
+  {
+    "id": "ver1w2m6",
+    "name": "ver1w2m6",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/ver1w2m6/download?format=glb"
+  },
+  {
+    "id": "iwhg6w2p",
+    "name": "iwhg6w2p",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/iwhg6w2p/download?format=glb"
+  },
+  {
     "id": "3cbg570w",
+    "name": "3cbg570w",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/3cbg570w/download?format=glb"
   },
   {
     "id": "2p6hs",
+    "name": "2p6hs",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/2p6hs/download?format=glb"
   },
   {
+    "id": "yvx2r",
+    "name": "yvx2r",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/yvx2r/download?format=glb"
+  },
+  {
+    "id": "miol6",
+    "name": "miol6",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/miol6/download?format=glb"
+  },
+  {
+    "id": "6rbr1",
+    "name": "6rbr1",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/6rbr1/download?format=glb"
+  },
+  {
     "id": "6gtun",
+    "name": "6gtun",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/6gtun/download?format=glb"
   },
   {
     "id": "q0lqa",
+    "name": "q0lqa",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/q0lqa/download?format=glb"
   },
   {
+    "id": "kqq4s",
+    "name": "kqq4s",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/kqq4s/download?format=glb"
+  },
+  {
     "id": "zecvp",
+    "name": "zecvp",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/zecvp/download?format=glb"
   },
   {
+    "id": "dgn65",
+    "name": "dgn65",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/dgn65/download?format=glb"
+  },
+  {
     "id": "u2bbi",
+    "name": "u2bbi",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/u2bbi/download?format=glb"
   },
   {
+    "id": "douj8",
+    "name": "douj8",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/douj8/download?format=glb"
+  },
+  {
     "id": "g93dm",
+    "name": "g93dm",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/g93dm/download?format=glb"
   },
   {
     "id": "en14k",
+    "name": "en14k",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/en14k/download?format=glb"
   },
   {
+    "id": "uvv3j",
+    "name": "uvv3j",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/uvv3j/download?format=glb"
+  },
+  {
+    "id": "46uy9",
+    "name": "46uy9",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/46uy9/download?format=glb"
+  },
+  {
+    "id": "bfez2",
+    "name": "bfez2",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/bfez2/download?format=glb"
+  },
+  {
     "id": "lm6v4",
+    "name": "lm6v4",
+    "category": "free-3d-models",
     "url": "https://api.sloyd.ai/api/jobs/lm6v4/download?format=glb"
+  },
+  {
+    "id": "9se66",
+    "name": "9se66",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/9se66/download?format=glb"
+  },
+  {
+    "id": "hz0pt",
+    "name": "hz0pt",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/hz0pt/download?format=glb"
+  },
+  {
+    "id": "h9schj68",
+    "name": "h9schj68",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/h9schj68/download?format=glb"
+  },
+  {
+    "id": "c16io8q1",
+    "name": "c16io8q1",
+    "category": "free-3d-models",
+    "url": "https://api.sloyd.ai/api/jobs/c16io8q1/download?format=glb"
   }
 ]

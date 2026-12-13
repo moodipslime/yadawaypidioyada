@@ -313,10 +313,36 @@ Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
             print(f"Scene {idx} bg_image:", sc["bg_image"] or f"fallback:{sc.get('set')}")
         pq = (sc.get("prop_query") or "").strip()
         if pq:
-            svg_file = f"prop_s{idx}.svg"
-            if fetch_opensource_svg_prop(pq, svg_file):
-                sc["prop_svg"] = svg_file
-                print(f"Scene {idx} open-source SVG prop ({pq}) -> {svg_file}")
+            matched_sloyd = None
+            try:
+                cat_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sloyd_catalog.json")
+                sloyd_cat = json.load(open(cat_path, encoding="utf-8")) if os.path.exists(cat_path) else []
+                ql = pq.lower()
+                words = [w for w in re.split(r"\s+", ql) if len(w) > 2]
+                for item in sloyd_cat:
+                    hay = (item.get("name", "") + " " + item.get("category", "")).lower()
+                    if any(w in hay for w in words):
+                        matched_sloyd = item
+                        break
+                if matched_sloyd:
+                    os.makedirs("models", exist_ok=True)
+                    gname = f"sloyd_{matched_sloyd['id']}.glb"
+                    gpath = os.path.join("models", gname)
+                    if not os.path.exists(gpath):
+                        raw_glb = urllib.request.urlopen(urllib.request.Request(matched_sloyd["url"], headers={"User-Agent": "Mozilla/5.0"}), timeout=25).read()
+                        if len(raw_glb) > 10000:
+                            with open(gpath, "wb") as gf:
+                                gf.write(raw_glb)
+                    if os.path.exists(gpath):
+                        sc["prop_glb"] = f"models/{gname}"
+                        print(f"Scene {idx} Sloyd 3D GLB prop ({pq}) -> models/{gname}")
+            except Exception as e:
+                print("Warning Sloyd prop match:", e)
+            if not sc.get("prop_glb"):
+                svg_file = f"prop_s{idx}.svg"
+                if fetch_opensource_svg_prop(pq, svg_file):
+                    sc["prop_svg"] = svg_file
+                    print(f"Scene {idx} open-source SVG prop ({pq}) -> {svg_file}")
 
     with open("storyboard.json", "w", encoding="utf-8") as f:
         json.dump(sb, f, ensure_ascii=False, indent=2)

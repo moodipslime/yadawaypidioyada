@@ -954,13 +954,35 @@ function poseGLB(ch, action, lt, x, y, z, ry) {
 // Custom unlimited-location 3D backdrop + shadow catcher + Open-Source SVG 3D Prop
 const bgTexMap = {};
 const svgPropTexMap = {};
+const glbPropMap = {};
 const texLoader = new THREE.TextureLoader();
+const glbPropGroup = new THREE.Group();
+scene.add(glbPropGroup);
 await Promise.all((SB.scenes || []).map(async (sc) => {
   if (sc.bg_image) {
     try { const tex = await texLoader.loadAsync(sc.bg_image); tex.colorSpace = THREE.SRGBColorSpace; bgTexMap[sc.bg_image] = tex; } catch (_) {}
   }
   if (sc.prop_svg) {
     try { const tex = await texLoader.loadAsync(sc.prop_svg); tex.colorSpace = THREE.SRGBColorSpace; svgPropTexMap[sc.prop_svg] = tex; } catch (_) {}
+  }
+  if (sc.prop_glb && !glbPropMap[sc.prop_glb]) {
+    try {
+      const gltf = await gltfLoader.loadAsync(sc.prop_glb);
+      const m = gltf.scene;
+      m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      const bx = new THREE.Box3().setFromObject(m);
+      const sz = bx.getSize(new THREE.Vector3());
+      const scf = 1.75 / Math.max(0.1, sz.y, sz.x, sz.z);
+      m.scale.setScalar(scf);
+      const bx2 = new THREE.Box3().setFromObject(m);
+      const c2 = bx2.getCenter(new THREE.Vector3());
+      m.position.set(-c2.x, -bx2.min.y, -c2.z);
+      const wrap = new THREE.Group();
+      wrap.add(m);
+      wrap.visible = false;
+      glbPropGroup.add(wrap);
+      glbPropMap[sc.prop_glb] = wrap;
+    } catch (_) {}
   }
 }));
 
@@ -1117,6 +1139,7 @@ function blendPose(A, B, u) {
 function update(t) {
   Object.values(sets).forEach(s => s.visible = false);
   Object.values(propModels).forEach(p => p.visible = false);
+  Object.values(glbPropMap).forEach(p => p.visible = false);
   svgPropMesh.visible = false;
   if (oceanBoat) { oceanBoat.position.y = Math.sin(t * 2.5) * 0.12; oceanBoat.rotation.z = Math.sin(t * 2) * 0.06; }
   if (spacePlanet) { spacePlanet.rotation.y = t * 0.25; }
@@ -1173,6 +1196,12 @@ function update(t) {
         pianoBlackKeys[i].m.position.y = pianoBlackKeys[i].baseY - press;
       }
     }
+  }
+  if (sc.prop_glb && glbPropMap[sc.prop_glb]) {
+    const gp = glbPropMap[sc.prop_glb];
+    gp.visible = true;
+    gp.position.set(x0 + (sc.prop_x !== undefined ? sc.prop_x : -1.25), setKey === 'stage' ? 0.5 : 0, sc.prop_z !== undefined ? sc.prop_z : -0.4);
+    gp.rotation.y = Math.sin(t * 0.65) * 0.25;
   }
   if (sc.prop_svg && svgPropTexMap[sc.prop_svg]) {
     svgPropMesh.visible = true;
