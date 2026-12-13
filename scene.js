@@ -1228,7 +1228,8 @@ function update(t) {
       pose(k, P, t);
   }
 
-  runFX(sc.fx || 'none', tl.start, t, x0, 0);
+  const fxName = sc.fx || 'none';
+  runFX((fxName === 'sparkles' || fxName === 'confetti' || fxName === 'hearts') ? 'none' : fxName, tl.start, t, x0, 0);
   runWeather(sc.weather || 'none', t, x0);
 
   // Track active speaker for natural focus target
@@ -1312,20 +1313,6 @@ function update(t) {
     camY += 0.03 * Math.cos(t * 2.1);
   }
 
-  // Kinetic scene transitions (whip, match_cut, dip_black, flash)
-  const trans = sc.transition || ['match_cut', 'whip', 'dip_black', 'flash'][activeIdx % 4];
-  const cutIn = activeIdx > 0 ? clamp(1 - lt / 0.20) : 0;
-  const cutOut = activeIdx < TL.scenes.length - 1 ? clamp(1 - Math.max(0, tl.end - t) / 0.18) : 0;
-
-  if (trans === 'whip' && !freeCam) {
-    camX += (cutIn * cutIn) * 3.8 - (cutOut * cutOut) * 3.8;
-    fov += (cutIn + cutOut) * 8;
-  } else if (trans === 'match_cut' && !freeCam) {
-    camZ -= (cutOut * cutOut) * 2.2;
-    camZ += (cutIn * cutIn) * 1.8;
-    fov -= (cutOut * cutOut) * 5;
-  }
-
   if (Math.abs(camera.fov - fov) > 0.05) {
     camera.fov = fov;
     camera.updateProjectionMatrix();
@@ -1378,17 +1365,8 @@ function update(t) {
     subEl.style.opacity = 0;
   }
 
-  // Transition overlays (#flash & #dip)
-  let flashOp = 0, dipOp = 0;
-  for (let i = 1; i < TL.scenes.length; i++) {
-    const dt = Math.abs(t - TL.scenes[i].start);
-    const scCut = SB.scenes[i]?.transition || ['match_cut', 'whip', 'dip_black', 'flash'][i % 4];
-    if (scCut === 'dip_black') dipOp = Math.max(dipOp, (1 - clamp(dt / 0.18)) * 0.92);
-    else if (scCut === 'flash') flashOp = Math.max(flashOp, (1 - clamp(dt / 0.14)) * 0.65);
-    else if (scCut === 'whip') dipOp = Math.max(dipOp, (1 - clamp(dt / 0.10)) * 0.45);
-  }
-  el('flash').style.opacity = flashOp;
-  el('dip').style.opacity = dipOp;
+  el('flash').style.opacity = 0;
+  el('dip').style.opacity = 0;
 
   // Time-of-day mood lighting + sky + animated clouds
   const tod = sc.time_of_day || 'day';

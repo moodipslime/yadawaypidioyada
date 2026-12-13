@@ -193,14 +193,6 @@ def add_sfx(buf, clip, t_sec):
     buf[s:e] += clip[:e - s]
 
 sfx = np.zeros(n, dtype=np.float32)
-for i, sc in enumerate(sb.get("scenes", [])):
-    st = scenes_tl[i]["start"]
-    if i > 0:
-        add_sfx(sfx, whoosh(), max(0.0, st - 0.12))
-    if sc.get("overlay_type") in ("card", "bubble", "title"):
-        add_sfx(sfx, pop(560), st + 0.08)
-    if sc.get("fx") in ("sparkles", "confetti", "hearts"):
-        add_sfx(sfx, sparkle_ding(), st + 0.14)
 
 bgm = np.zeros(n, dtype=np.float32)
 chords = [[261.63, 329.63, 392.00, 493.88], [220.0, 261.63, 329.63, 392.0],
