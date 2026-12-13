@@ -1,4 +1,5 @@
 // scene.js — Pure 2D Vector Animation & Motion Graphics Director (1080x1920)
+// Fully compatible with generate_storyboard.py schema (characters dict, actors+beats, custom_objects, bg_image, prop_svg, viz_3d/viz_2d)
 import { buildCharacter2D, drawCharacter2D, computeSpeechVisemes2D } from './js/character2d.js';
 import { drawWorld2D, drawWeather2D, drawFX2D } from './js/world2d.js';
 import { drawViz2D } from './js/viz2d.js';
@@ -25,7 +26,6 @@ function drawProp2D(ctx, propKey, t, W, groundY) {
     ctx.fillRect(cx - 85, gy - 190, 170, 190);
     ctx.fillStyle = '#92400e';
     ctx.fillRect(cx - 105, gy - 208, 210, 26);
-    // Mic
     ctx.strokeStyle = '#1e293b';
     ctx.lineWidth = 6;
     ctx.beginPath(); ctx.moveTo(cx + 35, gy - 208); ctx.lineTo(cx + 15, gy - 260); ctx.stroke();
@@ -38,13 +38,11 @@ function drawProp2D(ctx, propKey, t, W, groundY) {
     ctx.fillStyle = '#b45309';
     ctx.fillRect(cx - 210, gy - 155, 420, 24);
     if (p === 'study_desk') {
-      // Laptop / Book
       ctx.fillStyle = '#334155';
       ctx.fillRect(cx - 60, gy - 165, 120, 10);
       ctx.fillStyle = '#38bdf8';
       ctx.fillRect(cx - 52, gy - 235, 104, 70);
     } else {
-      // Plates & food
       ctx.fillStyle = '#f8fafc';
       ctx.beginPath(); ctx.ellipse(cx - 75, gy - 158, 42, 10, 0, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.ellipse(cx + 75, gy - 158, 42, 10, 0, 0, Math.PI * 2); ctx.fill();
@@ -110,24 +108,104 @@ function drawProp2D(ctx, propKey, t, W, groundY) {
     ctx.beginPath(); ctx.moveTo(-28, -70); ctx.lineTo(0, -130); ctx.lineTo(28, -70); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#38bdf8';
     ctx.beginPath(); ctx.arc(0, -20, 18, 0, Math.PI * 2); ctx.fill();
+  } else if (p === 'motorcycle') {
+    const mx = cx + 220;
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath(); ctx.arc(mx - 75, gy - 36, 36, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(mx + 75, gy - 36, 36, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#94a3b8';
+    ctx.beginPath(); ctx.arc(mx - 75, gy - 36, 18, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(mx + 75, gy - 36, 18, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath();
+    ctx.moveTo(mx - 70, gy - 60); ctx.lineTo(mx + 50, gy - 85); ctx.lineTo(mx + 80, gy - 55); ctx.lineTo(mx - 40, gy - 35);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(mx - 45, gy - 82, 55, 16);
+  } else if (p === 'car') {
+    const mx = cx + 210;
+    ctx.fillStyle = '#2563eb';
+    ctx.beginPath(); ctx.roundRect(mx - 150, gy - 110, 300, 72, 22); ctx.fill();
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath(); ctx.roundRect(mx - 95, gy - 165, 185, 65, 18); ctx.fill();
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath(); ctx.arc(mx - 88, gy - 38, 36, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(mx + 88, gy - 38, 36, 0, Math.PI * 2); ctx.fill();
+  } else if (p === 'gift_box') {
+    const bx = cx + 220;
+    ctx.fillStyle = '#e11d48';
+    ctx.fillRect(bx - 55, gy - 100, 110, 100);
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(bx - 12, gy - 100, 24, 100);
+    ctx.fillRect(bx - 55, gy - 62, 110, 22);
   } else if (p === 'smartphone_giant') {
     ctx.fillStyle = '#0f172a';
-    ctx.beginPath();
-    ctx.roundRect(cx + 150, gy - 360, 180, 320, 24);
-    ctx.fill();
+    ctx.beginPath(); ctx.roundRect(cx + 150, gy - 360, 180, 320, 24); ctx.fill();
     ctx.fillStyle = '#1e293b';
-    ctx.beginPath();
-    ctx.roundRect(cx + 162, gy - 344, 156, 288, 16);
-    ctx.fill();
+    ctx.beginPath(); ctx.roundRect(cx + 162, gy - 344, 156, 288, 16); ctx.fill();
   }
   ctx.restore();
 }
 
-function computePose2D(chDef, sc, chState, t, lt, dur, visemes, env) {
-  const act = String((chState && chState.action) || sc.action || 'talk').toLowerCase();
-  const emo = String((chState && chState.emotion) || sc.emotion || 'happy').toLowerCase();
+function drawCustomObjects2D(ctx, objs, t, W, groundY) {
+  if (!Array.isArray(objs) || !objs.length) return;
+  for (const o of objs.slice(0, 10)) {
+    if (!o || typeof o !== 'object') continue;
+    const type = String(o.type || o.shape || 'box').toLowerCase();
+    const ox = W * 0.5 + (Number(o.x) || 0) * 180;
+    const oy = groundY - (Number(o.y) || 0.5) * 150;
+    const w = (Number(o.w || o.sx || 1) || 1) * 70;
+    const h = (Number(o.h || o.sy || 1) || 1) * 70;
+    const col = o.color || '#38bdf8';
+
+    ctx.save();
+    ctx.translate(ox, oy);
+    if (o.glow) {
+      ctx.shadowColor = col;
+      ctx.shadowBlur = 24;
+    }
+    ctx.fillStyle = col;
+    if (type === 'sphere' || type === 'circle') {
+      ctx.beginPath(); ctx.arc(0, 0, w * 0.5, 0, Math.PI * 2); ctx.fill();
+    } else if (type === 'cone' || type === 'triangle') {
+      ctx.beginPath();
+      ctx.moveTo(0, -h * 0.6); ctx.lineTo(-w * 0.5, h * 0.5); ctx.lineTo(w * 0.5, h * 0.5);
+      ctx.closePath(); ctx.fill();
+    } else if (type === 'torus' || type === 'ring') {
+      ctx.strokeStyle = col;
+      ctx.lineWidth = Math.max(8, w * 0.18);
+      ctx.beginPath(); ctx.arc(0, 0, w * 0.45, 0, Math.PI * 2); ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.roundRect(-w * 0.5, -h * 0.5, w, h, 10); ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+function resolveBeat(actor, u, fallbackAction, fallbackExpr) {
+  if (Array.isArray(actor.beats) && actor.beats.length) {
+    let active = actor.beats[0];
+    for (const b of actor.beats) {
+      if ((Number(b.t) || 0) <= u + 0.001) active = b;
+    }
+    return {
+      action: active.action || fallbackAction || 'talk',
+      expression: active.expression || active.emotion || fallbackExpr || 'happy',
+    };
+  }
+  return {
+    action: actor.action || fallbackAction || 'talk',
+    expression: actor.expression || actor.emotion || fallbackExpr || 'happy',
+  };
+}
+
+function computePose2D(chDef, sc, chState, t, lt, dur, u, visemes, env) {
+  const resolved = resolveBeat(chState || {}, u, sc.action, sc.emotion);
+  const act = String(resolved.action).toLowerCase();
+  const emo = String(resolved.expression).toLowerCase();
+  const actorId = (chState && (chState.who || chState.id)) || '';
   const isSpeaking = !!(sc.speech && (
-    !chState || !chState.speaker || chState.speaker === true || chState.id === sc.speaker_id
+    !sc.speaker || sc.speaker === actorId || (chState && chState.speaker === true)
   ));
   const gestureBeat = Math.sin(t * 4.5 + (chDef.seed || 0));
 
@@ -135,24 +213,23 @@ function computePose2D(chDef, sc, chState, t, lt, dur, visemes, env) {
     x: (chState && chState.x !== undefined) ? chState.x : 0,
     y: 0,
     s: (chState && chState.scale !== undefined) ? chState.scale : 1,
-    ry: (chState && chState.facing !== undefined) ? chState.facing : 1,
+    ry: (chState && chState.ry !== undefined) ? chState.ry : ((chState && chState.facing !== undefined) ? chState.facing : 1),
     lean: 0,
     walk: 0,
     walkAmt: 0,
-    sit: act === 'sit',
+    sit: act === 'sit' || act === 'eat' || act === 'read' || act === 'type_laptop',
     aL: [0, 0.14],
     aR: [0, 0.14],
     eL: 0.24,
     eR: 0.24,
-    eye: emo,
-    mouth: emo,
+    expr: emo,
     visemes: isSpeaking ? visemes : { aa: 0, oh: 0, ee: 0, mm: 0 },
-    blink: ((t + chDef.seed) % 3.6) < 0.12 ? 1 : 0,
-    headNod: isSpeaking ? Math.sin(t * 5.5) * 0.04 * clamp(env * 1.3, 0, 1) : Math.sin(t * 1.4) * 0.02,
-    headTurn: (chState && chState.headTurn) || 0,
+    hy: isSpeaking ? Math.sin(t * 2.2) * 0.04 : 0,
+    lookX: 0,
+    lookY: 0,
   };
 
-  if (act === 'walk' || act === 'run') {
+  if (act === 'walk' || act === 'walk_in' || act === 'run') {
     const spd = act === 'run' ? 9.5 : 5.4;
     P.walk = t * spd;
     P.walkAmt = 1;
@@ -160,21 +237,27 @@ function computePose2D(chDef, sc, chState, t, lt, dur, visemes, env) {
     P.aR = [-Math.sin(P.walk) * 0.65, 0.18];
     P.eL = 0.55;
     P.eR = 0.55;
-  } else if (act === 'wave') {
-    P.aR = [-2.4 + Math.sin(t * 8) * 0.35, 0.65];
-    P.eR = 0.9;
+  } else if (act === 'wave' || act === 'raise_hand') {
+    P.aR = [-2.4 + Math.sin(t * 8) * 0.3, 0.65];
+    P.eR = 0.85;
     P.aL = [0.1, 0.18];
-  } else if (act === 'celebrate') {
-    P.aL = [-2.5 + Math.sin(t * 6) * 0.2, 0.5];
-    P.aR = [-2.5 - Math.sin(t * 6) * 0.2, 0.5];
+  } else if (act === 'celebrate' || act === 'cheer' || act === 'clap') {
+    P.aL = [-2.4 + Math.sin(t * 6) * 0.2, 0.5];
+    P.aR = [-2.4 - Math.sin(t * 6) * 0.2, 0.5];
     P.eL = 0.45;
     P.eR = 0.45;
   } else if (act === 'think') {
     P.aR = [-1.4, 0.2];
     P.eR = 1.6;
     P.lean = 0.04;
-    P.eye = 'think';
-  } else if (act === 'point' || act === 'explain') {
+    P.expr = 'think';
+  } else if (act === 'shock') {
+    P.aL = [-1.6, 0.5];
+    P.aR = [-1.6, 0.5];
+    P.eL = 1.1;
+    P.eR = 1.1;
+    P.expr = 'surprised';
+  } else if (act === 'point' || act === 'explain' || act === 'thumbs_up' || act === 'palm_up') {
     P.aR = [-1.3 + gestureBeat * 0.18, 0.45];
     P.eR = 0.35;
     P.aL = [isSpeaking ? -0.45 + gestureBeat * 0.2 : 0.1, 0.22];
@@ -189,10 +272,14 @@ function computePose2D(chDef, sc, chState, t, lt, dur, visemes, env) {
     P.aR = [-1.1, 0.05];
     P.eL = 1.35;
     P.eR = 1.35;
+  } else if (act === 'play_piano' || act === 'type_laptop') {
+    P.aL = [-0.85, 0.12];
+    P.aR = [-0.85, 0.12];
+    P.eL = 1.1 + Math.sin(t * 10) * 0.15;
+    P.eR = 1.1 - Math.sin(t * 10) * 0.15;
   } else {
-    // talk / idle expressive gestures without vertical body jitter
     if (isSpeaking) {
-      const talkAmp = clamp(env * 1.4, 0.15, 1);
+      const talkAmp = clamp(env * 1.4, 0.18, 1);
       P.aR = [-0.65 + Math.sin(t * 4.2) * 0.32 * talkAmp, 0.32];
       P.eR = 0.85 + Math.cos(t * 3.6) * 0.22 * talkAmp;
       P.aL = [-0.35 - Math.sin(t * 3.4) * 0.22 * talkAmp, 0.22];
@@ -224,12 +311,11 @@ async function init() {
   canvas.height = H;
   const ctx = canvas.getContext('2d');
 
-  // Best-effort font load for crisp rendering
   try {
     await document.fonts.load('900 100px Nunito', 'A');
   } catch (_) {}
 
-  let sb = { scenes: [], chars: [] };
+  let sb = { scenes: [], characters: {} };
   let tl = { total: 10, scenes: [], env: [] };
   try {
     const r1 = await fetch('storyboard.json');
@@ -241,11 +327,11 @@ async function init() {
   } catch (_) {}
 
   const scenes = (sb.scenes && sb.scenes.length) ? sb.scenes : [{
-    t0: 0, t1: 5, set: 'park', tod: 'day', weather: 'clear',
-    badge: '2D STUDIO', title: 'Animasi 2D', subtitle: 'Selamat datang di 2D Studio Engine!',
+    t0: 0, t1: 5, set: 'park', time_of_day: 'day', weather: 'clear',
+    badge: '2D STUDIO', title_text: 'Animasi 2D', speech: 'Selamat datang di 2D Studio Engine!',
   }];
 
-  // Normalize timing from timeline.json if present
+  // Normalize timing from timeline.json
   let cursor = 0;
   for (let i = 0; i < scenes.length; i++) {
     const sc = scenes[i];
@@ -262,24 +348,39 @@ async function init() {
   const TOTAL = tl.total || cursor || 5;
   window.TOTAL = TOTAL;
 
-  // Build reusable character definitions
-  const globalChars = (sb.chars && sb.chars.length)
-    ? sb.chars.map((c, i) => buildCharacter2D(c, i))
-    : [buildCharacter2D({ gender: 'male', age: 'teen', role: 'casual' }, 0)];
-
+  // Build character map from BOTH sb.characters (dict) and sb.chars (array)
   const charMap = new Map();
-  globalChars.forEach((c, i) => {
-    const raw = (sb.chars && sb.chars[i]) || {};
-    charMap.set(raw.id || `char_${i}`, c);
-  });
+  const charList = [];
+  if (sb.characters && typeof sb.characters === 'object' && !Array.isArray(sb.characters)) {
+    let idx = 0;
+    for (const [cid, cdef] of Object.entries(sb.characters)) {
+      const built = buildCharacter2D(cdef || {}, idx++);
+      charMap.set(cid, built);
+      charList.push({ id: cid, def: built });
+    }
+  } else if (Array.isArray(sb.chars) && sb.chars.length) {
+    sb.chars.forEach((c, idx) => {
+      const cid = c.id || `char_${idx}`;
+      const built = buildCharacter2D(c, idx);
+      charMap.set(cid, built);
+      charList.push({ id: cid, def: built });
+    });
+  }
+  if (!charList.length) {
+    const def = buildCharacter2D({ gender: 'male', age: 'teen', role: 'casual' }, 0);
+    charMap.set('tokoh1', def);
+    charList.push({ id: 'tokoh1', def });
+  }
 
-  // Preload optional custom bg images
-  const bgCache = new Map();
+  // Preload custom bg images & SVG props
+  const imgCache = new Map();
   for (const sc of scenes) {
-    if (sc.bg_image && !bgCache.has(sc.bg_image)) {
-      const img = new Image();
-      img.src = sc.bg_image;
-      bgCache.set(sc.bg_image, img);
+    for (const key of [sc.bg_image, sc.prop_svg]) {
+      if (key && !imgCache.has(key)) {
+        const img = new Image();
+        img.src = key;
+        imgCache.set(key, img);
+      }
     }
   }
 
@@ -298,7 +399,6 @@ async function init() {
     const dur = Math.max(0.1, sc.t1 - sc.t0);
     const u = clamp(lt / dur, 0, 1);
 
-    // Envelope for lip-sync from timeline.json or synthetic fallback
     let env = 0;
     if (Array.isArray(tl.env) && tl.env.length) {
       const ei = clamp(Math.floor(ct * FPS), 0, tl.env.length - 1);
@@ -309,25 +409,30 @@ async function init() {
     const speechText = sc.speech || sc.subtitle || '';
     const visemes = computeSpeechVisemes2D(speechText, u, env);
 
-    // 2D Camera Motion (zoom + pan)
-    const camMode = String(sc.cam || 'establishing').toLowerCase();
+    // Camera motion
+    const camMode = String(sc.camera || sc.cam || 'establishing').toLowerCase();
     let zoom = 1.0;
     let panX = 0;
     let panY = 0;
-    if (camMode === 'dolly_in' || camMode === 'closeup') {
-      zoom = lerp(1.0, 1.14, easeOut(u));
-      panY = lerp(0, -40, easeOut(u));
-    } else if (camMode === 'zoom_out') {
-      zoom = lerp(1.16, 1.0, easeOut(u));
-    } else if (camMode === 'orbit' || camMode === 'follow') {
-      panX = Math.sin(u * Math.PI) * 35;
+    if (camMode.includes('dolly') || camMode.includes('closeup') || camMode.includes('push')) {
+      zoom = lerp(1.0, 1.13, easeOut(u));
+      panY = lerp(0, -36, easeOut(u));
+    } else if (camMode.includes('pull') || camMode.includes('zoom_out')) {
+      zoom = lerp(1.14, 1.0, easeOut(u));
+    } else if (camMode.includes('orbit') || camMode.includes('follow')) {
+      panX = Math.sin(u * Math.PI) * 36;
       zoom = 1.04;
-    } else if (camMode === 'low_angle') {
+    } else if (camMode.includes('low')) {
       zoom = 1.06;
-      panY = 30;
+      panY = 28;
     } else {
       zoom = lerp(1.0, 1.04, u);
     }
+
+    const maxPanX = Math.max(0, (W * (zoom - 1)) * 0.48);
+    const maxPanY = Math.max(0, (H * (zoom - 1)) * 0.48);
+    panX = clamp(panX, -maxPanX, maxPanX);
+    panY = clamp(panY, -maxPanY, maxPanY);
 
     ctx.clearRect(0, 0, W, H);
     ctx.save();
@@ -335,35 +440,61 @@ async function init() {
     ctx.scale(zoom, zoom);
     ctx.translate(-W / 2, -H / 2);
 
-    const customBg = sc.bg_image ? bgCache.get(sc.bg_image) : null;
-    const groundY = drawWorld2D(ctx, sc.set, sc.tod, sc.weather, ct, panX, W, H, customBg);
+    const tod = sc.time_of_day || sc.tod || 'day';
+    const customBg = sc.bg_image ? imgCache.get(sc.bg_image) : null;
+    let groundY = Math.round(H * 0.73);
+    if (customBg && customBg.complete && customBg.naturalWidth > 0) {
+      const scCov = Math.max(W / customBg.naturalWidth, H / customBg.naturalHeight);
+      const dw = customBg.naturalWidth * scCov;
+      const dh = customBg.naturalHeight * scCov;
+      ctx.drawImage(customBg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      // Subtle floor grounding shadow band so characters always feel grounded
+      const fg = ctx.createLinearGradient(0, groundY - 40, 0, H);
+      fg.addColorStop(0, 'rgba(15, 23, 42, 0)');
+      fg.addColorStop(0.25, 'rgba(15, 23, 42, 0.35)');
+      fg.addColorStop(1, 'rgba(15, 23, 42, 0.72)');
+      ctx.fillStyle = fg;
+      ctx.fillRect(0, groundY - 40, W, H - groundY + 40);
+    } else {
+      groundY = drawWorld2D(ctx, sc.set, tod, sc.weather, ct, panX, W, H, null);
+    }
 
+    // Topic-specific custom 2D objects & props
+    drawCustomObjects2D(ctx, sc.custom_objects, ct, W, groundY);
     drawProp2D(ctx, sc.prop, ct, W, groundY);
 
-    // Render 2D Scientific / Motion Graphics Viz if requested
+    const propImg = sc.prop_svg ? imgCache.get(sc.prop_svg) : null;
+    if (propImg && propImg.complete && propImg.naturalWidth > 0) {
+      const pw = 240;
+      const ph = (propImg.naturalHeight / propImg.naturalWidth) * pw;
+      ctx.drawImage(propImg, W * 0.72 - pw / 2, groundY - ph + 15, pw, ph);
+    }
+
     const hasViz = (sc.viz_2d && sc.viz_2d !== 'none') || (sc.viz_3d && sc.viz_3d !== 'none');
-    const scChars = (Array.isArray(sc.chars) && sc.chars.length)
-      ? sc.chars
-      : globalChars.map((_, idx) => ({ id: (sb.chars && sb.chars[idx] && sb.chars[idx].id) || `char_${idx}`, x: idx === 0 ? 0 : (idx === 1 ? -1.4 : 1.4) }));
+    const scActors = Array.isArray(sc.actors) && sc.actors.length
+      ? sc.actors
+      : (Array.isArray(sc.chars) && sc.chars.length
+        ? sc.chars
+        : [{ who: charList[0].id, x: 0 }]);
 
     if (hasViz) {
-      const vizY = scChars.length ? 650 : 780;
-      const vizScale = scChars.length ? 0.96 : 1.08;
+      const vizY = scActors.length ? 650 : 780;
+      const vizScale = scActors.length ? 0.96 : 1.08;
       drawViz2D(ctx, sc, ct, lt, W * 0.5, vizY, vizScale);
     }
 
-    // Draw Characters grounded cleanly on groundY
-    const count = scChars.length;
-    scChars.forEach((chState, idx) => {
-      let def = charMap.get(chState.id);
+    const count = scActors.length;
+    scActors.forEach((chState, idx) => {
+      const cid = chState.who || chState.id || `char_${idx}`;
+      let def = charMap.get(cid);
       if (!def) {
         def = buildCharacter2D(chState, idx);
-        charMap.set(chState.id || `dyn_${scIdx}_${idx}`, def);
+        charMap.set(cid, def);
       }
       const defaultX = count === 1 ? 0 : (idx - (count - 1) / 2) * 1.45;
       const worldX = chState.x !== undefined ? chState.x : defaultX;
       const cx = W * 0.5 + worldX * 220;
-      const pose = computePose2D(def, sc, chState, ct, lt, dur, visemes, env);
+      const pose = computePose2D(def, sc, chState, ct, lt, dur, u, visemes, env);
       const pxPerUnit = hasViz ? 235 : 275;
       drawCharacter2D(ctx, def, pose, ct, cx, groundY + 25, pxPerUnit);
     });
@@ -376,9 +507,10 @@ async function init() {
     const pf = document.getElementById('progfill');
     if (pf) pf.style.width = `${clamp(ct / TOTAL, 0, 1) * 100}%`;
 
-    showEl('badge', !!sc.badge);
-    if (sc.badge) {
-      setText('badge', sc.badge);
+    const badgeTxt = sc.badge || sb.badge || '';
+    showEl('badge', !!badgeTxt);
+    if (badgeTxt) {
+      setText('badge', badgeTxt);
       const bEl = document.getElementById('badge');
       if (bEl) {
         bEl.style.color = '#f8fafc';
@@ -389,15 +521,20 @@ async function init() {
       }
     }
 
-    showEl('title', !!sc.title, easeOut(Math.min(1, lt * 3)));
-    if (sc.title) setText('title', sc.title);
+    const titleTxt = sc.title_text || sc.title || '';
+    const showTitle = !!titleTxt && (!sc.overlay_type || sc.overlay_type === 'title');
+    showEl('title', showTitle, easeOut(Math.min(1, lt * 3)));
+    if (showTitle) setText('title', titleTxt);
 
-    const hasCard = !!(sc.card && (sc.card.latin || sc.card.mean || sc.card.cyr));
+    const cardMain = (sc.card && sc.card.latin) || sc.card_main || '';
+    const cardSub = (sc.card && sc.card.cyr) || sc.card_sub || '';
+    const cardMean = (sc.card && sc.card.mean) || sc.card_meaning || '';
+    const hasCard = !!(cardMain || cardMean || cardSub);
     showEl('card', hasCard, easeOut(Math.min(1, lt * 3)));
     if (hasCard) {
-      setText('latin', sc.card.latin || '');
-      setText('cyr', sc.card.cyr || '');
-      setText('mean', sc.card.mean || '');
+      setText('latin', cardMain);
+      setText('cyr', cardSub);
+      setText('mean', cardMean);
     }
 
     const hasSub = !!(sc.subtitle || sc.speech);
@@ -416,10 +553,10 @@ async function init() {
       setText('spBot', sc.split.bot || '');
     }
 
-    // Hide unused overlays cleanly
     showEl('socialOv', false);
-    showEl('keywordPop', !!sc.keyword);
-    if (sc.keyword) setText('keywordPop', sc.keyword);
+    const kwTxt = sc.keyword_pop || sc.keyword || '';
+    showEl('keywordPop', !!kwTxt);
+    if (kwTxt) setText('keywordPop', kwTxt);
     showEl('infographic', false);
     showEl('flash', false);
     showEl('dip', false);
