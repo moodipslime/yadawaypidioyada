@@ -132,7 +132,7 @@ def main():
     source_type = os.environ.get("SOURCE_TYPE", "prompt").strip()
     lang_mode = os.environ.get("LANGUAGE_MODE", "id_only").strip()
     sb_image_url = os.environ.get("STORYBOARD_IMAGE_URL", "").strip()
-    sb_mode = os.environ.get("STORYBOARD_MODE", "panel_direct").strip()
+    sb_mode = os.environ.get("STORYBOARD_MODE", "3d_recreate").strip()
 
     sb_ref_path = None
     sb_ref_b64 = None

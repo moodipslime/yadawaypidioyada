@@ -25,7 +25,7 @@ on:
       storyboard_mode:
         required: false
         type: string
-        default: "panel_direct"
+        default: "3d_recreate"
       callback_base_url:
         required: true
         type: string
