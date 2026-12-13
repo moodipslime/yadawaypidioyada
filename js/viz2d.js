@@ -67,7 +67,65 @@ function drawBackdropPanel(ctx, cx, cy, w, h, title) {
   ctx.restore();
 }
 
-export function drawViz2D(ctx, sc, t, lt, cx, cy, scale = 1) {
+function drawStageIcon2D(ctx, iconName, cx, cy, r, col, t) {
+  const k = String(iconName || 'circle').toLowerCase();
+  ctx.save();
+  ctx.translate(cx, cy);
+  if (k === 'baby') {
+    ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(0, -4, r * 0.48, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#38bdf8'; rr(ctx, -r * 0.38, r * 0.3, r * 0.76, r * 0.5, 10); ctx.fill();
+    ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(0, r * 0.1, 6, 0, Math.PI * 2); ctx.fill();
+  } else if (k === 'kid' || k === 'teen' || k === 'adult' || k === 'elder') {
+    const h = k === 'kid' ? 0.75 : (k === 'elder' ? 0.92 : 1.0);
+    ctx.fillStyle = k === 'elder' ? '#cbd5e1' : '#fcd34d';
+    ctx.beginPath(); ctx.arc(0, -r * 0.32 * h, r * 0.34, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = col;
+    rr(ctx, -r * 0.32, 0, r * 0.64, r * 0.68 * h, 10); ctx.fill();
+  } else if (k === 'seed') {
+    ctx.fillStyle = '#a16207';
+    ctx.beginPath(); ctx.ellipse(0, 8, r * 0.28, r * 0.42, 0.3, 0, Math.PI * 2); ctx.fill();
+  } else if (k === 'sprout') {
+    ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, r * 0.55); ctx.lineTo(0, -r * 0.15); ctx.stroke();
+    ctx.fillStyle = '#4ade80';
+    ctx.beginPath(); ctx.ellipse(-16, -r * 0.2, 18, 10, -0.4, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(16, -r * 0.2, 18, 10, 0.4, 0, Math.PI * 2); ctx.fill();
+  } else if (k === 'tree') {
+    ctx.fillStyle = '#78350f'; ctx.fillRect(-8, 0, 16, r * 0.6);
+    ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(0, -r * 0.25, r * 0.52, 0, Math.PI * 2); ctx.fill();
+  } else if (k === 'foundation' || k === 'frame' || k === 'building') {
+    const floors = k === 'foundation' ? 1 : (k === 'frame' ? 2 : 3);
+    ctx.fillStyle = k === 'foundation' ? '#64748b' : col;
+    rr(ctx, -r * 0.52, r * 0.55 - floors * r * 0.36, r * 1.04, floors * r * 0.36, 6); ctx.fill();
+    if (k === 'building') {
+      ctx.fillStyle = '#fef08a';
+      for (let fy = 0; fy < 2; fy++) {
+        ctx.fillRect(-r * 0.32, -r * 0.35 + fy * 22, 14, 14);
+        ctx.fillRect(r * 0.12, -r * 0.35 + fy * 22, 14, 14);
+      }
+    }
+  } else if (k === 'heart') {
+    ctx.fillStyle = '#e11d48';
+    ctx.beginPath(); ctx.arc(-12, -8, 16, 0, Math.PI * 2); ctx.arc(12, -8, 16, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-27, -2); ctx.lineTo(27, -2); ctx.lineTo(0, 28); ctx.closePath(); ctx.fill();
+  } else if (k === 'cell' || k === 'egg') {
+    ctx.fillStyle = 'rgba(56,189,248,0.35)'; ctx.strokeStyle = col; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(0, 0, r * 0.55, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#a855f7'; ctx.beginPath(); ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2); ctx.fill();
+  } else if (k === 'gear') {
+    ctx.rotate(t * 1.6); ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(0, 0, r * 0.42, 0, Math.PI * 2); ctx.fill();
+    for (let i = 0; i < 6; i++) { ctx.rotate(Math.PI / 3); ctx.fillRect(-5, -r * 0.56, 10, 14); }
+  } else if (k === 'coin') {
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(0, 0, r * 0.48, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#854d0e'; ctx.font = '900 26px Nunito, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('$', 0, 2);
+  } else {
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, 0, r * 0.46, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+export function drawViz2D(ctx, sc, t, lt, cx, cy, scale = 1, vizImg = null) {
   const mode = String((sc && (sc.viz_2d || sc.viz_3d)) || '').toLowerCase();
   if (!mode || mode === 'none') return;
   const params = (sc && (sc.viz_2d_params || sc.viz_3d_params)) || {};
@@ -102,6 +160,10 @@ export function drawViz2D(ctx, sc, t, lt, cx, cy, scale = 1) {
     chart_2d: params.title || 'Grafik Data Animasi',
     timeline_3d: params.title || 'Linimasa Proses',
     timeline_2d: params.title || 'Linimasa Proses',
+    universal_diagram: params.title || params.label || 'Visualisasi Proses & Tahapan',
+    process_flow: params.title || params.label || 'Alur Proses',
+    lifecycle: params.title || params.label || 'Siklus Kehidupan',
+    cutaway_layers: params.title || params.label || 'Struktur Lapisan',
   };
   drawBackdropPanel(ctx, 0, 0, W, H, titles[mode] || 'Visualisasi 2D');
 
@@ -450,6 +512,60 @@ export function drawViz2D(ctx, sc, t, lt, cx, cy, scale = 1) {
       ctx.textAlign = 'center';
       ctx.fillText(String(st).slice(0, 14), sx, 48);
     });
+  } else if (mode === 'universal_diagram' || mode === 'process_flow' || mode === 'lifecycle' || mode === 'cutaway_layers') {
+    if (vizImg && vizImg.complete && vizImg.naturalWidth > 0) {
+      const mw = 460;
+      const mh = Math.min(280, (vizImg.naturalHeight / vizImg.naturalWidth) * mw);
+      ctx.drawImage(vizImg, -mw / 2, -mh / 2 - 15, mw, mh);
+    } else if (Array.isArray(params.stages) && params.stages.length) {
+      const stages = params.stages.slice(0, 5);
+      const n = stages.length;
+      const span = Math.min(540, (n - 1) * 145);
+      const startX = -span / 2;
+      const cols = ['#38bdf8', '#4ade80', '#facc15', '#f43f5e', '#a855f7'];
+      // Animated connecting line
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+      ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(startX, -15); ctx.lineTo(-startX, -15); ctx.stroke();
+      const prog = Math.min(1, lt * 0.75);
+      ctx.strokeStyle = '#38bdf8';
+      ctx.beginPath(); ctx.moveTo(startX, -15); ctx.lineTo(startX + span * prog, -15); ctx.stroke();
+
+      stages.forEach((st, idx) => {
+        const sx = n === 1 ? 0 : startX + (idx * span) / (n - 1);
+        const col = st.color || cols[idx % cols.length];
+        const pop = Math.min(1, Math.max(0, (lt * 2.2) - idx * 0.25));
+        ctx.save();
+        ctx.translate(sx, -15);
+        ctx.scale(0.5 + 0.5 * pop, 0.5 + 0.5 * pop);
+        ctx.fillStyle = 'rgba(30, 41, 59, 0.95)';
+        ctx.beginPath(); ctx.arc(0, 0, 48, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.stroke();
+        drawStageIcon2D(ctx, st.icon || 'circle', 0, 0, 52, col, t);
+        ctx.restore();
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '800 18px Nunito, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(st.label || `Tahap ${idx + 1}`).slice(0, 16), sx, 58);
+        if (st.sublabel) {
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '700 14px Nunito, sans-serif';
+          ctx.fillText(String(st.sublabel).slice(0, 18), sx, 82);
+        }
+      });
+    } else if (Array.isArray(params.layers) && params.layers.length) {
+      const layers = params.layers.slice(0, 5);
+      const cols = ['#38bdf8', '#22c55e', '#facc15', '#fb923c', '#f43f5e'];
+      layers.forEach((ly, i) => {
+        const lw = 380 - i * 48;
+        const lh = 42;
+        const lyPos = -110 + i * 52;
+        const col = ly.color || cols[i % cols.length];
+        ctx.fillStyle = col;
+        rr(ctx, -lw / 2, lyPos, lw, lh, 10); ctx.fill();
+        drawCallout(ctx, lw / 2 - 12, lyPos + lh / 2, 220, lyPos + lh / 2, String(ly.label || `Lapisan ${i + 1}`), col);
+      });
+    }
   } else {
     // chart_3d / chart_2d default animated bar chart
     const bars = Array.isArray(params.bars) && params.bars.length ? params.bars.slice(0, 5) : [

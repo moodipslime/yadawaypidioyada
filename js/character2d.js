@@ -80,7 +80,7 @@ export function buildCharacter2D(o = {}, idxSeed = 0) {
 
 // Draw full articulated 2D vector character grounded at (cx, groundY)
 export function drawCharacter2D(ctx, ch, P, t, cx, groundY, pxPerUnit = 260) {
-  const ageScale = ch.age === 'kid' ? 0.78 : (ch.age === 'teen' ? 0.96 : (ch.age === 'elder' ? 1.02 : 1.06));
+  const ageScale = ch.age === 'baby' ? 0.58 : (ch.age === 'kid' ? 0.78 : (ch.age === 'teen' ? 0.96 : (ch.age === 'elder' ? 1.02 : 1.06)));
   const sc = pxPerUnit * ageScale * (P.s === undefined ? 1 : P.s);
   const wMul = ch.build === 'fat' || ch.build === 'gendut' ? 1.20 : (ch.build === 'chubby' ? 1.10 : (ch.build === 'slim' || ch.build === 'kurus' ? 0.90 : 1.0));
 
@@ -120,18 +120,18 @@ export function drawCharacter2D(ctx, ch, P, t, cx, groundY, pxPerUnit = 260) {
 
   ctx.scale(sc, sc);
 
-  // Proportions in unit space (feet touch y = 0!)
-  const legLen = ch.age === 'kid' ? 0.54 : (ch.age === 'teen' ? 0.70 : 0.78);
-  const torsoH = ch.age === 'kid' ? 0.44 : (ch.age === 'teen' ? 0.54 : 0.60);
-  const hipY = -legLen - 0.05 + walkBounce + sitDrop - (P.bounce || 0);
+  // Chibi / Caricature proportions (Big Head, Small Cute Body; feet touch y = 0!)
+  const legLen = ch.age === 'kid' ? 0.30 : (ch.age === 'teen' ? 0.35 : 0.38);
+  const torsoH = ch.age === 'kid' ? 0.28 : (ch.age === 'teen' ? 0.33 : 0.36);
+  const hipY = -legLen - 0.04 + walkBounce + sitDrop - (P.bounce || 0);
 
   const thighL = legLen * 0.50;
   const shinL = legLen * 0.48;
-  const upperArmL = torsoH * 0.48;
-  const foreArmL = torsoH * 0.45;
-  const shoulderW = (ch.isGirl ? 0.175 : 0.205) * wMul;
-  const waistW = (ch.isGirl ? 0.120 : 0.135) * wMul;
-  const hipW = (ch.isGirl ? 0.155 : 0.148) * wMul;
+  const upperArmL = torsoH * 0.50;
+  const foreArmL = torsoH * 0.48;
+  const shoulderW = (ch.isGirl ? 0.145 : 0.165) * wMul;
+  const waistW = (ch.isGirl ? 0.115 : 0.125) * wMul;
+  const hipW = (ch.isGirl ? 0.140 : 0.135) * wMul;
 
   const drawLeg = (side, hipAng, kneeAng, isBack) => {
     const hx = side * 0.088 * wMul;
@@ -349,17 +349,17 @@ export function drawCharacter2D(ctx, ch, P, t, cx, groundY, pxPerUnit = 260) {
     }
   }
 
-  // Neck
-  drawCapsule(ctx, 0, -torsoH * 0.94, 0, -torsoH - 0.12, 0.056, skinDark);
+  // Neck (short & cute for Chibi caricature)
+  drawCapsule(ctx, 0, -torsoH * 0.94, 0, -torsoH - 0.06, 0.052, skinDark);
 
-  // 3. Expressive 2D Stylized Head & Face
-  const headR = ch.age === 'kid' ? 0.25 : 0.22;
-  const headY = -torsoH - 0.10 - headR * 0.88;
+  // 3. Expressive 2D Big-Head Caricature / Chibi Head & Face
+  const headR = ch.age === 'kid' ? 0.38 : (ch.age === 'teen' ? 0.36 : 0.35);
+  const headY = -torsoH - 0.04 - headR * 0.86;
   ctx.save();
   ctx.translate(0, headY);
   ctx.rotate((P.hz || 0) + Math.sin(t * 1.5 + ch.seed) * 0.02);
 
-  // Back hair layer (ponytail / wavy / bob)
+  // Back hair layer (ponytail / wavy / bob / masha pigtails)
   const activeHat = (P.hat && P.hat !== 'none') ? P.hat : ch.defaultHat;
   if (activeHat === 'hijab') {
     ctx.fillStyle = shadeHex(ch.hijabColor, -0.08);
@@ -369,8 +369,25 @@ export function drawCharacter2D(ctx, ch, P, t, cx, groundY, pxPerUnit = 260) {
   } else if (ch.hairStyle === 'bob' || ch.hairStyle === 'wavy') {
     ctx.fillStyle = hairDark;
     ctx.beginPath();
-    ctx.ellipse(0, 0.06, headR * 1.18, headR * 1.32, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 0.06, headR * 1.20, headR * 1.34, 0, 0, Math.PI * 2);
     ctx.fill();
+  } else if (ch.hairStyle === 'masha') {
+    // Cute twin side-pigtails (Masha style)
+    ctx.fillStyle = hairDark;
+    for (const s of [-1, 1]) {
+      ctx.save();
+      ctx.translate(s * headR * 0.98, -headR * 0.15);
+      ctx.rotate(s * (-0.35 + Math.sin(t * 3 + ch.seed) * 0.06));
+      ctx.beginPath();
+      ctx.ellipse(0, headR * 0.42, headR * 0.28, headR * 0.56, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#f43f5e';
+      ctx.beginPath();
+      ctx.arc(0, 0, 0.038, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = hairDark;
+      ctx.restore();
+    }
   } else if (ch.hairStyle === 'ponytail') {
     const tailSway = Math.sin(t * 2.8 + ch.seed) * 0.08;
     ctx.save();
@@ -401,24 +418,30 @@ export function drawCharacter2D(ctx, ch, P, t, cx, groundY, pxPerUnit = 260) {
 
   // Ears
   ctx.fillStyle = skinDark;
+  ctx.strokeStyle = 'rgba(30, 27, 24, 0.35)';
+  ctx.lineWidth = 0.008;
   for (const s of [-1, 1]) {
     ctx.beginPath();
-    ctx.ellipse(s * headR * 0.94, 0.02, headR * 0.16, headR * 0.24, 0, 0, Math.PI * 2);
+    ctx.ellipse(s * headR * 0.96, 0.03, headR * 0.17, headR * 0.24, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
   }
 
-  // Main Head Silhouette (smooth cheeks & soft jawline)
+  // Main Head Silhouette (chubby cartoon cheeks + soft outline)
   ctx.fillStyle = ch.skin;
   ctx.beginPath();
-  ctx.ellipse(0, -0.01, headR * 0.94, headR * 1.06, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, 0.01, headR * 0.98, headR * 1.04, 0, 0, Math.PI * 2);
   ctx.fill();
+  ctx.strokeStyle = 'rgba(30, 27, 24, 0.40)';
+  ctx.lineWidth = 0.010;
+  ctx.stroke();
 
   // Warm Cheek Blush
   const cheekGaze = clamp((P.hy || 0) * 0.35, -0.04, 0.04);
-  ctx.fillStyle = ch.isGirl ? 'rgba(244, 114, 182, 0.26)' : 'rgba(248, 113, 113, 0.16)';
+  ctx.fillStyle = ch.isGirl || ch.age === 'kid' ? 'rgba(244, 114, 182, 0.30)' : 'rgba(248, 113, 113, 0.18)';
   for (const s of [-1, 1]) {
     ctx.beginPath();
-    ctx.ellipse(cheekGaze + s * headR * 0.52, headR * 0.22, headR * 0.20, headR * 0.11, 0, 0, Math.PI * 2);
+    ctx.ellipse(cheekGaze + s * headR * 0.54, headR * 0.24, headR * 0.21, headR * 0.12, 0, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -426,12 +449,12 @@ export function drawCharacter2D(ctx, ch, P, t, cx, groundY, pxPerUnit = 260) {
   if (ch.beard) {
     ctx.fillStyle = ch.hair;
     ctx.beginPath();
-    ctx.arc(cheekGaze, headR * 0.16, headR * 0.84, 0.15, Math.PI - 0.15);
-    ctx.quadraticCurveTo(cheekGaze, headR * 0.62, cheekGaze - headR * 0.82, headR * 0.28);
+    ctx.arc(cheekGaze, headR * 0.16, headR * 0.86, 0.15, Math.PI - 0.15);
+    ctx.quadraticCurveTo(cheekGaze, headR * 0.62, cheekGaze - headR * 0.84, headR * 0.28);
     ctx.fill();
   }
 
-  // Expressive Eyes (blink + iris + dual catchlights + eyebrows)
+  // Expressive Big Cartoon Eyes (blink + iris + dual catchlights + eyebrows)
   const expr = P.expr || 'happy';
   const blinkPh = (t * 0.85 + ch.seed) % 3.4;
   const blink = blinkPh < 0.13 ? Math.sin((blinkPh / 0.13) * Math.PI) : 0;
@@ -440,41 +463,41 @@ export function drawCharacter2D(ctx, ch, P, t, cx, groundY, pxPerUnit = 260) {
   const ly = clamp((P.lookY || 0) * 0.5, -0.015, 0.015);
 
   for (const s of [-1, 1]) {
-    const ex = cheekGaze + s * headR * 0.34;
+    const ex = cheekGaze + s * headR * 0.35;
     const ey = -headR * 0.02;
-    const er = headR * 0.19;
+    const er = headR * 0.23;
 
     // Sclera
     ctx.fillStyle = '#fcfbfa';
     ctx.beginPath();
-    ctx.ellipse(ex, ey, er, er * 1.08 * eyeOpen, 0, 0, Math.PI * 2);
+    ctx.ellipse(ex, ey, er, er * 1.12 * eyeOpen, 0, 0, Math.PI * 2);
     ctx.fill();
 
     if (eyeOpen > 0.22) {
       // Iris & Pupil
       ctx.fillStyle = ch.eyeCol;
       ctx.beginPath();
-      ctx.arc(ex + lx, ey + ly, er * 0.62, 0, Math.PI * 2);
+      ctx.arc(ex + lx, ey + ly, er * 0.66, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#0f172a';
       ctx.beginPath();
-      ctx.arc(ex + lx, ey + ly, er * 0.35, 0, Math.PI * 2);
+      ctx.arc(ex + lx, ey + ly, er * 0.38, 0, Math.PI * 2);
       ctx.fill();
-      // Catchlights
+      // Glossy Catchlights
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.arc(ex + lx + er * 0.22, ey + ly - er * 0.22, er * 0.18, 0, Math.PI * 2);
+      ctx.arc(ex + lx + er * 0.24, ey + ly - er * 0.24, er * 0.21, 0, Math.PI * 2);
       ctx.fill();
       ctx.beginPath();
-      ctx.arc(ex + lx - er * 0.16, ey + ly + er * 0.18, er * 0.09, 0, Math.PI * 2);
+      ctx.arc(ex + lx - er * 0.18, ey + ly + er * 0.20, er * 0.11, 0, Math.PI * 2);
       ctx.fill();
     }
 
     // Upper Eyelid / Lash line
     ctx.strokeStyle = '#1e1b18';
-    ctx.lineWidth = ch.isGirl ? 0.014 : 0.010;
+    ctx.lineWidth = ch.isGirl || ch.age === 'kid' ? 0.016 : 0.012;
     ctx.beginPath();
-    ctx.arc(ex, ey, er * 1.02, Math.PI + 0.2, -0.2);
+    ctx.arc(ex, ey, er * 1.04, Math.PI + 0.18, -0.18);
     ctx.stroke();
 
     // Expressive Eyebrow
@@ -569,20 +592,36 @@ export function drawCharacter2D(ctx, ch, P, t, cx, groundY, pxPerUnit = 260) {
     ctx.beginPath();
     ctx.ellipse(0, 0.04, headR * 0.78, headR * 0.86, 0, 0, Math.PI * 2);
     ctx.stroke();
+  } else if (ch.hairStyle === 'upin_ipin') {
+    // Cute single curly hair strand on top of round head (Upin-Ipin style)
+    ctx.strokeStyle = ch.hair;
+    ctx.lineWidth = 0.020;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, -headR * 0.98);
+    ctx.bezierCurveTo(-0.08, -headR * 1.38, 0.12, -headR * 1.38, 0.03, -headR * 1.12);
+    ctx.stroke();
   } else if (ch.hairStyle !== 'bald') {
     ctx.fillStyle = ch.hair;
     ctx.beginPath();
-    ctx.arc(0, -headR * 0.18, headR * 1.02, Math.PI * 1.04, -Math.PI * 0.04);
-    if (ch.hairStyle === 'spiky') {
-      ctx.lineTo(headR * 0.65, -headR * 0.85);
-      ctx.lineTo(headR * 0.25, -headR * 1.32);
-      ctx.lineTo(0, -headR * 1.02);
-      ctx.lineTo(-headR * 0.30, -headR * 1.30);
-      ctx.lineTo(-headR * 0.72, -headR * 0.82);
+    ctx.arc(0, -headR * 0.18, headR * 1.05, Math.PI * 1.04, -Math.PI * 0.04);
+    if (ch.hairStyle === 'spiky' || ch.hairStyle === 'conan') {
+      // Conan-style anime spiky bangs + side tufts
+      ctx.lineTo(headR * 0.72, -headR * 0.62);
+      ctx.lineTo(headR * 0.35, -headR * 0.42);
+      ctx.lineTo(headR * 0.25, -headR * 0.85);
+      ctx.lineTo(0, -headR * 0.42);
+      ctx.lineTo(-headR * 0.28, -headR * 0.88);
+      ctx.lineTo(-headR * 0.42, -headR * 0.48);
+      ctx.lineTo(-headR * 0.78, -headR * 0.66);
+    } else if (ch.hairStyle === 'masha') {
+      // Cute parted bangs (Masha style)
+      ctx.quadraticCurveTo(headR * 0.42, -headR * 0.42, 0, -headR * 0.52);
+      ctx.quadraticCurveTo(-headR * 0.42, -headR * 0.42, -headR * 1.05, -headR * 0.18);
     } else {
-      // Soft swept bang curve across forehead (well above eyebrows!)
-      ctx.quadraticCurveTo(headR * 0.25, -headR * 0.42, -headR * 0.15, -headR * 0.52);
-      ctx.quadraticCurveTo(-headR * 0.65, -headR * 0.60, -headR * 1.02, -headR * 0.18);
+      // Soft swept bang curve across forehead (Nobita / classic anime)
+      ctx.quadraticCurveTo(headR * 0.28, -headR * 0.44, -headR * 0.14, -headR * 0.52);
+      ctx.quadraticCurveTo(-headR * 0.65, -headR * 0.60, -headR * 1.05, -headR * 0.18);
     }
     ctx.closePath();
     ctx.fill();

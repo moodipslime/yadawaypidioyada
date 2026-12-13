@@ -1,7 +1,7 @@
 // scene.js — Pure 2D Vector Animation & Motion Graphics Director (1080x1920)
 // Fully compatible with generate_storyboard.py schema (characters dict, actors+beats, custom_objects, bg_image, prop_svg, viz_3d/viz_2d)
 import { buildCharacter2D, drawCharacter2D, computeSpeechVisemes2D } from './js/character2d.js';
-import { drawWorld2D, drawWeather2D, drawFX2D } from './js/world2d.js';
+import { drawWorld2D, drawSceneAnim2D, drawWeather2D, drawFX2D } from './js/world2d.js';
 import { drawViz2D } from './js/viz2d.js';
 
 const W = 1080;
@@ -409,46 +409,128 @@ async function init() {
     const speechText = sc.speech || sc.subtitle || '';
     const visemes = computeSpeechVisemes2D(speechText, u, env);
 
-    // Camera motion
+    // Full Videography & Cinematography Camera Engine
     const camMode = String(sc.camera || sc.cam || 'establishing').toLowerCase();
+    const scActorsPreview = Array.isArray(sc.actors)
+      ? sc.actors
+      : (Array.isArray(sc.chars) ? sc.chars : [{ who: charList[0].id, x: 0 }]);
+    const spkActor = scActorsPreview.find(a => (a.who || a.id) === sc.speaker) || scActorsPreview[0] || { x: 0 };
+    const targetX = (spkActor.x || 0) * -170;
+    const smoothU = u * u * (3 - 2 * u);
+
     let zoom = 1.0;
     let panX = 0;
     let panY = 0;
-    if (camMode.includes('dolly') || camMode.includes('closeup') || camMode.includes('push')) {
-      zoom = lerp(1.0, 1.13, easeOut(u));
-      panY = lerp(0, -36, easeOut(u));
-    } else if (camMode.includes('pull') || camMode.includes('zoom_out')) {
-      zoom = lerp(1.14, 1.0, easeOut(u));
+    let rot = 0;
+    let camPitch = 0;
+    let parallaxX = 0;
+
+    if (camMode === 'extreme_closeup') {
+      zoom = lerp(1.48, 1.65, easeOut(u));
+      panX = lerp(targetX * 0.8, targetX, easeOut(u));
+      panY = lerp(-150, -185, easeOut(u));
+      parallaxX = panX * 0.4;
+    } else if (camMode === 'closeup' || camMode === 'medium_closeup' || camMode === 'cutaway_closeup' || camMode === 'detail_macro') {
+      const zEnd = camMode === 'medium_closeup' ? 1.28 : 1.44;
+      zoom = lerp(1.12, zEnd, easeOut(u));
+      panX = lerp(0, targetX, easeOut(u));
+      panY = lerp(-20, -130, easeOut(u));
+      parallaxX = panX * 0.5;
+    } else if (camMode === 'over_the_shoulder') {
+      zoom = 1.32;
+      panX = targetX * 0.6 + 85;
+      panY = -95;
+      parallaxX = -65;
+    } else if (camMode === 'dolly_zoom') {
+      // Hitchcock Vertigo effect: zoom increases while parallax shifts strongly
+      zoom = lerp(1.02, 1.42, smoothU);
+      parallaxX = lerp(-90, 90, smoothU);
+      camPitch = lerp(-25, 35, smoothU);
+    } else if (camMode.includes('dolly_in') || camMode.includes('push_in')) {
+      zoom = lerp(1.04, 1.34, easeOut(u));
+      panX = lerp(0, targetX * 0.8, easeOut(u));
+      panY = lerp(0, -90, easeOut(u));
+      parallaxX = panX * 0.6;
+    } else if (camMode.includes('dolly_out') || camMode.includes('pull_back') || camMode.includes('zoom_out')) {
+      zoom = lerp(1.32, 1.0, easeOut(u));
+      panY = lerp(-80, 0, easeOut(u));
+    } else if (camMode === 'whip_pan') {
+      const whip = u < 0.28 ? easeOut(u / 0.28) : 1;
+      zoom = 1.18;
+      panX = lerp(-140, targetX * 0.5, whip);
+      parallaxX = panX * 1.5;
+    } else if (camMode.includes('truck_') || camMode.includes('pan_')) {
+      const dir = camMode.includes('right') ? -1 : 1;
+      zoom = 1.16;
+      panX = lerp(-85 * dir, 85 * dir, smoothU);
+      parallaxX = panX * 1.4;
+    } else if (camMode.includes('tilt_up') || camMode.includes('crane_up')) {
+      zoom = 1.18;
+      camPitch = lerp(-75, 85, smoothU);
+      panY = lerp(65, -45, smoothU);
+    } else if (camMode.includes('tilt_down') || camMode.includes('crane_down')) {
+      zoom = 1.18;
+      camPitch = lerp(85, -75, smoothU);
+      panY = lerp(-45, 65, smoothU);
+    } else if (camMode.includes('dutch')) {
+      zoom = camMode.includes('dramatic') ? lerp(1.18, 1.28, easeOut(u)) : 1.16;
+      rot = camMode.includes('dramatic') ? (-0.065 + Math.sin(u * Math.PI) * 0.03) : -0.032;
+      panX = lerp(0, targetX * 0.4, easeOut(u));
+      camPitch = 22;
+    } else if (camMode === 'worms_eye' || camMode.includes('low')) {
+      zoom = camMode === 'worms_eye' ? 1.28 : lerp(1.14, 1.22, easeOut(u));
+      camPitch = camMode === 'worms_eye' ? 130 : 85;
+      panY = -35;
+    } else if (camMode === 'birds_eye' || camMode.includes('high')) {
+      zoom = camMode === 'birds_eye' ? 1.24 : lerp(1.12, 1.18, easeOut(u));
+      camPitch = camMode === 'birds_eye' ? -130 : -85;
+      panY = 45;
     } else if (camMode.includes('orbit') || camMode.includes('follow')) {
-      panX = Math.sin(u * Math.PI) * 36;
-      zoom = 1.04;
-    } else if (camMode.includes('low')) {
-      zoom = 1.06;
-      panY = 28;
+      const dir = camMode.includes('right') ? -1 : 1;
+      zoom = 1.15;
+      panX = Math.sin(u * Math.PI) * 95 * dir;
+      parallaxX = panX * 1.4;
+    } else if (camMode === 'handheld') {
+      zoom = 1.12;
+      panX = Math.sin(ct * 3.1) * 14 + Math.cos(ct * 5.7) * 6;
+      panY = Math.cos(ct * 2.7) * 10;
+      rot = Math.sin(ct * 2.2) * 0.012;
+    } else if (camMode === 'rack_focus') {
+      zoom = lerp(1.10, 1.24, smoothU);
+      panY = lerp(25, -60, smoothU);
+    } else if (camMode === 'extreme_wide' || camMode === 'establishing_wide' || camMode === 'wide') {
+      zoom = lerp(1.0, 1.06, u);
+      parallaxX = lerp(-35, 35, u);
     } else {
-      zoom = lerp(1.0, 1.04, u);
+      zoom = lerp(1.02, 1.08, u);
+      parallaxX = lerp(-25, 25, u);
     }
 
-    const maxPanX = Math.max(0, (W * (zoom - 1)) * 0.48);
-    const maxPanY = Math.max(0, (H * (zoom - 1)) * 0.48);
+    if (sc.shake) {
+      panX += Math.sin(ct * 42) * 12;
+      panY += Math.cos(ct * 37) * 10;
+    }
+
+    const maxPanX = Math.max(0, (W * (zoom - 1)) * 0.46);
+    const maxPanY = Math.max(0, (H * (zoom - 1)) * 0.46);
     panX = clamp(panX, -maxPanX, maxPanX);
     panY = clamp(panY, -maxPanY, maxPanY);
 
     ctx.clearRect(0, 0, W, H);
     ctx.save();
     ctx.translate(W / 2 + panX, H / 2 + panY);
+    if (rot !== 0) ctx.rotate(rot);
     ctx.scale(zoom, zoom);
     ctx.translate(-W / 2, -H / 2);
 
     const tod = sc.time_of_day || sc.tod || 'day';
     const customBg = sc.bg_image ? imgCache.get(sc.bg_image) : null;
-    let groundY = Math.round(H * 0.73);
+    let groundY = Math.round(H * 0.73 + camPitch);
     if (customBg && customBg.complete && customBg.naturalWidth > 0) {
       const scCov = Math.max(W / customBg.naturalWidth, H / customBg.naturalHeight);
       const dw = customBg.naturalWidth * scCov;
       const dh = customBg.naturalHeight * scCov;
       ctx.drawImage(customBg, (W - dw) / 2, (H - dh) / 2, dw, dh);
-      // Subtle floor grounding shadow band so characters always feel grounded
       const fg = ctx.createLinearGradient(0, groundY - 40, 0, H);
       fg.addColorStop(0, 'rgba(15, 23, 42, 0)');
       fg.addColorStop(0.25, 'rgba(15, 23, 42, 0.35)');
@@ -456,8 +538,11 @@ async function init() {
       ctx.fillStyle = fg;
       ctx.fillRect(0, groundY - 40, W, H - groundY + 40);
     } else {
-      groundY = drawWorld2D(ctx, sc.set, tod, sc.weather, ct, panX, W, H, null);
+      groundY = drawWorld2D(ctx, sc.set, tod, sc.weather, ct, parallaxX, W, H, null, camPitch);
     }
+
+    // Full-screen procedural timelapse / background animation (building, plant, etc.)
+    drawSceneAnim2D(ctx, sc.scene_anim, u, ct, W, H, groundY);
 
     // Topic-specific custom 2D objects & props
     drawCustomObjects2D(ctx, sc.custom_objects, ct, W, groundY);
@@ -471,16 +556,17 @@ async function init() {
     }
 
     const hasViz = (sc.viz_2d && sc.viz_2d !== 'none') || (sc.viz_3d && sc.viz_3d !== 'none');
-    const scActors = Array.isArray(sc.actors) && sc.actors.length
+    const scActors = Array.isArray(sc.actors)
       ? sc.actors
-      : (Array.isArray(sc.chars) && sc.chars.length
+      : (Array.isArray(sc.chars)
         ? sc.chars
         : [{ who: charList[0].id, x: 0 }]);
 
     if (hasViz) {
       const vizY = scActors.length ? 650 : 780;
       const vizScale = scActors.length ? 0.96 : 1.08;
-      drawViz2D(ctx, sc, ct, lt, W * 0.5, vizY, vizScale);
+      const vizImg = sc.viz_svg ? imgCache.get(sc.viz_svg) : null;
+      drawViz2D(ctx, sc, ct, lt, W * 0.5, vizY, vizScale, vizImg);
     }
 
     const count = scActors.length;
@@ -507,19 +593,7 @@ async function init() {
     const pf = document.getElementById('progfill');
     if (pf) pf.style.width = `${clamp(ct / TOTAL, 0, 1) * 100}%`;
 
-    const badgeTxt = sc.badge || sb.badge || '';
-    showEl('badge', !!badgeTxt);
-    if (badgeTxt) {
-      setText('badge', badgeTxt);
-      const bEl = document.getElementById('badge');
-      if (bEl) {
-        bEl.style.color = '#f8fafc';
-        bEl.style.background = 'rgba(15, 23, 42, 0.78)';
-        bEl.style.border = '1.5px solid rgba(56, 189, 248, 0.5)';
-        bEl.style.padding = '8px 20px';
-        bEl.style.borderRadius = '999px';
-      }
-    }
+    showEl('badge', false);
 
     const titleTxt = sc.title_text || sc.title || '';
     const showTitle = !!titleTxt && (!sc.overlay_type || sc.overlay_type === 'title');

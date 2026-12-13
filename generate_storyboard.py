@@ -142,11 +142,19 @@ def main():
         raw_input = raw_input[m_style.end():].strip()
 
     content = raw_input
+    voiceover_block = ""
     if source_type == "article" and re.match(r"^https?://", raw_input, re.I):
         try:
             content = f"Ringkas dan jadikan video cerita/edukasi menarik dari artikel berikut:\n{fetch_url_text(raw_input)}"
         except Exception as e:
             content = f"Topik artikel dari URL ({raw_input}): {e}"
+    elif source_type == "voiceover":
+        voiceover_block = """
+MODE KHUSUS YANG DIPILIH USER: **NASKAH VOICE OVER SIAP BACA (EXACT SCRIPT)**!
+- User sudah menulis naskah Voice Over lengkap di MATERI INPUT!
+- DILARANG mengubah, memotong, meringkas, atau mengarang ulang narasi user!
+- Pecah kalimat-kalimat naskah Voice Over user secara BERURUTAN dan PERSIS KATA DEMI KATA ke dalam field `"speech"` tiap adegan (semua kata dari awal sampai akhir naskah WAJIB terpakai utuh!).
+- Tugasmu adalah merancang visual 2D yang paling kaya & cocok untuk tiap kalimat `"speech"` tersebut (latar, `scene_anim` timelapse, `viz_3d`, karakter Chibi atau `actors: []` tanpa karakter, properti, dan teknik kamera sinematografi!)."""
 
     voice_map = {
         "id_uz": ("id-ID-GadisNeural", "uz-UZ-MadinaNeural", "uz-UZ-SardorNeural"),
@@ -246,30 +254,39 @@ Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
    - **Mid-Video Retention Cliffhanger**: Di adegan tengah (`scenes[2]` atau `scenes[3]`), sisipkan *pattern-interrupt* singkat yang bikin penonton betah nonton (misal *"Tapi tunggu, bagian paling parahnya baru mulai..."* + ganti sudut kamera ke `dutch_dramatic` / `low_angle`).
    - **Seamless Infinite Loop & Comment-Bait**: Buat kalimat terakhir di adegan penutup menyambung mulus ke kalimat Hook `scenes[0]` (*infinite loop*, misal akhir *"Dan ternyata penyebab utamanya..."* → awal *"...adalah kebiasaan ini!"*) ATAU lempar pertanyaan pemancing komentar singkat di akhir!
    - **Pattern Interrupt (<3.5 detik/adegan)**: 5–8 adegan mengalir cepat & padat (~9–15 kata per adegan, tanpa jeda kosong). Gunakan `overlay_type: "none"`, `"bubble"`, atau `infographic` di adegan cerita biar terasa seperti film kartun modern!
-2. "set", "bg_prompt" & "custom_objects" (WAJIB UNIK SESUAI PROMPT — JANGAN SAMA SETIAP VIDEO!):
-   - Pilih `"set"` paling cocok dari: `"lab"`, `"classroom"`, `"hospital"`, `"park"`, `"town"`, `"city"`, `"room"`, `"studio"`, `"tech_hub"`, `"volcano"`, `"forest"`, `"ocean"`, `"space"`, `"snow"`, `"desert"`, `"stage"`, `"history"`, `"track"`.
-   - JIKA prompt menyebut tempat/konteks spesifik yang tidak generik (misal: kampus UPI Gedung Isola, masjid, warung makan, kafe, pasar, jalan tol, kamar tidur anak, stasiun kereta, pantai Bali, bengkel, pengadilan, dll), WAJIB isi `"bg_prompt"` dalam bahasa Inggris bergaya ilustrasi 2D vektor: `"2D flat vector illustration of <lokasi spesifik dari prompt>, Kurzgesagt style, clean geometric shapes, rich depth, no text, no people"` agar latar setiap video benar-benar sesuai prompt! Kosongkan `""` hanya jika `"set"` bawaan sudah persis cocok (misal lab/hospital/volcano/space).
-   - Isi juga 3–6 `"custom_objects"` (`type`: `box`|`sphere`|`cone`|`torus`, `x`: -2..2, `y`: 0.2..2.5, `w`, `h`, `color`, `glow`) untuk dekorasi/ikon spesifik topik!
+2. "set", "scene_anim", "bg_prompt" & "custom_objects" (WAJIB UNIK SESUAI PROMPT — OTOMATIS ADAPTIF & BISA TIMELAPSE TANPA KARAKTER!):
+   - Pilih `"set"` paling cocok dari: `"lab"`, `"classroom"`, `"hospital"`, `"park"`, `"town"`, `"city"`, `"room"`, `"studio"`, `"tech_hub"`, `"volcano"`, `"forest"`, `"ocean"`, `"underwater"`, `"space"`, `"snow"`, `"desert"`, `"stage"`, `"history"`, `"track"`.
+   - **ANIMASI LATAR PENUH / TIMELAPSE (`"scene_anim"` & `"actors": []`)**: Jika adegan menjelaskan pertumbuhan/pembangunan/fenomena alam (misal pembangunan gedung, pertumbuhan tumbuhan dari biji ke pohon, dll), isi `"scene_anim"`: `"timelapse_building"` | `"timelapse_plant"` | `"none"` dan BOLEH kosongkan `"actors": []` (tanpa karakter!) agar latar beranimasi penuh dari awal hingga akhir adegan!
+   - JIKA prompt menyebut dunia/lokasi/objek khusus yang tidak persis sama dengan `"set"` bawaan (misal: dasar laut dalam, pasar tradisional, masjid, warung, dapur, sawah, pabrik, bandara, pengadilan, kampus UPI Isola, dll), WAJIB isi `"bg_prompt"` dalam bahasa Inggris bergaya ilustrasi 2D vektor: `"2D flat vector illustration of <lokasi & objek spesifik dari prompt>, Kurzgesagt style, rich foreground and background, vibrant lighting, no text, no people"` agar sistem otomatis membuatkan latar & objek custom-nya tanpa perlu ubah kode!
+   - Isi juga 3–6 `"custom_objects"` (`type`: `box`|`sphere`|`cone`|`torus`, `x`: -2..2, `y`: 0.2..2.5, `w`, `h`, `color`, `glow`) dan `"prop_query"` (1–3 kata bahasa Inggris, misal `"submarine"`, `"coral reef"`, `"mosque"`, `"tractor"`) untuk objek pendukung otomatis!
 3. "characters" (WAJIB SESUAIKAN PAKAIAN, USIA, & ATRIBUT DENGAN PROMPT!):
    - Buat 1–3 karakter di `"characters"` yang benar-benar mencerminkan tokoh dalam prompt (misal jika tentang sekolah pakai `role: "school"`, jika tentang dokter/kesehatan pakai `"doctor"`, jika tentang doa/religi pakai `hat: "kopiah"` / `"hijab"`, jika tentang proyek pakai `"engineer"` + `hat: "hardhat"`, jika tentang olahraga pakai `"sport"`, jika tentang kantor/berita pakai `"formal_suit"`).
-   - Variasikan `"gender"`, `"age"` (`"kid"` | `"teen"` | `"adult"` | `"elder"`), `"build"` (`"normal"` | `"slim"` | `"chubby"`), `"hair_style"` (`"short_parted"` | `"bob"` | `"ponytail"` | `"wavy"` | `"twin_buns"` | `"bun"` | `"spiky"` | `"slick_back"`), warna `"shirt"` & `"pants"` (hex), `"glasses"`, `"beard"`, `"hat"` (`"none"` | `"kopiah"` | `"hijab"` | `"cap"` | `"hardhat"` | `"crown"` | `"astronaut"`), dan `"hijab_color"`! Jangan pakai karakter yang itu-itu saja!
-5. "viz_3d" & "viz_3d_params" (SISTEM ADAPTIF SAINS, DOKUMENTER & INFOGRAFIS 3D — WAJIB DIPAKAI SESUAI TOPIK!):
-   Jangan hanya menampilkan karakter berbicara! Tampilkan mekanisme, cutaway, exploded view, dan simulasi 3D langsung di samping karakter dengan memilih `"viz_3d"` dari:
-   - Geologi & Bencana Alam: `"volcano_cutaway"` (penampang gunung meletus, dapur magma, pipa kepundan, lava, abu), `"tectonic_earthquake"` (tumbukan lempeng tektonik & gelombang gempa), `"water_cycle"` (siklus air 3D: evaporasi, kondensasi, hujan)
-   - Kimia: `"chemistry_atom"` (inti proton-neutron & orbit elektron 3D), `"chemistry_molecule"` (struktur molekul & ikatan kovalen 3D), `"chemistry_reaction"` (pembakar Bunsen, labu Erlenmeyer, perubahan warna larutan & gelembung gas)
-   - Biologi & Anatomi: `"biology_heart"` (penampang 4 ruang jantung berdetak & aliran sel darah), `"biology_lungs"` (trakea, paru-paru bernapas, alveoli & pertukaran O2), `"biology_cell"` (penampang sel eukariotik, nukleus & mitokondria), `"biology_dna"` (heliks ganda DNA berputar), `"biology_brain"` (otak 3D & impuls sinapsis saraf)
-   - Teknologi & Teknik: `"tech_engine"` (penampang mesin silinder, crankshaft, piston & percikan pembakaran), `"tech_cpu"` (exploded-view prosesor, silikon die, motherboard PCB & aliran listrik), `"tech_gears"` (transmisi roda gigi mekanik)
-   - Fisika, Matematika & Astronomi: `"physics_wave"` (gelombang elektromagnetik 3D), `"physics_gravity_force"` (bandul fisika & panah vektor gaya/kecepatan 3D), `"math_3d_graph"` (grafik permukaan fungsi 3D z=f(x,y)), `"astronomy_solar"` (tata surya, orbit planet & bulan)
-   - Motion Graphics & Data 3D: `"chart_3d"` (grafik silinder 3D dengan `viz_3d_params: {{"label": "Judul", "items": [{{"label": "A", "value": 80, "unit": "%"}}]}}`), `"timeline_3d"` (alur tahapan 3D dengan `viz_3d_params: {{"items": ["Tahap 1", "Tahap 2", "Tahap 3"]}}`).
-   Saat `"viz_3d"` aktif, gunakan aksi `"point"` atau `"talk"` pada aktor agar tangan & tatapan karakter menunjuk langsung ke objek 3D!
+   - Variasikan `"gender"`, `"age"` (`"baby"` | `"kid"` | `"teen"` | `"adult"` | `"elder"`), `"build"` (`"normal"` | `"slim"` | `"chubby"`), `"hair_style"` (`"conan"` | `"nobita"` | `"upin_ipin"` | `"masha"` | `"short_parted"` | `"bob"` | `"ponytail"` | `"wavy"` | `"twin_buns"` | `"bun"` | `"spiky"` | `"slick_back"`), warna `"shirt"` & `"pants"` (hex), `"glasses"`, `"beard"`, `"hat"` (`"none"` | `"kopiah"` | `"hijab"` | `"cap"` | `"hardhat"` | `"crown"` | `"astronaut"`), dan `"hijab_color"`! Jangan pakai karakter yang itu-itu saja!
+5. "viz_3d" & "viz_3d_params" (SISTEM ADAPTIF UNIVERSAL UNTUK SEMUA BIDANG APAPUN!):
+   Jangan hanya menampilkan karakter berbicara! Tampilkan mekanisme, proses, siklus, cutaway, atau diagram langsung di atas karakter dengan memilih `"viz_3d"` dari:
+   - **UNIVERSAL (untuk topik APAPUN yang tidak ada di daftar khusus — misal siklus hidup manusia lahir-mati, pertumbuhan tumbuhan, pembuatan bangunan, edukasi kesehatan/reproduksi, resep, bisnis, hukum, sejarah, dll)**:
+     Gunakan `"universal_diagram"` / `"lifecycle"` / `"process_flow"` dengan `"viz_3d_params"`:
+     `{{"title": "Judul Diagram", "stages": [{{"label": "Tahap 1", "sublabel": "Detail", "icon": "baby|kid|teen|adult|elder|seed|sprout|tree|foundation|frame|building|heart|cell|egg|gear|coin", "color": "#38bdf8"}}]}}`
+     ATAU `"cutaway_layers"` dengan `"viz_3d_params": {{"title": "Struktur", "layers": [{{"label": "Lapisan 1", "color": "#38bdf8"}}]}}`!
+   - Geologi & Bencana Alam: `"volcano_cutaway"`, `"tectonic_earthquake"`, `"water_cycle"`
+   - Kimia: `"chemistry_atom"`, `"chemistry_molecule"`, `"chemistry_reaction"`
+   - Biologi & Anatomi: `"biology_heart"`, `"biology_lungs"`, `"biology_cell"`, `"biology_dna"`, `"biology_brain"`
+   - Teknologi & Teknik: `"tech_engine"`, `"tech_cpu"`, `"tech_gears"`
+   - Fisika, Matematika & Astronomi: `"physics_wave"`, `"physics_gravity_force"`, `"math_3d_graph"`, `"astronomy_solar"`
+   - Motion Graphics & Data: `"chart_3d"` (`bars: [{{"label": "A", "value": 80}}]`), `"timeline_3d"` (`steps: ["Tahap 1", "Tahap 2"]`).
+   Saat `"viz_3d"` aktif, gunakan aksi `"point"` atau `"talk"` pada aktor agar tangan & tatapan karakter menunjuk ke diagram!
 6. "prop": `piano`, `podium_mic`, `park_bench`, `dining_table`, `bed`, `prayer_mat`, `study_desk`, `campfire`, `rocket`, `gift_box`, `motorcycle`, `car`, `volcano`, `smartphone_giant`, `building`, `none`.
 7. "prop_query": (opsional, jika tidak memakai `viz_3d`) 1–2 kata bahasa Inggris untuk objek tambahan open-source.
 8. "infographic": (opsional pendukung HUD) gunakan hanya bila tidak menumpuk dengan `viz_3d` (`stat_counter`, `bar_chart`, `comparison`, `step_list`). Utamakan objek 3D (`viz_3d`) sebagai pusat informasi!
 9. "social_overlay", "keyword_pop", "split_screen", "shake", "lightning": fitur penahan retensi opsional sesuai konteks cerita.
 10. "fx": `none`, `fire`, `smoke`, `lava`, `rain`, `snow`, `bubbles`.
 11. "actors[].beats": buat 2–3 transisi aksi & ekspresi halus di tiap adegan (`point`, `talk`, `think`, `walk_in`, `walk`, `run`, `jump`, `wave`, `raise_hand`, `thumbs_up`, `palm_up`, `play_piano`, `type_laptop`, `pray`, `eat`, `read`, `speech_podium`, `debate`, `argue`, `clap`, `laugh`, `shock`, `salute`, `bow`, `cheer`, `idle`).
-12. **Struktur Sinematografi Dokumenter & Kamera**: Susun progresi shot secara sinematik: `establishing_wide` (memperkenalkan dunia/fenomena) -> `medium` (karakter menjelaskan) -> `cutaway_closeup` / `detail_macro` (zoom dekat ke mekanisme internal `viz_3d`!) -> `orbit_left` / `orbit_right` / `crane_down` / `low_angle` / `push_in` / `pull_back`. Variasikan `"time_of_day"` (`morning`, `day`, `golden_hour`, `night`, `dramatic`) & `"weather"` (`none`, `rainy`, `dry`, `spring`, `snow`).
-13. "voice": Narator/Indo: "{v_id}", Target A: "{v_a}", Target B: "{v_b}". Mode bahasa: {lang_mode}."""
+12. **Sinematografi & Teknik Videografi Profesional (`"camera"`)**: Pilih teknik kamera paling pas untuk tiap adegan agar video dinamis:
+   - **Ukuran Shot**: `extreme_wide`, `establishing_wide`, `wide`, `medium_wide`, `medium`, `medium_closeup`, `closeup`, `extreme_closeup`, `over_the_shoulder`
+   - **Gerakan Kamera**: `dolly_in`, `dolly_out`, `dolly_zoom` (efek Vertigo), `truck_left`, `truck_right`, `pan_left`, `pan_right`, `tilt_up`, `tilt_down`, `crane_up`, `crane_down`, `orbit_left`, `orbit_right`, `push_in`, `pull_back`, `whip_pan`, `handheld`, `rack_focus`
+   - **Sudut Kamera (Angle)**: `eye_level`, `low_angle`, `high_angle`, `birds_eye`, `worms_eye`, `dutch_dramatic`, `dutch_subtle`
+   Variasikan `"time_of_day"` (`morning`, `day`, `golden_hour`, `night`, `dramatic`) & `"weather"` (`none`, `rainy`, `dry`, `spring`, `snow`).
+13. "voice": Narator/Indo: "{v_id}", Target A: "{v_a}", Target B: "{v_b}". Mode bahasa: {lang_mode}.{voiceover_block}"""
 
     parts = [{"text": system_prompt + "\n\nMATERI INPUT:\n" + content}]
 
@@ -324,8 +341,15 @@ Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
         if isinstance(cv, dict):
             cv.pop("glb", None)
 
-    # Generate clean 3D-styled background images & open-source SVG props per scene
+    # Non-empty scene safety net & custom background/SVG prop generation
+    set_default_props = {
+        "room": "bed", "classroom": "study_desk", "park": "park_bench",
+        "city": "car", "town": "motorcycle", "ocean": "campfire",
+        "stage": "podium_mic", "history": "podium_mic", "space": "rocket",
+    }
     for idx, sc in enumerate(sb.get("scenes", [])):
+        if (sc.get("prop") in (None, "", "none")) and (sc.get("viz_3d") in (None, "", "none")) and not sc.get("custom_objects"):
+            sc["prop"] = set_default_props.get(str(sc.get("set", "")).lower(), "smartphone_giant")
         bp = (sc.get("bg_prompt") or "").strip()
         if bp:
             out_file = f"bg_s{idx}.jpg"
