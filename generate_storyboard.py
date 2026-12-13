@@ -189,7 +189,7 @@ FORMAT WAJIB YANG DIPILIH USER: **BONGKAR MITOS vs FAKTA ILMIAH VIRAL**!
 FORMAT WAJIB YANG DIPILIH USER: **CERITA DRAMA / DIALOG DUA KARAKTER RELATABLE**!
 Buat minimal 2 karakter berbeda di `"characters"` (cowok & cewek / yunior & ahli) yang berdialog bergantian (`speaker` berganti tiap adegan!), mulai dari konflik/masalah nyata -> titik balik penemuan -> penjelasan solusi 3D -> akhir menyentuh/inspiratif.""",
     }
-    extra_style_block = style_directives.get(video_style, "")
+    extra_style_block = "" if source_type == "voiceover" else style_directives.get(video_style, "")
 
     system_prompt = f"""Kamu adalah sutradara film animasi 2D vektor profesional (gaya Kurzgesagt/Vox/kartun modern), dokumenter sains internasional, & motion graphics edukasi vertikal (9:16 TikTok/Reels/Shorts).
 JANGAN membuat struktur video yang kaku atau berulang-ulang! Setiap video harus sinematik, kaya visual 2D animasi & infografis, dan benar-benar menyesuaikan topik, mekanisme, & lokasi spesifik dari input user.

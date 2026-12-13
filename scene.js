@@ -331,12 +331,17 @@ async function init() {
     badge: '2D STUDIO', title_text: 'Animasi 2D', speech: 'Selamat datang di 2D Studio Engine!',
   }];
 
-  // Normalize timing from timeline.json
+  // Normalize timing from timeline.json (start/end from build_audio.py)
   let cursor = 0;
   for (let i = 0; i < scenes.length; i++) {
     const sc = scenes[i];
     const tSc = tl.scenes && tl.scenes[i];
-    if (sc.t0 === undefined || sc.t1 === undefined) {
+    if (tSc && tSc.start !== undefined && tSc.end !== undefined) {
+      sc.t0 = Number(tSc.start);
+      sc.t1 = Number(tSc.end);
+      sc._tl = tSc;
+      cursor = Math.max(cursor, sc.t1);
+    } else if (sc.t0 === undefined || sc.t1 === undefined) {
       const d = (tSc && tSc.dur) || sc.dur || 3.0;
       sc.t0 = cursor;
       sc.t1 = cursor + d;
@@ -400,14 +405,24 @@ async function init() {
     const u = clamp(lt / dur, 0, 1);
 
     let env = 0;
-    if (Array.isArray(tl.env) && tl.env.length) {
+    let speechProg = u;
+    const tSc = sc._tl;
+    if (tSc && Array.isArray(tSc.env) && tSc.env.length) {
+      const spStart = Number(tSc.speech_start || sc.t0);
+      const spDur = Math.max(0.1, Number(tSc.speech_dur || dur));
+      if (ct >= spStart && ct <= spStart + spDur) {
+        const ei = clamp(Math.floor((ct - spStart) * FPS), 0, tSc.env.length - 1);
+        env = tSc.env[ei] || 0;
+        speechProg = clamp((ct - spStart) / spDur, 0, 1);
+      }
+    } else if (Array.isArray(tl.env) && tl.env.length) {
       const ei = clamp(Math.floor(ct * FPS), 0, tl.env.length - 1);
       env = tl.env[ei] || 0;
     } else if (sc.speech || sc.subtitle) {
       env = 0.55 + 0.35 * Math.sin(ct * 14);
     }
     const speechText = sc.speech || sc.subtitle || '';
-    const visemes = computeSpeechVisemes2D(speechText, u, env);
+    const visemes = computeSpeechVisemes2D(speechText, speechProg, env);
 
     // Full Videography & Cinematography Camera Engine
     const camMode = String(sc.camera || sc.cam || 'establishing').toLowerCase();
