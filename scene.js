@@ -906,6 +906,8 @@ async function makeGLBCharacter(spec) {
   const cShirt = spec.shirt ? new THREE.Color(spec.shirt) : null;
   const cHair = spec.hair ? new THREE.Color(spec.hair) : null;
   let matIdx = 0;
+  const bld = (spec.build || 'normal').toLowerCase();
+  const fatAmt = (bld === 'fat' || bld === 'gendut') ? 0.095 * h : (bld === 'chubby' ? 0.055 * h : (bld === 'slim' || bld === 'kurus' ? -0.038 * h : 0.0));
   root.traverse(m => {
     if (m.isMesh) {
       m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false;
@@ -913,10 +915,11 @@ async function makeGLBCharacter(spec) {
         m.material = m.material.clone();
         const uMin = minY, uSpan = h;
         const mId = matIdx++;
-        m.material.customProgramCacheKey = () => `glb_tint_${mId}_${spec.shirt || ''}_${spec.pants || ''}_${spec.shoe || ''}_${spec.hair || ''}`;
+        m.material.customProgramCacheKey = () => `glb_tint_${mId}_${bld}_${spec.shirt || ''}_${spec.pants || ''}_${spec.shoe || ''}_${spec.hair || ''}`;
         m.material.onBeforeCompile = shader => {
           shader.uniforms.uMinY = { value: uMin };
           shader.uniforms.uSpanY = { value: uSpan };
+          shader.uniforms.uFat = { value: fatAmt };
           shader.uniforms.uShoe = { value: cShoe || new THREE.Color(1, 1, 1) };
           shader.uniforms.uPants = { value: cPants || new THREE.Color(1, 1, 1) };
           shader.uniforms.uShirt = { value: cShirt || new THREE.Color(1, 1, 1) };
@@ -925,8 +928,20 @@ async function makeGLBCharacter(spec) {
           shader.uniforms.uHasPants = { value: cPants ? 0.58 : 0.0 };
           shader.uniforms.uHasShirt = { value: cShirt ? 0.58 : 0.0 };
           shader.uniforms.uHasHair = { value: cHair ? 0.52 : 0.0 };
-          shader.vertexShader = 'varying float vNormH;\nuniform float uMinY, uSpanY;\n' +
-            shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvNormH = clamp((position.y - uMinY) / uSpanY, 0.0, 1.0);');
+          shader.vertexShader = 'varying float vNormH;\nuniform float uMinY, uSpanY, uFat;\n' +
+            shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+              vNormH = clamp((position.y - uMinY) / uSpanY, 0.0, 1.0);
+              if (abs(uFat) > 0.0001 && vNormH > 0.36 && vNormH < 0.70) {
+                float b = sin(((vNormH - 0.36) / 0.34) * 3.14159265);
+                vec2 xz = transformed.xz;
+                float r2 = length(xz);
+                if (r2 > 0.001) {
+                  float zBoost = xz.y > 0.0 ? 1.35 : 0.75;
+                  transformed.x += (xz.x / r2) * b * uFat * 0.75;
+                  transformed.z += (xz.y / r2) * b * uFat * zBoost;
+                }
+              }
+            `);
           shader.fragmentShader = 'varying float vNormH;\nuniform vec3 uShoe, uPants, uShirt, uHair;\nuniform float uHasShoe, uHasPants, uHasShirt, uHasHair;\n' +
             shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
               float isSkin = smoothstep(0.05, 0.16, diffuseColor.r - diffuseColor.b) * smoothstep(0.35, 0.55, diffuseColor.r);
@@ -948,19 +963,14 @@ async function makeGLBCharacter(spec) {
   });
 
   const normScale = 2.25 / h;
-  const bld = (spec.build || 'normal').toLowerCase();
-  let sx = 1.0, sy = 1.0, sz = 1.0;
-  if (bld === 'fat' || bld === 'chubby' || bld === 'gendut') { sx = 1.30; sy = 0.96; sz = 1.26; }
-  else if (bld === 'slim' || bld === 'kurus') { sx = 0.85; sy = 1.04; sz = 0.88; }
-  else if (bld === 'tall' || bld === 'tinggi') { sx = 0.96; sy = 1.12; sz = 0.96; }
-  else if (bld === 'athletic') { sx = 1.10; sy = 1.03; sz = 1.04; }
-
-  const yOffset = -minY * normScale * sy;
+  const sy = (bld === 'tall' || bld === 'tinggi') ? 1.08 : 1.0;
   const wrap = new THREE.Group();
-  root.scale.set(normScale * sx, normScale * sy, normScale * sz);
-  root.position.y = yOffset;
+  root.scale.setScalar(normScale * sy);
+  root.updateMatrixWorld(true);
+  const bxAfter = new THREE.Box3().setFromObject(root);
+  root.position.y = -bxAfter.min.y;
   wrap.add(root);
-  const cShadow = new THREE.Mesh(new THREE.PlaneGeometry(1.25 * sx, 1.25 * sz), new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, depthWrite: false }));
+  const cShadow = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 1.25), new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, depthWrite: false }));
   cShadow.rotation.x = -Math.PI / 2; cShadow.position.y = 0.02; wrap.add(cShadow);
   return { isGLB: true, root: wrap, model: root, mixer, clips, normScale, activeClipName: null };
 }
@@ -1354,7 +1364,7 @@ function update(t) {
           curAct = a.beats[bi].action || curAct;
           beatLt = Math.max(0, lt - (a.beats[bi].t || 0) * dur);
         }
-        const py = (setKey === 'stage' ? 0.5 : (setKey === 'ocean' ? 0.28 : 0));
+        const py = (!customTex && setKey === 'studio') ? 0.20 : (setKey === 'stage' ? 0.50 : (!customTex && setKey === 'ocean' ? 0.30 : (!customTex && setKey === 'space' ? 0.05 : 0)));
         poseGLB(k, curAct, beatLt, x0 + ax, py, az, a.ry || 0);
         minActorX = Math.min(minActorX, ax);
         maxActorX = Math.max(maxActorX, ax);
