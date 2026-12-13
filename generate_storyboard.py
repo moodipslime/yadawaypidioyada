@@ -136,22 +136,38 @@ def main():
 
     sb_ref_path = None
     sb_ref_b64 = None
-    sb_ref_mime = "image/png"
+    sb_ref_mime = "image/jpeg"
     if sb_image_url:
-        try:
-            req = urllib.request.Request(sb_image_url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                img_bytes = resp.read()
-                ctype = resp.headers.get("Content-Type", "").split(";")[0].strip()
-                if ctype.startswith("image/"):
-                    sb_ref_mime = ctype
-            sb_ref_path = "storyboard_ref.img"
-            with open(sb_ref_path, "wb") as f:
-                f.write(img_bytes)
-            sb_ref_b64 = base64.b64encode(img_bytes).decode("ascii")
-            print(f"Downloaded storyboard image ({len(img_bytes)} bytes, mode={sb_mode})")
-        except Exception as e:
-            print("Warning: gagal download storyboard_image_url:", e)
+        import io, subprocess
+        from PIL import Image
+        img_bytes = b""
+        for attempt in range(2):
+            try:
+                if attempt == 0:
+                    req = urllib.request.Request(sb_image_url, headers={
+                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+                        "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+                    })
+                    with urllib.request.urlopen(req, timeout=30) as resp:
+                        img_bytes = resp.read()
+                else:
+                    img_bytes = subprocess.check_output(["curl", "-sSL", "-A", "curl/8.5.0", sb_image_url], timeout=30)
+                im = Image.open(io.BytesIO(img_bytes)).convert("RGB")
+                sb_ref_path = "storyboard_ref.img"
+                with open(sb_ref_path, "wb") as f:
+                    f.write(img_bytes)
+                # Re-encode clean JPEG (max 1600px) for Gemini Vision to avoid C2PA/huge-PNG 400 errors
+                im_gem = im.copy()
+                im_gem.thumbnail((1600, 1600), Image.LANCZOS)
+                buf = io.BytesIO()
+                im_gem.save(buf, "JPEG", quality=90)
+                sb_ref_b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+                print(f"Downloaded valid storyboard image ({len(img_bytes)} bytes -> {im.size[0]}x{im.size[1]}, mode={sb_mode})")
+                break
+            except Exception as e:
+                print(f"Download/decode attempt {attempt+1} failed ({len(img_bytes)} bytes):", e)
+                sb_ref_path = None
+                sb_ref_b64 = None
 
     content = raw_input
     if source_type == "article" and re.match(r"^https?://", raw_input, re.I):
