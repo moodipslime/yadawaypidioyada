@@ -942,6 +942,12 @@ function poseGLB(ch, action, lt, x, y, z, ry) {
       ch.activeClipName = clip.name;
     }
     ch.mixer.setTime(lt % Math.max(0.1, clip.duration));
+  } else {
+    const isMove = action === 'walk' || action === 'walk_in' || action === 'run' || action === 'jump' || action === 'dance';
+    const spd = action === 'run' ? 7.5 : (isMove ? 4.8 : 2.2);
+    const amp = action === 'jump' ? 0.22 : (isMove ? 0.08 : 0.025);
+    ch.root.position.y = y + Math.abs(Math.sin(lt * spd)) * amp;
+    ch.root.rotation.z = Math.sin(lt * spd * 0.5) * (isMove ? 0.06 : 0.02);
   }
 }
 

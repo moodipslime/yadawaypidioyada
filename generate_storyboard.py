@@ -273,6 +273,32 @@ Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
     raw_json = re.sub(r"^```json\s*|\s*```$", "", raw_json, flags=re.M)
     sb = json.loads(raw_json)
 
+    # On-demand Sloyd 372-model GLB downloader (keeps repo lightweight while unlocking all 372 models)
+    try:
+        cat_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sloyd_catalog.json")
+        sloyd_cat = json.load(open(cat_path, encoding="utf-8")) if os.path.exists(cat_path) else []
+        if sloyd_cat:
+            os.makedirs("models", exist_ok=True)
+            for c_idx, (ck, cv) in enumerate((sb.get("characters") or {}).items()):
+                g = str(cv.get("glb") or "")
+                if g.startswith("sloyd:"):
+                    sid = g.split(":", 1)[1].strip()
+                    entry = next((x for x in sloyd_cat if x["id"] == sid), sloyd_cat[abs(hash(raw_input + ck)) % len(sloyd_cat)])
+                    fname = f"sloyd_{entry['id']}.glb"
+                    fpath = os.path.join("models", fname)
+                    if not os.path.exists(fpath):
+                        raw_glb = urllib.request.urlopen(urllib.request.Request(entry["url"], headers={"User-Agent": "Mozilla/5.0"}), timeout=25).read()
+                        if len(raw_glb) > 10000:
+                            with open(fpath, "wb") as gf:
+                                gf.write(raw_glb)
+                    if os.path.exists(fpath):
+                        cv["glb"] = fname
+                        print(f"Downloaded Sloyd 3D GLB for {ck} -> models/{fname}")
+                    else:
+                        cv.pop("glb", None)
+    except Exception as e:
+        print("Warning Sloyd GLB fetch:", e)
+
     # Generate clean 3D-styled background images & open-source SVG props per scene
     for idx, sc in enumerate(sb.get("scenes", [])):
         bp = (sc.get("bg_prompt") or "").strip()
