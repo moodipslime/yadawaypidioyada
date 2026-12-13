@@ -1,4 +1,4 @@
-import json, subprocess, wave, os, base64, urllib.request, urllib.error
+import json, subprocess, wave, os, re, base64, urllib.request, urllib.error
 import numpy as np
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -8,10 +8,22 @@ FPS = 30
 SR = 44100
 
 sb = json.load(open(os.path.join(D, "storyboard.json"), encoding="utf-8"))
-GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+def _load_keys():
+    raw = os.environ.get("GEMINI_API_KEY", "") + "\n" + os.environ.get("GEMINI_API_KEYS", "")
+    keys, seen = [], set()
+    for part in re.split(r"[,;\s]+", raw.strip()):
+        k = part.strip()
+        if k and k not in seen:
+            seen.add(k)
+            keys.append(k)
+    return keys
+
+GEMINI_KEYS = _load_keys()
+_active_key_idx = 0
 
 def gemini_tts(name, text, speaker_gender="female", style_hint="ceria, hangat, ekspresif, dan natural seperti manusia asli"):
-    if not GEMINI_KEY:
+    global _active_key_idx
+    if not GEMINI_KEYS:
         return None
     voice_name = "Leda" if speaker_gender == "female" else "Puck"
     prompt = f"Bacakan kalimat berikut dengan gaya {style_hint} (jangan seperti robot): {text}"
@@ -27,33 +39,43 @@ def gemini_tts(name, text, speaker_gender="female", style_hint="ceria, hangat, e
         }
     }).encode("utf-8")
 
-    for model in ("gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview"):
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        req = urllib.request.Request(
-            url, data=payload,
-            headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY},
-            method="POST"
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            for part in data["candidates"][0]["content"]["parts"]:
-                if "inlineData" in part:
-                    pcm_bytes = base64.b64decode(part["inlineData"]["data"])
-                    raw_pcm = os.path.join(A, f"{name}.pcm")
-                    wav = os.path.join(A, f"{name}.wav")
-                    with open(raw_pcm, "wb") as f:
-                        f.write(pcm_bytes)
-                    subprocess.run([
-                        "ffmpeg", "-y", "-loglevel", "error",
-                        "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", raw_pcm,
-                        "-ar", str(SR), "-af", "highpass=f=80,acompressor=threshold=-18dB:ratio=2.2", wav
-                    ], check=True)
-                    print(f"Gemini TTS ({model}/{voice_name}): {name}")
-                    return wav
-        except Exception as e:
-            print(f"Gemini TTS fallback ({model}): {e}")
-            continue
+    n_keys = len(GEMINI_KEYS)
+    for offset in range(n_keys):
+        k_idx = (_active_key_idx + offset) % n_keys
+        api_key = GEMINI_KEYS[k_idx]
+        for model in ("gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview"):
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+            req = urllib.request.Request(
+                url, data=payload,
+                headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+                method="POST"
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=45) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                for part in data["candidates"][0]["content"]["parts"]:
+                    if "inlineData" in part:
+                        pcm_bytes = base64.b64decode(part["inlineData"]["data"])
+                        raw_pcm = os.path.join(A, f"{name}.pcm")
+                        wav = os.path.join(A, f"{name}.wav")
+                        with open(raw_pcm, "wb") as f:
+                            f.write(pcm_bytes)
+                        subprocess.run([
+                            "ffmpeg", "-y", "-loglevel", "error",
+                            "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", raw_pcm,
+                            "-ar", str(SR), "-af", "highpass=f=80,acompressor=threshold=-18dB:ratio=2.2", wav
+                        ], check=True)
+                        _active_key_idx = k_idx
+                        print(f"Gemini TTS (key#{k_idx+1}/{model}/{voice_name}): {name}")
+                        return wav
+            except urllib.error.HTTPError as e:
+                print(f"Gemini TTS fallback (key#{k_idx+1}/{model}): HTTP {e.code}")
+                if e.code in (401, 403, 429):
+                    break  # Rotate to next key immediately on auth/quota error
+                continue
+            except Exception as e:
+                print(f"Gemini TTS fallback (key#{k_idx+1}/{model}): {e}")
+                continue
     return None
 
 def edge_tts_fallback(name, voice, text):

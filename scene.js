@@ -227,92 +227,108 @@ function makeCharacter(o, idxSeed = 0) {
   const shoeCol = o.shoe || (o.outfit === 'formal_suit' ? '#1e293b' : '#ffffff');
   const isGirl = o.gender === 'female';
   const age = o.age || 'kid'; // kid | teen | adult | elder
-  const outfit = o.outfit || 'casual'; // casual | formal_suit | robe | sport
+  const outfit = o.outfit || ['casual', 'hoodie', 'jacket', 'sport'][idxSeed % 4];
+  const hairStyles = isGirl ? ['bob', 'ponytail', 'twin_buns', 'short_parted'] : ['short_parted', 'spiky', 'slick_back', 'short_parted'];
+  const hairStyle = o.hair_style || hairStyles[idxSeed % hairStyles.length];
 
   const mSkin = skinMat(skin);
   const mShirt = fabricMat(shirtCol, 0.78);
   const mPants = fabricMat(pantsCol, 0.84);
   const mHair = hairMat(hairCol);
+  mHair.side = THREE.DoubleSide;
   const mShoe = leatherMat(shoeCol);
   const mSole = clay('#e2e8f0', 0.7);
   const mBelt = leatherMat('#1e293b');
   const mGold = new THREE.MeshPhysicalMaterial({ color: '#f59e0b', metalness: 0.85, roughness: 0.22 });
 
   const root = new THREE.Group();
-  const bodyScale = age === 'adult' || age === 'elder' ? 1.15 : (age === 'teen' ? 1.06 : 0.96);
-  const torsoH = age === 'adult' || age === 'elder' ? 0.36 : 0.25;
-  const legLen = age === 'adult' || age === 'elder' ? 0.22 : 0.12;
+  const bodyScale = age === 'adult' || age === 'elder' ? 1.14 : (age === 'teen' ? 1.05 : 0.96);
+  const torsoH = age === 'adult' || age === 'elder' ? 0.36 : 0.26;
+  const legLen = age === 'adult' || age === 'elder' ? 0.22 : 0.13;
 
   const body = new THREE.Group(); body.position.y = 0.5 + (legLen - 0.12) * 1.4; root.add(body);
 
   // Legs with hip, knee, and ankle/foot joint spheres + detailed shoe & sole
   const legs = [];
   for (const s of [-1, 1]) {
-    const hip = new THREE.Group(); hip.position.set(s * 0.16, 0.5 + (legLen - 0.12) * 1.4, 0);
-    add(hip, sph(0.13, pantsCol, 1, 1, 1, 20, 14, mPants), 0, 0, 0);
-    add(hip, cap(0.125, legLen, pantsCol, mPants), 0, -0.1, 0);
+    const hip = new THREE.Group(); hip.position.set(s * 0.155, 0.5 + (legLen - 0.12) * 1.4, 0);
+    add(hip, sph(0.128, pantsCol, 1, 1, 1, 20, 14, mPants), 0, 0, 0);
+    add(hip, cap(0.122, legLen, pantsCol, mPants), 0, -0.1, 0);
     const knee = new THREE.Group(); knee.position.set(0, -0.22 - (legLen - 0.12) * 0.5, 0);
-    add(knee, sph(0.12, pantsCol, 1, 1, 1, 20, 14, mPants), 0, 0, 0);
-    add(knee, cap(0.115, legLen, pantsCol, mPants), 0, -0.08, 0);
+    add(knee, sph(0.118, pantsCol, 1, 1, 1, 20, 14, mPants), 0, 0, 0);
+    add(knee, cap(0.112, legLen, pantsCol, mPants), 0, -0.08, 0);
     const foot = new THREE.Group(); foot.position.set(0, -0.18, 0);
-    add(foot, sph(0.165, shoeCol, 1, 0.62, 1.45, 24, 16, mShoe), 0, -0.02, 0.06);
-    add(foot, sph(0.168, '#e2e8f0', 1.02, 0.22, 1.48, 20, 12, mSole), 0, -0.085, 0.06);
+    add(foot, sph(0.162, shoeCol, 1, 0.62, 1.45, 24, 16, mShoe), 0, -0.02, 0.06);
+    add(foot, sph(0.165, '#e2e8f0', 1.02, 0.22, 1.48, 20, 12, mSole), 0, -0.085, 0.06);
     knee.add(foot);
     hip.add(knee); root.add(hip);
     legs.push({ hip, knee, foot });
   }
 
-  // Torso + Belt + Outfit details (Formal Suit + Tie + Lapels, Robe, or Casual Collar)
-  add(body, cap(0.33, torsoH, shirtCol, mShirt), 0, 0.38 + (torsoH - 0.25) * 0.4, 0);
-  add(body, sph(0.31, pantsCol, 1, 0.65, 0.9, 28, 18, mPants), 0, 0.02, 0);
+  // Torso + Belt + Diverse Pixar Outfits (formal_suit, robe, hoodie, jacket, sport, casual)
+  add(body, cap(0.32, torsoH, shirtCol, mShirt), 0, 0.38 + (torsoH - 0.25) * 0.4, 0);
+  add(body, sph(0.305, pantsCol, 1, 0.65, 0.9, 28, 18, mPants), 0, 0.02, 0);
   if (outfit !== 'robe') {
-    const belt = new THREE.Mesh(new THREE.TorusGeometry(0.305, 0.032, 10, 28), mBelt);
+    const belt = new THREE.Mesh(new THREE.TorusGeometry(0.30, 0.03, 10, 28), mBelt);
     belt.rotation.x = Math.PI / 2; belt.scale.set(1.03, 0.94, 1); add(body, belt, 0, 0.16, 0);
-    add(body, box(0.09, 0.075, 0.04, '#f59e0b', mGold), 0, 0.16, 0.295);
+    add(body, box(0.085, 0.07, 0.04, '#f59e0b', mGold), 0, 0.16, 0.29);
   }
   if (outfit === 'formal_suit') {
-    add(body, box(0.22, 0.42, 0.1, '#ffffff', fabricMat('#ffffff', 0.65)), 0, 0.45, 0.27);
-    add(body, box(0.08, 0.32, 0.12, o.tie || '#dc2626', fabricMat(o.tie || '#dc2626', 0.45)), 0, 0.42, 0.29);
+    add(body, box(0.20, 0.42, 0.09, '#ffffff', fabricMat('#ffffff', 0.65)), 0, 0.45, 0.265);
+    add(body, box(0.075, 0.32, 0.11, o.tie || '#dc2626', fabricMat(o.tie || '#dc2626', 0.45)), 0, 0.42, 0.285);
   } else if (outfit === 'robe') {
     add(body, cyl(0.34, 0.44, 0.72, shirtCol, 28, mShirt), 0, 0.12, 0);
     const hem = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.025, 8, 28), clay('#fbbf24', 0.4));
     hem.rotation.x = Math.PI / 2; add(body, hem, 0, -0.23, 0);
+  } else if (outfit === 'hoodie') {
+    const hood = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.065, 12, 24), mShirt);
+    hood.rotation.x = Math.PI / 2 + 0.25; add(body, hood, 0, 0.68 + (torsoH - 0.25) * 0.6, -0.05);
+    add(body, box(0.30, 0.14, 0.06, shirtCol, mShirt), 0, 0.25, 0.29);
+    for (const sx of [-0.06, 0.06]) add(body, cyl(0.012, 0.012, 0.18, '#f8fafc', 8), sx, 0.56, 0.31);
+  } else if (outfit === 'jacket') {
+    add(body, box(0.18, 0.42, 0.08, '#f8fafc', fabricMat('#f8fafc', 0.7)), 0, 0.44, 0.27);
+    add(body, box(0.025, 0.42, 0.09, '#cbd5e1'), 0, 0.44, 0.285);
+  } else if (outfit === 'sport') {
+    add(body, box(0.46, 0.09, 0.58, '#ffffff', fabricMat('#ffffff', 0.65)), 0, 0.44, 0);
   }
   const neckY = 0.78 + (torsoH - 0.25) * 0.8;
-  add(body, cyl(0.16, 0.18, 0.12, skin, 20, mSkin), 0, neckY, 0);
-  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.036, 12, 26), fabricMat('#ffffff', 0.6));
-  collar.rotation.x = Math.PI / 2; add(body, collar, 0, neckY - 0.06, 0);
+  add(body, cyl(0.145, 0.165, 0.13, skin, 20, mSkin), 0, neckY, 0);
+  if (outfit !== 'hoodie') {
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.032, 12, 26), fabricMat('#ffffff', 0.6));
+    collar.rotation.x = Math.PI / 2; add(body, collar, 0, neckY - 0.06, 0);
+  }
 
-  // Arms with inward shoulder pivot + shoulder/elbow spheres + 5-finger articulated hands!
+  // Arms + Anatomically Accurate 5-Finger Hands (palm faces inward -s*X, thumb at +Z, fingers curl inward!)
   const arms = [];
   for (const s of [-1, 1]) {
-    const sh = new THREE.Group(); sh.position.set(s * 0.31, neckY - 0.14, 0);
-    add(sh, sph(0.115, shirtCol, 1, 1, 1, 20, 14, mShirt), 0, 0, 0);
-    add(sh, cap(0.098, 0.14, shirtCol, mShirt), 0, -0.1, 0);
+    const sh = new THREE.Group(); sh.position.set(s * 0.30, neckY - 0.14, 0);
+    add(sh, sph(0.112, shirtCol, 1, 1, 1, 20, 14, mShirt), 0, 0, 0);
+    add(sh, cap(0.095, 0.14, shirtCol, mShirt), 0, -0.1, 0);
     const el = new THREE.Group(); el.position.set(0, -0.21, 0);
-    add(el, sph(0.095, shirtCol, 1, 1, 1, 18, 12, mShirt), 0, 0, 0);
-    add(el, cap(0.09, 0.11, shirtCol, mShirt), 0, -0.09, 0);
+    add(el, sph(0.092, shirtCol, 1, 1, 1, 18, 12, mShirt), 0, 0, 0);
+    add(el, cap(0.086, 0.11, shirtCol, mShirt), 0, -0.09, 0);
     const hand = new THREE.Group(); hand.position.set(0, -0.21, 0);
-    add(hand, sph(0.095, skin, 1.05, 0.92, 0.56, 20, 14, mSkin), 0, -0.01, 0);
+    // Palm flattened along X so palm faces inward (-s*X)
+    add(hand, sph(0.088, skin, 0.54, 0.96, 1.04, 20, 14, mSkin), 0, -0.015, 0);
 
     const fingers = [];
-    // Thumb (index 0)
-    const thBase = new THREE.Group(); thBase.position.set(s * -0.082, -0.015, 0.028); thBase.rotation.z = s * -0.48;
-    add(thBase, cap(0.019, 0.036, skin, mSkin), 0, -0.022, 0);
+    // Thumb (index 0) at +Z (front), angled outward slightly
+    const thBase = new THREE.Group(); thBase.position.set(s * -0.015, -0.015, 0.072); thBase.rotation.x = 0.45;
+    add(thBase, cap(0.018, 0.036, skin, mSkin), 0, -0.022, 0);
     const thTip = new THREE.Group(); thTip.position.set(0, -0.044, 0);
-    add(thTip, cap(0.017, 0.03, skin, mSkin), 0, -0.018, 0);
+    add(thTip, cap(0.016, 0.03, skin, mSkin), 0, -0.018, 0);
     thBase.add(thTip); hand.add(thBase);
     fingers.push({ base: thBase, tip: thTip, isThumb: true, s });
 
-    // Index, Middle, Ring, Pinky (indices 1..4)
+    // Index, Middle, Ring, Pinky (indices 1..4) spaced along Z (+0.048 .. -0.048)
     const fSpecs = [
-      { x: s * -0.052, len1: 0.042, len2: 0.032, r: 0.017 },
-      { x: s * -0.018, len1: 0.048, len2: 0.036, r: 0.018 },
-      { x: s * 0.018,  len1: 0.044, len2: 0.033, r: 0.017 },
-      { x: s * 0.052,  len1: 0.035, len2: 0.026, r: 0.015 }
+      { z:  0.048, len1: 0.042, len2: 0.032, r: 0.016 },
+      { z:  0.016, len1: 0.048, len2: 0.036, r: 0.017 },
+      { z: -0.016, len1: 0.044, len2: 0.033, r: 0.016 },
+      { z: -0.048, len1: 0.035, len2: 0.026, r: 0.014 }
     ];
     for (const fs of fSpecs) {
-      const fBase = new THREE.Group(); fBase.position.set(fs.x, -0.072, 0.008);
+      const fBase = new THREE.Group(); fBase.position.set(0, -0.072, fs.z);
       add(fBase, cap(fs.r, fs.len1, skin, mSkin), 0, -fs.len1 * 0.55, 0);
       const fTip = new THREE.Group(); fTip.position.set(0, -fs.len1 - 0.012, 0);
       add(fTip, cap(fs.r * 0.88, fs.len2, skin, mSkin), 0, -fs.len2 * 0.5, 0);
@@ -324,79 +340,105 @@ function makeCharacter(o, idxSeed = 0) {
     arms.push({ sh, el, hand, fingers });
   }
 
-  // Head with skin PBR, nose bridge, ear helix, radial iris + glossy cornea
+  // Pixar-style Sculpted Head & Expressive Face
   const hp = new THREE.Group(); hp.position.set(0, neckY + 0.05, 0); body.add(hp);
-  const head = new THREE.Group(); head.position.y = 0.38; hp.add(head);
-  const R = 0.58;
-  add(head, sph(R, skin, 1.02, 0.96, 0.98, 48, 36, mSkin), 0, 0, 0);
+  const head = new THREE.Group(); head.position.y = 0.37; hp.add(head);
+  const R = 0.55;
+  add(head, sph(R, skin, 0.98, 1.03, 0.96, 48, 36, mSkin), 0, 0.02, 0);
+  // Soft rounded Pixar cheeks & tapered chin
+  add(head, sph(0.36, skin, 1.15, 0.72, 0.92, 28, 20, mSkin), 0, -0.22, 0.08);
   for (const s of [-1, 1]) {
-    add(head, sph(0.105, skin, 0.5, 1, 1, 18, 14, mSkin), s * 0.58, -0.02, 0);
-    add(head, sph(0.05, '#f2a294', 0.4, 0.7, 0.7, 14, 10, mSkin), s * 0.56, -0.02, 0.02);
+    add(head, sph(0.095, skin, 0.48, 0.95, 0.95, 18, 14, mSkin), s * 0.535, -0.02, 0);
+    add(head, sph(0.045, '#f2a294', 0.4, 0.65, 0.65, 14, 10, mSkin), s * 0.52, -0.02, 0.02);
   }
-  add(head, sph(0.054, '#f0ad8d', 1.1, 0.88, 1.15, 18, 14, mSkin), 0, -0.06, 0.585);
-  add(head, cap(0.026, 0.08, skin, mSkin), 0, -0.01, 0.565);
+  // Sculpted Pixar nose (soft bridge + rounded tip)
+  add(head, sph(0.062, '#efb092', 1.15, 0.86, 1.1, 20, 14, mSkin), 0, -0.075, 0.545);
+  add(head, cap(0.024, 0.07, skin, mSkin), 0, -0.02, 0.525);
 
   const eyeCol = o.eyeCol || '#4a2c1d';
-  const irisMat = new THREE.MeshPhysicalMaterial({ map: getIrisTex(eyeCol), roughness: 0.32, clearcoat: 0.15, clearcoatRoughness: 0.12 });
+  const irisMat = new THREE.MeshPhysicalMaterial({ map: getIrisTex(eyeCol), roughness: 0.30, clearcoat: 0.18, clearcoatRoughness: 0.12 });
   const scleraMat = new THREE.MeshPhysicalMaterial({ color: '#fffdfc', roughness: 0.22, clearcoat: 0.35, clearcoatRoughness: 0.15 });
+  const lashMat = clay('#1e1b18', 0.5);
 
   const eyes = [], pupils = [], lids = [], brows = [];
   for (const s of [-1, 1]) {
-    const eg = new THREE.Group(); eg.position.set(s * 0.21, 0.05, 0.49);
-    const sclera = sph(0.115, '#fffdfc', 0.95, 1.15, 0.55, 24, 18, scleraMat); eg.add(sclera);
-    const pg = new THREE.Group(); pg.position.set(0, 0, 0.055);
-    const iris = new THREE.Mesh(new THREE.SphereGeometry(0.075, 24, 18), irisMat);
+    const eg = new THREE.Group(); eg.position.set(s * 0.195, 0.05, 0.465);
+    const sclera = sph(0.112, '#fffdfc', 0.96, 1.18, 0.55, 24, 18, scleraMat); eg.add(sclera);
+    const pg = new THREE.Group(); pg.position.set(0, 0, 0.054);
+    const iris = new THREE.Mesh(new THREE.SphereGeometry(0.074, 24, 18), irisMat);
     iris.scale.set(0.95, 1.15, 0.38); pg.add(iris);
-    const glint = sph(0.02, '#ffffff'); glint.material = glowMat('#ffffff', '#ffffff', 1.45); glint.position.set(0.024, 0.032, 0.036); pg.add(glint);
+    const glint = sph(0.019, '#ffffff'); glint.material = glowMat('#ffffff', '#ffffff', 1.45); glint.position.set(0.023, 0.032, 0.036); pg.add(glint);
     eg.add(pg); pupils.push(pg);
-    const lid = new THREE.Mesh(new THREE.SphereGeometry(0.122, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.52), mSkin);
-    lid.scale.set(0.98, 1.16, 0.62); lid.rotation.x = -1.35; eg.add(lid); lids.push(lid);
+    const lid = new THREE.Mesh(new THREE.SphereGeometry(0.119, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.52), mSkin);
+    lid.scale.set(0.98, 1.18, 0.62); lid.rotation.x = -1.35; eg.add(lid); lids.push(lid);
+    // Upper eyelash arc
+    const lash = new THREE.Mesh(new THREE.TorusGeometry(0.114, 0.011, 8, 20, Math.PI * 0.85), lashMat);
+    lash.rotation.z = Math.PI * 0.08; lash.position.set(0, 0.02, 0.025); eg.add(lash);
     head.add(eg); eyes.push(eg);
 
-    const br = cap(0.021, 0.125, hairCol, mHair);
-    br.rotation.z = Math.PI / 2 + s * -0.12; br.position.set(s * 0.21, 0.23, 0.52);
+    const br = cap(0.020, 0.115, hairCol, mHair);
+    br.rotation.z = Math.PI / 2 + s * -0.14; br.position.set(s * 0.195, 0.22, 0.49);
     head.add(br); brows.push(br);
-    const ch = sph(0.105, '#ff90a0', 1.1, 0.65, 0.25, 16, 12, skinMat('#ff9aa8'));
-    ch.position.set(s * 0.35, -0.11, 0.46); ch.rotation.y = s * 0.68; head.add(ch);
+    const ch = sph(0.095, '#ff9aa8', 1.1, 0.55, 0.22, 16, 12, skinMat('#f59ca8'));
+    ch.position.set(s * 0.31, -0.11, 0.44); ch.rotation.y = s * 0.65; head.add(ch);
   }
 
-  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.018, 10, 24, Math.PI), clay('#7a2b34', 0.4));
-  smile.rotation.z = Math.PI; smile.position.set(0, -0.15, 0.55); head.add(smile);
-  const mouth = sph(0.08, '#6e1d26', 1.2, 1, 0.45); mouth.position.set(0, -0.2, 0.535); head.add(mouth);
-  const teeth = box(0.1, 0.035, 0.04, '#ffffff', clay('#ffffff', 0.2)); teeth.position.set(0, 0.04, 0.025); mouth.add(teeth);
-  const tongue = sph(0.052, '#ff8598', 1.2, 0.55, 0.4); tongue.position.set(0, -0.045, 0.02); mouth.add(tongue);
+  // Soft natural Pixar smile & mouth
+  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.082, 0.014, 10, 24, Math.PI), clay('#9f434a', 0.45));
+  smile.rotation.z = Math.PI; smile.position.set(0, -0.165, 0.515); head.add(smile);
+  const mouth = sph(0.075, '#6e1d26', 1.18, 0.95, 0.45); mouth.position.set(0, -0.21, 0.50); head.add(mouth);
+  const teeth = box(0.095, 0.032, 0.04, '#ffffff', clay('#ffffff', 0.2)); teeth.position.set(0, 0.038, 0.025); mouth.add(teeth);
+  const tongue = sph(0.048, '#ff8598', 1.2, 0.55, 0.4); tongue.position.set(0, -0.042, 0.02); mouth.add(tongue);
 
   // Glasses (optional)
   const glasses = new THREE.Group();
   const glassFrameMat = new THREE.MeshPhysicalMaterial({ color: '#1e293b', metalness: 0.6, roughness: 0.25 });
   for (const s of [-1, 1]) {
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.018, 8, 24), glassFrameMat);
-    rim.position.set(s * 0.21, 0.05, 0.57); glasses.add(rim);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.016, 8, 24), glassFrameMat);
+    rim.position.set(s * 0.195, 0.05, 0.545); glasses.add(rim);
   }
-  add(glasses, box(0.14, 0.02, 0.02, '#1e293b', glassFrameMat), 0, 0.06, 0.57);
+  add(glasses, box(0.13, 0.018, 0.02, '#1e293b', glassFrameMat), 0, 0.06, 0.545);
   glasses.visible = !!o.glasses; head.add(glasses);
 
   // Beard / Mustache (optional)
   const beard = new THREE.Group();
-  add(beard, sph(0.24, hairCol, 1.3, 0.7, 0.7, 20, 14, mHair), 0, -0.34, 0.36);
+  add(beard, sph(0.22, hairCol, 1.25, 0.65, 0.65, 20, 14, mHair), 0, -0.34, 0.34);
   beard.visible = !!o.beard; head.add(beard);
 
-  // Hair with anisotropic strand bump & sheen
+  // Clean Gap-Free Pixar Hairstyles (DoubleSide deep shell + sculpted seamless bangs/volume!)
   const hairGrp = new THREE.Group(); head.add(hairGrp);
-  if (o.hair_style !== 'bald') {
-    const cap1 = new THREE.Mesh(new THREE.SphereGeometry(0.625, 44, 28, 0, Math.PI * 2, 0, Math.PI * 0.56), mHair);
-    cap1.rotation.x = -0.5; cap1.castShadow = true; hairGrp.add(cap1);
-    for (let i = 0; i < 6; i++) {
-      const x = (i - 2.5) * 0.19;
-      add(hairGrp, sph(0.14, hairCol, 1, 1.15, 0.8, 20, 14, mHair), x, 0.4 - Math.abs(x) * 0.25, 0.43 + (0.2 - Math.abs(x) * 0.25) * 0.4);
-    }
-    if (isGirl) {
+  if (hairStyle !== 'bald') {
+    const capMain = new THREE.Mesh(new THREE.SphereGeometry(0.575, 44, 28, 0, Math.PI * 2, 0, Math.PI * 0.50), mHair);
+    capMain.scale.set(1.01, 1.04, 0.99);
+    capMain.rotation.x = -0.45; capMain.castShadow = true; hairGrp.add(capMain);
+
+    if (hairStyle === 'bob') {
       for (const s of [-1, 1]) {
-        add(hairGrp, sph(0.2, hairCol, 1, 1, 1, 20, 14, mHair), s * 0.62, 0.02, -0.08);
-        add(hairGrp, sph(0.14, hairCol, 1, 1.2, 1, 18, 12, mHair), s * 0.7, -0.22, -0.08);
+        add(hairGrp, sph(0.24, hairCol, 0.65, 1.65, 1.05, 20, 14, mHair), s * 0.46, -0.08, -0.04);
       }
+      add(hairGrp, sph(0.46, hairCol, 1.1, 0.42, 0.72, 24, 16, mHair), 0, 0.36, 0.25);
+    } else if (hairStyle === 'ponytail') {
+      add(hairGrp, sph(0.45, hairCol, 1.08, 0.4, 0.7, 24, 16, mHair), 0, 0.37, 0.24);
+      const tie = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.025, 8, 20), clay('#f43f5e', 0.5));
+      add(hairGrp, tie, 0, 0.14, -0.56);
+      const tail = cone(0.18, 0.58, hairCol, 18, mHair);
+      tail.rotation.x = 2.65; add(hairGrp, tail, 0, -0.06, -0.68);
+    } else if (hairStyle === 'twin_buns') {
+      add(hairGrp, sph(0.44, hairCol, 1.08, 0.38, 0.68, 24, 16, mHair), 0, 0.37, 0.24);
+      for (const s of [-1, 1]) add(hairGrp, sph(0.20, hairCol, 1, 0.95, 0.95, 20, 14, mHair), s * 0.46, 0.42, -0.12);
+    } else if (hairStyle === 'spiky') {
+      for (let i = 0; i < 5; i++) {
+        const a = (i - 2) * 0.22;
+        const sp = cone(0.15, 0.42, hairCol, 16, mHair);
+        sp.rotation.z = -a * 0.9; sp.rotation.x = 0.25;
+        add(hairGrp, sp, Math.sin(a) * 0.38, 0.56 - Math.abs(a) * 0.12, 0.18);
+      }
+    } else if (hairStyle === 'slick_back') {
+      add(hairGrp, sph(0.46, hairCol, 1.02, 0.52, 0.95, 24, 16, mHair), 0, 0.40, 0.02);
     } else {
-      add(hairGrp, sph(0.13, hairCol, 1, 1.3, 1, 18, 12, mHair), 0.08, 0.64, 0.12);
+      // short_parted (smooth swept side-parted Pixar fringe)
+      const sw = sph(0.38, hairCol, 1.25, 0.45, 0.72, 24, 16, mHair);
+      sw.rotation.z = -0.22; add(hairGrp, sw, 0.06, 0.40, 0.24);
     }
   }
 
@@ -409,23 +451,23 @@ function makeCharacter(o, idxSeed = 0) {
 
   const hijab = new THREE.Group();
   const hCol = o.hijab_color || '#f9a8d4';
-  const mHijab = fabricMat(hCol, 0.76);
-  const hShell = new THREE.Mesh(new THREE.SphereGeometry(0.64, 36, 24, 0, Math.PI * 2, 0, Math.PI * 0.54), mHijab);
+  const mHijab = fabricMat(hCol, 0.76); mHijab.side = THREE.DoubleSide;
+  const hShell = new THREE.Mesh(new THREE.SphereGeometry(0.61, 36, 24, 0, Math.PI * 2, 0, Math.PI * 0.62), mHijab);
   hShell.rotation.x = -0.35; hijab.add(hShell);
-  const hSideL = sph(0.24, hCol, 0.65, 1.3, 0.9, 20, 14, mHijab); hSideL.position.set(-0.48, -0.15, -0.05); hijab.add(hSideL);
-  const hSideR = sph(0.24, hCol, 0.65, 1.3, 0.9, 20, 14, mHijab); hSideR.position.set(0.48, -0.15, -0.05); hijab.add(hSideR);
-  add(hijab, cyl(0.42, 0.56, 0.48, hCol, 24, mHijab), 0, -0.45, -0.08);
+  const hSideL = sph(0.22, hCol, 0.65, 1.3, 0.9, 20, 14, mHijab); hSideL.position.set(-0.46, -0.15, -0.05); hijab.add(hSideL);
+  const hSideR = sph(0.22, hCol, 0.65, 1.3, 0.9, 20, 14, mHijab); hSideR.position.set(0.46, -0.15, -0.05); hijab.add(hSideR);
+  add(hijab, cyl(0.40, 0.54, 0.48, hCol, 24, mHijab), 0, -0.45, -0.08);
   hijab.visible = false; head.add(hijab); hats.hijab = hijab;
 
   const capHat = new THREE.Group();
   const mCap = fabricMat('#ef4444', 0.78);
-  capHat.add(new THREE.Mesh(new THREE.SphereGeometry(0.62, 28, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), mCap));
-  add(capHat, box(0.6, 0.06, 0.5, '#ef4444', mCap), 0, 0.05, 0.55);
+  capHat.add(new THREE.Mesh(new THREE.SphereGeometry(0.59, 28, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), mCap));
+  add(capHat, box(0.58, 0.06, 0.48, '#ef4444', mCap), 0, 0.05, 0.52);
   capHat.position.set(0, 0.25, 0); capHat.rotation.x = -0.15; capHat.visible = false; head.add(capHat); hats.cap = capHat;
 
   const astro = new THREE.Group();
-  astro.add(new THREE.Mesh(new THREE.SphereGeometry(0.76, 32, 24), new THREE.MeshPhysicalMaterial({ color: '#e2e8f0', transparent: true, opacity: 0.42, roughness: 0.06, clearcoat: 1.0 })));
-  const ringA = add(astro, new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.06, 12, 32), clay('#94a3b8', 0.3)), 0, -0.5, 0);
+  astro.add(new THREE.Mesh(new THREE.SphereGeometry(0.74, 32, 24), new THREE.MeshPhysicalMaterial({ color: '#e2e8f0', transparent: true, opacity: 0.42, roughness: 0.06, clearcoat: 1.0 })));
+  const ringA = add(astro, new THREE.Mesh(new THREE.TorusGeometry(0.54, 0.06, 12, 32), clay('#94a3b8', 0.3)), 0, -0.5, 0);
   ringA.rotation.x = Math.PI / 2; astro.visible = false; head.add(astro); hats.astronaut = astro;
 
   const crown = new THREE.Group();
@@ -466,12 +508,22 @@ function pose(k, P, t) {
   k.armL.el.rotation.set(-(P.eL || 0.25), 0, 0);
   k.armR.hand.rotation.set(P.wRx || 0, P.wRy || 0, P.wRz || 0);
   k.armL.hand.rotation.set(P.wLx || 0, P.wLy || 0, P.wLz || 0);
-  const fR = P.fR || [0.2, 0.25, 0.28, 0.3, 0.32];
-  const fL = P.fL || [0.2, 0.25, 0.28, 0.3, 0.32];
+  const fR = P.fR || [0.18, 0.22, 0.25, 0.28, 0.30];
+  const fL = P.fL || [0.18, 0.22, 0.25, 0.28, 0.30];
   for (let i = 0; i < 5; i++) {
     const fr = k.armR.fingers[i], fl = k.armL.fingers[i];
-    if (fr) { fr.base.rotation.x = -(fR[i] || 0) * 0.95; fr.tip.rotation.x = -(fR[i] || 0) * 0.85; }
-    if (fl) { fl.base.rotation.x = -(fL[i] || 0) * 0.95; fl.tip.rotation.x = -(fL[i] || 0) * 0.85; }
+    if (fr) {
+      fr.base.rotation.z = -fr.s * (fR[i] || 0) * (fr.isThumb ? 0.85 : 1.08);
+      fr.tip.rotation.z = -fr.s * (fR[i] || 0) * 0.95;
+      if (P.spreadR && i > 0) fr.base.rotation.x = (i - 2.5) * P.spreadR;
+      else if (!fr.isThumb) fr.base.rotation.x = 0;
+    }
+    if (fl) {
+      fl.base.rotation.z = -fl.s * (fL[i] || 0) * (fl.isThumb ? 0.85 : 1.08);
+      fl.tip.rotation.z = -fl.s * (fL[i] || 0) * 0.95;
+      if (P.spreadL && i > 0) fl.base.rotation.x = (i - 2.5) * P.spreadL;
+      else if (!fl.isThumb) fl.base.rotation.x = 0;
+    }
   }
   k.hp.rotation.set(P.hx || 0, P.hy || 0, P.hz || 0);
 
@@ -872,68 +924,92 @@ function fitText(node, text, basePx, minPx, maxLines = 2) {
   }
 }
 
+const smooth5 = t => { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10); };
+
 function actionPose(action, lt, e, baseX, baseZ, baseRy, expr, hat, lookX) {
-  const w = Math.sin(lt * 13);
-  const P = { x: baseX, y: 0, z: baseZ, ry: baseRy, mouth: e, bounce: 0.025 * Math.sin(lt * 3), expr, hat, lookX };
+  const w = Math.sin(lt * 5.2);
+  const P = { x: baseX, y: 0, z: baseZ, ry: baseRy, mouth: e, bounce: 0.015 * Math.sin(lt * 2.1), expr, hat, lookX };
   switch (action) {
-    case 'walk_in': { const s = clamp(lt / 1.3); Object.assign(P, { walk: lt * 9, walkAmt: s < 1 ? 1 : 0, x: lerp(baseX - 2.4, baseX, eio(s)), twist: 0.12 * Math.sin(lt * 9) * (1 - s), eR: 0.6, eL: 0.6 }); break; }
-    case 'walk': Object.assign(P, { walk: lt * 8, walkAmt: 1, x: lerp(baseX - 1.2, baseX, eio(clamp(lt / 1.4))), twist: 0.1 * Math.sin(lt * 8), eR: 0.5, eL: 0.5 }); break;
-    case 'run': Object.assign(P, { walk: lt * 14, walkAmt: 1.1, bow: 0.18, eR: 1.2, eL: 1.2, twist: 0.15 * Math.sin(lt * 14) }); break;
-    case 'jump': { const j = Math.abs(Math.sin(lt * 4.8)); Object.assign(P, { y: j * 0.65, sq: j < 0.12 ? (0.12 - j) * 2.2 : 0, aR: [0.2, 2.7], aL: [0.2, 2.7], eR: 0.4, eL: 0.4, hx: -0.15 * j }); break; }
-    case 'wave': Object.assign(P, { aR: [0.15, 2.45 + 0.35 * w], eR: 0.6 + 0.25 * w, aL: [0, 0.2], hz: 0.14 * Math.sin(lt * 5), hy: 0.15 * Math.sin(lt * 2.5), bounce: 0.05 * e }); break;
-    case 'point': Object.assign(P, { aR: [0.3, 1.55 + 0.1 * Math.sin(lt * 6)], eR: 0.15, aL: [0, 0.25], hy: 0.28, twist: -0.18, fR: [0.85, 0.0, 0.92, 0.92, 0.92] }); break;
-    case 'think': Object.assign(P, { aR: [1.1, 0.3], eR: 1.45, aL: [0, 0.35], eL: 0.8, hy: 0.32 * Math.sin(lt * 2), hz: 0.16, expr: expr || 'curious' }); break;
-    case 'pray': Object.assign(P, { aR: [1.15, -0.55], aL: [1.15, -0.55], eR: 1.15, eL: 1.15, hx: 0.18 + 0.08 * Math.sin(lt * 3.5), bow: 0.1 }); break;
-    case 'eat': { const chew = Math.max(0, Math.sin(lt * 5.5)); Object.assign(P, { sit: true, y: -0.15, aR: [0.9 + 0.5 * chew, -0.2], eR: 1.1 + 0.6 * chew, aL: [0.6, 0.2], eL: 0.8, hx: 0.12 * Math.sin(lt * 6), mouth: chew * 0.7 }); break; }
-    case 'sleep': Object.assign(P, { rx: -1.35, y: 0.72, z: -0.2, aR: [0.3, 0.2], eR: 0.7, aL: [0.3, 0.2], eL: 0.7, expr: 'sleepy', hz: 0.15 * Math.sin(lt * 1.5) }); break;
-    case 'read': Object.assign(P, { aR: [0.85, -0.3], aL: [0.85, -0.3], eR: 1.1, eL: 1.1, hx: 0.28 + 0.06 * Math.sin(lt * 4), hy: 0.12 * Math.sin(lt * 2) }); break;
-    case 'play_piano': {
-      const fR = [0,1,2,3,4].map(i => 0.15 + 0.75 * Math.max(0, Math.sin(lt * 7.5 + i * 1.25)));
-      const fL = [0,1,2,3,4].map(i => 0.15 + 0.75 * Math.max(0, Math.sin(lt * 6.2 + i * 1.45 + 1.0)));
+    case 'walk_in': {
+      const s = clamp(lt / 1.6);
+      const u = smooth5(s);
+      const walkStop = s < 0.88 ? 1 : 1 - smooth5((s - 0.88) / 0.12);
+      const turnBack = s < 0.70 ? 0 : smooth5((s - 0.70) / 0.30);
       Object.assign(P, {
-        sit: true, y: 0.06, bow: 0.18, hx: 0.24 + 0.05 * Math.sin(lt * 3), hz: 0.06 * Math.sin(lt * 2.2),
-        aR: [1.05, 0.14 + 0.16 * Math.sin(lt * 2.4)], aL: [1.05, 0.14 + 0.16 * Math.cos(lt * 2.0)],
-        eR: 0.45, eL: 0.45, wRx: 0.45, wLx: 0.45, wRy: 0.15 * Math.sin(lt * 3), wLy: -0.15 * Math.cos(lt * 2.5),
+        walk: lt * 6.2, walkAmt: walkStop,
+        x: lerp(baseX - 2.6, baseX, u),
+        ry: lerp(Math.PI * 0.48, baseRy, turnBack),
+        twist: 0.06 * Math.sin(lt * 6.2) * walkStop, eR: 0.45, eL: 0.45
+      });
+      break;
+    }
+    case 'walk': Object.assign(P, { walk: lt * 5.6, walkAmt: 1, x: lerp(baseX - 1.4, baseX, smooth5(clamp(lt / 1.8))), ry: lerp(Math.PI * 0.45, baseRy, smooth5(clamp((lt - 1.2) / 0.6))), twist: 0.06 * Math.sin(lt * 5.6), eR: 0.4, eL: 0.4 }); break;
+    case 'run': Object.assign(P, { walk: lt * 8.5, walkAmt: 1.0, bow: 0.16, eR: 1.05, eL: 1.05, twist: 0.09 * Math.sin(lt * 8.5) }); break;
+    case 'jump': { const j = Math.abs(Math.sin(lt * 3.8)); Object.assign(P, { y: j * 0.55, sq: j < 0.12 ? (0.12 - j) * 1.6 : 0, aR: [0.2, 2.55], aL: [0.2, 2.55], eR: 0.35, eL: 0.35, hx: -0.12 * j }); break; }
+    case 'wave': Object.assign(P, { aR: [0.15, 2.4 + 0.25 * w], eR: 0.55 + 0.18 * w, wRy: 0.65, aL: [0, 0.18], fR: [0.06, 0.04, 0.04, 0.06, 0.08], spreadR: 0.09, hz: 0.09 * Math.sin(lt * 2.5), hy: 0.10 * Math.sin(lt * 1.8), bounce: 0.03 * e }); break;
+    case 'raise_hand': Object.assign(P, { aR: [-0.28, 2.55], eR: 0.12, wRy: 0.35, aL: [0, 0.18], fR: [0.08, 0.02, 0.04, 0.06, 0.10], spreadR: 0.08, hx: -0.06, bounce: 0.02 * Math.sin(lt * 2.4) }); break;
+    case 'thumbs_up': Object.assign(P, { aR: [1.15, 0.28], eR: 0.85, wRy: 0.28, aL: [0, 0.18], fR: [0.0, 0.95, 0.95, 0.95, 0.95], hy: 0.1, expr: expr || 'happy' }); break;
+    case 'peace': Object.assign(P, { aR: [0.95, 0.42], eR: 0.9, wRy: 0.45, aL: [0, 0.18], fR: [0.85, 0.0, 0.0, 0.95, 0.95], spreadR: 0.14, hz: 0.08, expr: expr || 'excited' }); break;
+    case 'fist': Object.assign(P, { aR: [1.1, 0.35], eR: 0.95, wRy: 0.2, aL: [0, 0.2], fR: [0.85, 0.95, 0.95, 0.95, 0.95], bounce: 0.03 * Math.sin(lt * 3.5) }); break;
+    case 'ok_sign': Object.assign(P, { aR: [1.0, 0.35], eR: 0.85, wRy: 0.35, fR: [0.78, 0.78, 0.04, 0.04, 0.04], spreadR: 0.09, expr: expr || 'happy' }); break;
+    case 'palm_up': Object.assign(P, { aR: [0.95, 0.3], eR: 0.55, wRy: 1.48, aL: [0.6, 0.2], eL: 0.5, wLy: -1.48, fR: [0.08, 0.1, 0.12, 0.14, 0.16], fL: [0.08, 0.1, 0.12, 0.14, 0.16] }); break;
+    case 'point': Object.assign(P, { aR: [0.35, 1.48 + 0.05 * Math.sin(lt * 3.2)], eR: 0.15, wRy: 0.25, aL: [0, 0.22], hy: 0.22, twist: -0.14, fR: [0.85, 0.0, 0.95, 0.95, 0.95] }); break;
+    case 'think': Object.assign(P, { aR: [1.1, 0.3], eR: 1.45, aL: [0, 0.35], eL: 0.8, hy: 0.22 * Math.sin(lt * 1.4), hz: 0.14, fR: [0.3, 0.15, 0.6, 0.7, 0.8], expr: expr || 'curious' }); break;
+    case 'pray': Object.assign(P, { aR: [1.15, -0.55], aL: [1.15, -0.55], eR: 1.15, eL: 1.15, hx: 0.15 + 0.05 * Math.sin(lt * 2.2), bow: 0.08, fR: [0.05, 0.05, 0.05, 0.05, 0.05], fL: [0.05, 0.05, 0.05, 0.05, 0.05] }); break;
+    case 'eat': { const chew = Math.max(0, Math.sin(lt * 4.0)); Object.assign(P, { sit: true, y: -0.15, aR: [0.9 + 0.38 * chew, -0.2], eR: 1.1 + 0.45 * chew, aL: [0.6, 0.2], eL: 0.8, hx: 0.08 * Math.sin(lt * 4.0), mouth: chew * 0.65 }); break; }
+    case 'sleep': Object.assign(P, { rx: -1.35, y: 0.72, z: -0.2, aR: [0.3, 0.2], eR: 0.7, aL: [0.3, 0.2], eL: 0.7, expr: 'sleepy', hz: 0.1 * Math.sin(lt * 1.2) }); break;
+    case 'read': Object.assign(P, { aR: [0.85, -0.3], aL: [0.85, -0.3], eR: 1.1, eL: 1.1, wRy: 1.1, wLy: -1.1, hx: 0.25 + 0.04 * Math.sin(lt * 2.2), hy: 0.08 * Math.sin(lt * 1.4) }); break;
+    case 'play_piano': {
+      const fR = [0,1,2,3,4].map(i => 0.22 + 0.58 * Math.max(0, Math.sin(lt * 4.8 + i * 1.25)));
+      const fL = [0,1,2,3,4].map(i => 0.22 + 0.58 * Math.max(0, Math.sin(lt * 4.2 + i * 1.45 + 1.0)));
+      Object.assign(P, {
+        sit: true, y: 0.06, bow: 0.16, hx: 0.22 + 0.04 * Math.sin(lt * 2.0), hz: 0.05 * Math.sin(lt * 1.6),
+        aR: [1.08, 0.14 + 0.14 * Math.sin(lt * 1.8)], aL: [1.08, 0.14 + 0.14 * Math.cos(lt * 1.6)],
+        eR: 0.45, eL: 0.45, wRx: 0.18, wLx: 0.18, wRy: -1.48, wLy: 1.48,
         fR, fL, expr: expr || 'happy'
       });
       break;
     }
     case 'type_laptop': {
-      const fR = [0,1,2,3,4].map(i => 0.2 + 0.7 * Math.max(0, Math.sin(lt * 11 + i * 1.7)));
-      const fL = [0,1,2,3,4].map(i => 0.2 + 0.7 * Math.max(0, Math.sin(lt * 10.5 + i * 1.9 + 0.8)));
-      Object.assign(P, { sit: true, y: 0.02, bow: 0.12, hx: 0.22, aR: [1.1, 0.1], aL: [1.1, 0.1], eR: 0.7, eL: 0.7, wRx: 0.5, wLx: 0.5, fR, fL });
+      const fR = [0,1,2,3,4].map(i => 0.22 + 0.55 * Math.max(0, Math.sin(lt * 6.5 + i * 1.7)));
+      const fL = [0,1,2,3,4].map(i => 0.22 + 0.55 * Math.max(0, Math.sin(lt * 6.2 + i * 1.9 + 0.8)));
+      Object.assign(P, { sit: true, y: 0.02, bow: 0.12, hx: 0.20, aR: [1.08, 0.1], aL: [1.08, 0.1], eR: 0.62, eL: 0.62, wRx: 0.15, wLx: 0.15, wRy: -1.48, wLy: 1.48, fR, fL });
       break;
     }
-    case 'speech_podium': Object.assign(P, { aR: [0.9, 0.35 + 0.3 * Math.sin(lt * 6)], eR: 0.8, aL: [0.6, 0.2], eL: 0.9, twist: 0.12 * Math.sin(lt * 3.5), bounce: 0.05 * e }); break;
-    case 'debate': Object.assign(P, { aR: [1.0, 0.6 + 0.4 * Math.sin(lt * 9)], eR: 0.5, aL: [0.8, 0.4], eL: 0.8, lean: 0.08 * Math.sin(lt * 7), bounce: 0.06 * e }); break;
-    case 'argue': Object.assign(P, { aR: [1.2, 0.8 + 0.3 * Math.sin(lt * 12)], eR: 0.4, aL: [1.1, 0.7], eL: 0.5, expr: 'angry', bounce: 0.08 * e }); break;
-    case 'heart_hands': Object.assign(P, { aR: [1.3, -0.6], aL: [1.3, -0.6], eR: 1.3, eL: 1.3, wRz: 0.3, wLz: -0.3, hz: 0.12 * Math.sin(lt * 3), expr: 'happy' }); break;
-    case 'sad_sit': Object.assign(P, { sit: true, y: -0.18, bow: 0.25, hx: 0.35, aR: [0.4, 0.1], aL: [0.4, 0.1], expr: 'sad' }); break;
-    case 'dance': { const g = Math.sin(lt * 8); Object.assign(P, { y: Math.abs(g) * 0.14, twist: 0.22 * g, lean: 0.1 * Math.cos(lt * 4), aR: [0.5 + 0.6 * g, 1.4], aL: [0.5 - 0.6 * g, 1.4], eR: 0.9, eL: 0.9, footR: 0.2 * g, footL: -0.2 * g, expr: 'excited' }); break; }
-    case 'clap': { const c = Math.abs(Math.sin(lt * 12)); Object.assign(P, { aR: [0.9, -0.5 + 0.25 * c], aL: [0.9, -0.5 + 0.25 * c], eR: 1.1, eL: 1.1, bounce: 0.04 * c, expr: 'happy' }); break; }
-    case 'laugh': { const sh = Math.sin(lt * 16); Object.assign(P, { hx: -0.28 + 0.1 * sh, bow: -0.12, aR: [0.8, 0.4], aL: [0.8, 0.4], eR: 1.3, eL: 1.3, bounce: 0.05 * Math.abs(sh), mouth: 0.9, expr: 'excited' }); break; }
-    case 'shock': Object.assign(P, { z: -0.3, bow: -0.15, aR: [1.3, 0.6], aL: [1.3, 0.6], eR: 1.6, eL: 1.6, hx: -0.1, expr: 'surprised' }); break;
-    case 'whisper': Object.assign(P, { lean: 0.16, aR: [1.1, -0.3], eR: 1.5, hy: -0.25, hx: 0.1, expr: 'curious' }); break;
-    case 'salute': Object.assign(P, { aR: [1.2, 0.4], eR: 1.7, wRx: -0.3, aL: [0, 0.15], hx: -0.05 }); break;
-    case 'hug': Object.assign(P, { aR: [1.15, 0.25 + 0.1 * Math.sin(lt * 4)], aL: [1.15, 0.25 + 0.1 * Math.sin(lt * 4)], eR: 0.6, eL: 0.6, bow: 0.12, expr: 'happy' }); break;
-    case 'high_five': Object.assign(P, { aR: [0.2, 2.75], eR: 0.2, wRx: -0.2, y: Math.abs(Math.sin(lt * 4)) * 0.2, expr: 'excited' }); break;
-    case 'bow': Object.assign(P, { aR: [1.15, -0.72], aL: [1.15, -0.72], eR: 0.8, eL: 0.8, bow: 0.35 * Math.sin(clamp(lt / 1.4) * Math.PI), hx: 0.22 * Math.sin(clamp(lt / 1.4) * Math.PI) }); break;
-    case 'cheer': Object.assign(P, { y: Math.abs(Math.sin(lt * 5.2)) * 0.45, aR: [0.1, 2.8], aL: [0.1, 2.8], eR: 0.3, eL: 0.3, expr: 'excited' }); break;
-    case 'float': Object.assign(P, { y: 0.45 + 0.25 * Math.sin(lt * 2.5), hz: 0.18 * Math.sin(lt * 1.8), aR: [0.4, 1.2 + 0.2 * Math.sin(lt * 3)], aL: [0.4, 1.2 - 0.2 * Math.sin(lt * 3)] }); break;
-    case 'talk': Object.assign(P, { aR: [0.75, 0.45 + 0.25 * Math.sin(lt * 7)], eR: 0.7 + 0.3 * Math.sin(lt * 7), aL: [0.55, 0.35 - 0.15 * Math.sin(lt * 5)], eL: 0.6, wRx: 0.2 * Math.sin(lt * 7), twist: 0.1 * Math.sin(lt * 4), hy: 0.14 * Math.sin(lt * 3.5), bounce: 0.06 * e }); break;
-    default: Object.assign(P, { aR: [0, 0.2], aL: [0, 0.2], hz: 0.06 * Math.sin(lt * 2) });
+    case 'speech_podium': Object.assign(P, { aR: [0.88, 0.35 + 0.2 * Math.sin(lt * 3.6)], eR: 0.78, aL: [0.6, 0.2], eL: 0.85, twist: 0.08 * Math.sin(lt * 2.2), bounce: 0.03 * e }); break;
+    case 'debate': Object.assign(P, { aR: [0.98, 0.55 + 0.25 * Math.sin(lt * 4.5)], eR: 0.55, aL: [0.75, 0.38], eL: 0.78, lean: 0.05 * Math.sin(lt * 3.2), bounce: 0.03 * e }); break;
+    case 'argue': Object.assign(P, { aR: [1.15, 0.7 + 0.2 * Math.sin(lt * 5.2)], eR: 0.45, aL: [1.05, 0.6], eL: 0.55, fR: [0.85, 0.95, 0.95, 0.95, 0.95], expr: 'angry', bounce: 0.04 * e }); break;
+    case 'heart_hands': Object.assign(P, { aR: [1.25, -0.55], aL: [1.25, -0.55], eR: 1.25, eL: 1.25, wRz: 0.28, wLz: -0.28, hz: 0.08 * Math.sin(lt * 2.0), expr: 'happy' }); break;
+    case 'sad_sit': Object.assign(P, { sit: true, y: -0.18, bow: 0.22, hx: 0.30, aR: [0.4, 0.1], aL: [0.4, 0.1], expr: 'sad' }); break;
+    case 'dance': { const g = Math.sin(lt * 4.8); Object.assign(P, { y: Math.abs(g) * 0.12, twist: 0.18 * g, lean: 0.08 * Math.cos(lt * 2.4), aR: [0.5 + 0.45 * g, 1.35], aL: [0.5 - 0.45 * g, 1.35], eR: 0.85, eL: 0.85, footR: 0.15 * g, footL: -0.15 * g, expr: 'excited' }); break; }
+    case 'clap': { const c = Math.abs(Math.sin(lt * 6.2)); Object.assign(P, { aR: [0.9, -0.48 + 0.22 * c], aL: [0.9, -0.48 + 0.22 * c], eR: 1.05, eL: 1.05, bounce: 0.025 * c, expr: 'happy' }); break; }
+    case 'laugh': { const sh = Math.sin(lt * 6.5); Object.assign(P, { hx: -0.22 + 0.06 * sh, bow: -0.10, aR: [0.75, 0.35], aL: [0.75, 0.35], eR: 1.2, eL: 1.2, bounce: 0.03 * Math.abs(sh), mouth: 0.85, expr: 'excited' }); break; }
+    case 'shock': Object.assign(P, { z: -0.25, bow: -0.12, aR: [1.25, 0.55], aL: [1.25, 0.55], eR: 1.5, eL: 1.5, hx: -0.08, spreadR: 0.12, spreadL: 0.12, fR: [0.05,0.05,0.05,0.05,0.05], fL: [0.05,0.05,0.05,0.05,0.05], expr: 'surprised' }); break;
+    case 'whisper': Object.assign(P, { lean: 0.14, aR: [1.05, -0.28], eR: 1.45, hy: -0.22, hx: 0.08, expr: 'curious' }); break;
+    case 'salute': Object.assign(P, { aR: [1.18, 0.38], eR: 1.65, wRx: -0.25, aL: [0, 0.15], hx: -0.04, fR: [0.1,0.02,0.02,0.02,0.02] }); break;
+    case 'hug': Object.assign(P, { aR: [1.1, 0.22 + 0.08 * Math.sin(lt * 2.5)], aL: [1.1, 0.22 + 0.08 * Math.sin(lt * 2.5)], eR: 0.58, eL: 0.58, bow: 0.10, expr: 'happy' }); break;
+    case 'high_five': Object.assign(P, { aR: [0.2, 2.7], eR: 0.2, wRy: 0.5, y: Math.abs(Math.sin(lt * 3.0)) * 0.16, spreadR: 0.1, fR: [0.05,0.05,0.05,0.05,0.05], expr: 'excited' }); break;
+    case 'bow': Object.assign(P, { aR: [1.1, -0.68], aL: [1.1, -0.68], eR: 0.75, eL: 0.75, bow: 0.32 * Math.sin(clamp(lt / 1.6) * Math.PI), hx: 0.2 * Math.sin(clamp(lt / 1.6) * Math.PI) }); break;
+    case 'cheer': Object.assign(P, { y: Math.abs(Math.sin(lt * 3.8)) * 0.35, aR: [0.15, 2.7], aL: [0.15, 2.7], eR: 0.3, eL: 0.3, expr: 'excited' }); break;
+    case 'float': Object.assign(P, { y: 0.42 + 0.20 * Math.sin(lt * 2.0), hz: 0.12 * Math.sin(lt * 1.5), aR: [0.4, 1.15 + 0.15 * Math.sin(lt * 2.2)], aL: [0.4, 1.15 - 0.15 * Math.sin(lt * 2.2)] }); break;
+    case 'talk': Object.assign(P, { aR: [0.72, 0.42 + 0.16 * Math.sin(lt * 3.8)], eR: 0.68 + 0.18 * Math.sin(lt * 3.8), aL: [0.52, 0.32 - 0.10 * Math.sin(lt * 3.1)], eL: 0.58, wRx: 0.12 * Math.sin(lt * 3.8), twist: 0.06 * Math.sin(lt * 2.4), hy: 0.09 * Math.sin(lt * 2.1), bounce: 0.03 * e }); break;
+    default: Object.assign(P, { aR: [0, 0.18], aL: [0, 0.18], hz: 0.04 * Math.sin(lt * 1.6) });
   }
   return P;
 }
 
 function blendPose(A, B, u) {
-  const numKeys = ['x','y','z','rx','ry','rz','bow','twist','lean','hx','hy','hz','eR','eL','wRx','wRz','wLx','wLz','footR','footL','bounce','sq','walk','walkAmt','mouth'];
+  const numKeys = ['x','y','z','rx','ry','rz','bow','twist','lean','hx','hy','hz','eR','eL','wRx','wRy','wRz','wLx','wLy','wLz','footR','footL','bounce','sq','walk','walkAmt','mouth','spreadR','spreadL'];
   const out = { ...B };
   for (const k of numKeys) out[k] = lerp(A[k] || 0, B[k] || 0, u);
   const aR1 = A.aR || [0, 0.14], aR2 = B.aR || [0, 0.14];
   const aL1 = A.aL || [0, 0.14], aL2 = B.aL || [0, 0.14];
   out.aR = [lerp(aR1[0], aR2[0], u), lerp(aR1[1], aR2[1], u)];
   out.aL = [lerp(aL1[0], aL2[0], u), lerp(aL1[1], aL2[1], u)];
+  const fR1 = A.fR || [0.18,0.22,0.25,0.28,0.30], fR2 = B.fR || [0.18,0.22,0.25,0.28,0.30];
+  const fL1 = A.fL || [0.18,0.22,0.25,0.28,0.30], fL2 = B.fL || [0.18,0.22,0.25,0.28,0.30];
+  out.fR = fR1.map((v, i) => lerp(v, fR2[i] ?? v, u));
+  out.fL = fL1.map((v, i) => lerp(v, fL2[i] ?? v, u));
   return out;
 }
 
@@ -960,22 +1036,27 @@ function update(t) {
   const sc = SB.scenes[activeIdx];
   const setKey = SX[sc.set] !== undefined ? sc.set : 'studio';
   const customTex = sc.bg_image ? bgTexMap[sc.bg_image] : null;
+  const isPanelDirect = !!(sc.panel_direct && customTex);
   const x0 = SX[setKey];
 
   if (customTex) {
     bgBackdropGroup.visible = true; bgBackdropGroup.position.x = x0;
     bgPlane.material.map = customTex; bgPlane.material.needsUpdate = true;
+    bgPlane.position.set(0, isPanelDirect ? 1.7 : 4.2, -9.5);
+    shadowFloor.visible = !isPanelDirect;
   } else {
     bgBackdropGroup.visible = false; sets[setKey].visible = true;
+    shadowFloor.visible = true;
   }
 
+  customObjectsGroup.visible = !isPanelDirect;
   if (activeIdx !== lastCustomSceneIdx) {
     lastCustomSceneIdx = activeIdx;
-    buildCustomObjects(sc.custom_objects, x0);
+    if (!isPanelDirect) buildCustomObjects(sc.custom_objects, x0);
   }
 
-  const hasPianoAction = (sc.actors || []).some(a => a.action === 'play_piano' || (a.beats || []).some(b => b.action === 'play_piano'));
-  const activeProp = (sc.prop && propModels[sc.prop]) ? sc.prop : (hasPianoAction ? 'piano' : null);
+  const hasPianoAction = !isPanelDirect && (sc.actors || []).some(a => a.action === 'play_piano' || (a.beats || []).some(b => b.action === 'play_piano'));
+  const activeProp = !isPanelDirect && (sc.prop && propModels[sc.prop]) ? sc.prop : (hasPianoAction ? 'piano' : null);
   if (activeProp) {
     const pm = propModels[activeProp]; pm.visible = true;
     const defZ = activeProp === 'bed' ? -1.75 : (activeProp === 'dining_table' ? 0.55 : (activeProp === 'piano' ? 0.55 : (activeProp === 'park_bench' ? -0.65 : (activeProp === 'podium_mic' ? 0.7 : (activeProp === 'study_desk' ? 0.6 : 0.45)))));
@@ -1022,63 +1103,64 @@ function update(t) {
   }
 
   let minActorX = 0, maxActorX = 0;
-  for (const a of sortedActors) {
-    const k = getActor(a.who);
-    const isSpeaker = (a.who === (sc.speaker || rawActors[0].who));
-    const lookX = sortedActors.length > 1 ? ((a.x || 0) < 0 ? 0.015 : -0.015) : undefined;
-    const ax = a.x_end !== undefined ? lerp(a.x || 0, a.x_end, eio(p)) : (a.x || 0);
-    // Smart Z offset so characters never intersect props!
-    let baseZ = a.z || 0;
-    if (activeProp === 'dining_table' && a.z === undefined) baseZ = -0.85;
-    else if (activeProp === 'piano' && a.z === undefined) baseZ = -0.42;
-    else if (activeProp === 'podium_mic' && a.z === undefined) baseZ = -0.25;
-    else if (activeProp === 'study_desk' && a.z === undefined) baseZ = -0.35;
-    else if (activeProp === 'bed' && a.z === undefined) baseZ = 0.25;
-    else if (activeProp === 'park_bench' && a.z === undefined) baseZ = -0.55;
-    const az = a.z_end !== undefined ? lerp(baseZ, a.z_end, eio(p)) : baseZ;
-    const hat = a.hat || charDefs[a.who]?.hat || 'none';
+  if (!isPanelDirect) {
+    for (const a of sortedActors) {
+      const k = getActor(a.who);
+      const isSpeaker = (a.who === (sc.speaker || rawActors[0].who));
+      const lookX = sortedActors.length > 1 ? ((a.x || 0) < 0 ? 0.015 : -0.015) : undefined;
+      const ax = a.x_end !== undefined ? lerp(a.x || 0, a.x_end, eio(p)) : (a.x || 0);
+      // Smart Z offset so characters never intersect props!
+      let baseZ = a.z || 0;
+      if (activeProp === 'dining_table' && a.z === undefined) baseZ = -0.85;
+      else if (activeProp === 'piano' && a.z === undefined) baseZ = -0.42;
+      else if (activeProp === 'podium_mic' && a.z === undefined) baseZ = -0.25;
+      else if (activeProp === 'study_desk' && a.z === undefined) baseZ = -0.35;
+      else if (activeProp === 'bed' && a.z === undefined) baseZ = 0.25;
+      else if (activeProp === 'park_bench' && a.z === undefined) baseZ = -0.55;
+      const az = a.z_end !== undefined ? lerp(baseZ, a.z_end, eio(p)) : baseZ;
+      const hat = a.hat || charDefs[a.who]?.hat || 'none';
 
-    if (k.isGLB) {
-      let curAct = a.action || 'talk';
-      let beatLt = lt;
+      if (k.isGLB) {
+        let curAct = a.action || 'talk';
+        let beatLt = lt;
+        if (Array.isArray(a.beats) && a.beats.length) {
+          let bi = 0;
+          for (let i = 0; i < a.beats.length; i++) if (p >= (a.beats[i].t || 0)) bi = i;
+          curAct = a.beats[bi].action || curAct;
+          beatLt = Math.max(0, lt - (a.beats[bi].t || 0) * dur);
+        }
+        const py = (setKey === 'stage' ? 0.5 : (setKey === 'ocean' ? 0.28 : 0));
+        poseGLB(k, curAct, beatLt, x0 + ax, py, az, a.ry || 0);
+        minActorX = Math.min(minActorX, ax);
+        maxActorX = Math.max(maxActorX, ax);
+        continue;
+      }
+
+      let P;
       if (Array.isArray(a.beats) && a.beats.length) {
         let bi = 0;
         for (let i = 0; i < a.beats.length; i++) if (p >= (a.beats[i].t || 0)) bi = i;
-        curAct = a.beats[bi].action || curAct;
-        beatLt = Math.max(0, lt - (a.beats[bi].t || 0) * dur);
+        const cur = a.beats[bi];
+        const beatLt = Math.max(0, lt - (cur.t || 0) * dur);
+        P = actionPose(cur.action || 'talk', beatLt, isSpeaker ? env : 0, x0 + ax, az, a.ry || 0, cur.expression || a.expression || 'happy', hat, lookX);
+        if (bi > 0 && beatLt < 0.48) {
+          const prev = a.beats[bi - 1];
+          const prevLt = Math.max(0, lt - (prev.t || 0) * dur);
+          const Pprev = actionPose(prev.action || 'talk', prevLt, isSpeaker ? env : 0, x0 + ax, az, a.ry || 0, prev.expression || a.expression || 'happy', hat, lookX);
+          P = blendPose(Pprev, P, smooth5(beatLt / 0.48));
+        }
+      } else {
+        P = actionPose(a.action || 'talk', lt, isSpeaker ? env : 0, x0 + ax, az, a.ry || 0, a.expression || sc.expression || 'happy', hat, lookX);
       }
-      const py = (setKey === 'stage' ? 0.5 : (setKey === 'ocean' ? 0.28 : 0));
-      poseGLB(k, curAct, beatLt, x0 + ax, py, az, a.ry || 0);
+
+      if (sc.prop === 'bed' && P.rx && P.rx < -1.0) { P.z = -1.65; P.y = 0.85; }
+      if (sc.prop === 'park_bench' && P.sit) { P.y = 0.12; }
+      if (setKey === 'stage') P.y += 0.5;
+      if (setKey === 'ocean') P.y += 0.28;
       minActorX = Math.min(minActorX, ax);
       maxActorX = Math.max(maxActorX, ax);
-      continue;
+      pose(k, P, t);
     }
-
-    let P;
-    if (Array.isArray(a.beats) && a.beats.length) {
-      let bi = 0;
-      for (let i = 0; i < a.beats.length; i++) if (p >= (a.beats[i].t || 0)) bi = i;
-      const cur = a.beats[bi];
-      const beatLt = Math.max(0, lt - (cur.t || 0) * dur);
-      P = actionPose(cur.action || 'talk', beatLt, isSpeaker ? env : 0, x0 + ax, az, a.ry || 0, cur.expression || a.expression || 'happy', hat, lookX);
-      if (bi > 0 && beatLt < 0.28) {
-        const prev = a.beats[bi - 1];
-        const prevLt = Math.max(0, lt - (prev.t || 0) * dur);
-        const Pprev = actionPose(prev.action || 'talk', prevLt, isSpeaker ? env : 0, x0 + ax, az, a.ry || 0, prev.expression || a.expression || 'happy', hat, lookX);
-        P = blendPose(Pprev, P, eio(beatLt / 0.28));
-      }
-    } else {
-      P = actionPose(a.action || 'talk', lt, isSpeaker ? env : 0, x0 + ax, az, a.ry || 0, a.expression || sc.expression || 'happy', hat, lookX);
-    }
-
-    if (sc.prop === 'bed' && P.rx && P.rx < -1.0) { P.z = -1.65; P.y = 0.85; }
-    if (sc.prop === 'park_bench' && P.sit) { P.y = 0.12; }
-    if (setKey === 'stage') P.y += 0.5;
-    if (setKey === 'ocean') P.y += 0.28;
-    if (lt < 0.35 && (P.walkAmt || 0) === 0) P.s = eob(lt / 0.35);
-    minActorX = Math.min(minActorX, ax);
-    maxActorX = Math.max(maxActorX, ax);
-    pose(k, P, t);
   }
 
   runFX(sc.fx || 'none', tl.start, t, x0, 0);
@@ -1095,7 +1177,16 @@ function update(t) {
   let fov = 36, focusY = 1.48, focusZ = 0, roll = sc.roll || 0, freeCam = false;
   let camX = x0, camY = 1.7, camZ = 9.0;
 
-  if (Array.isArray(sc.cam_from) && Array.isArray(sc.cam_to)) {
+  if (isPanelDirect) {
+    const u = eio(p);
+    freeCam = true;
+    camX = x0 + 0.15 * Math.sin(p * Math.PI);
+    camY = 1.7;
+    camZ = lerp(22.0, 19.6, u);
+    fov = lerp(44, 39, u);
+    focusY = 1.7;
+    focusZ = -9.5;
+  } else if (Array.isArray(sc.cam_from) && Array.isArray(sc.cam_to)) {
     const u = eio(p);
     camX = x0 + lerp(sc.cam_from[0], sc.cam_to[0], u);
     camY = lerp(sc.cam_from[1], sc.cam_to[1], u);
