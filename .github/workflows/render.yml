@@ -19,6 +19,10 @@ on:
         required: false
         type: string
         default: "auto"
+      voice_sample_file:
+        required: false
+        type: string
+        default: ""
       prompt_text:
         required: true
         type: string
@@ -32,6 +36,8 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -52,12 +58,32 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies (FFmpeg, Chrome, Playwright, Three.js, Edge-TTS)
+      - name: Install dependencies (FFmpeg, Chrome, Playwright, Edge-TTS)
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg google-chrome-stable || sudo apt-get install -y -qq ffmpeg chromium-browser
           pip install -q edge-tts numpy pillow playwright
-          npm install three @fontsource/nunito
+          if [ -n "${{ inputs.voice_sample_file }}" ]; then
+            pip install -q coqui-tts
+          fi
+          npm install @fontsource/nunito
+
+      - name: Download Voice Clone Sample (if selected)
+        if: inputs.voice_sample_file != ''
+        env:
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          VFILE="${{ inputs.voice_sample_file }}"
+          curl -sS -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36" \
+            "${{ inputs.callback_base_url }}/voice_samples/${VFILE}" -o raw_voice.bin || true
+          if [ ! -s raw_voice.bin ] || file raw_voice.bin | grep -qiE "HTML|ASCII text"; then
+            echo "HTTP download blocked or invalid, falling back to FTPS..."
+            curl -f -sS --ftp-ssl -k -u "$FTP_USER:$FTP_PASS" \
+              "ftp://ftp.conductingtrainer.com/voice_samples/${VFILE}" -o raw_voice.bin
+          fi
+          ffmpeg -y -loglevel error -i raw_voice.bin -ar 22050 -ac 1 -af "highpass=f=80,loudnorm" voice_sample.wav
+          ls -lh voice_sample.wav
 
       - name: Generate Storyboard JSON via Gemini API
         env:
@@ -71,6 +97,7 @@ jobs:
       - name: Generate Voiceover & Lip-Sync Timeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VOICE_SAMPLE: ${{ inputs.voice_sample_file != '' && 'voice_sample.wav' || '' }}
         run: python3 build_audio.py
 
       - name: Render 3D Frames (Three.js + Headless Chrome)
@@ -118,14 +145,28 @@ jobs:
           echo "HTTP upload response: ${RESP:0:300}"
           if echo "$RESP" | grep -q '"ok":true'; then
             echo "HTTP upload succeeded!"
-          elif [ -n "$FTP_USER" ] && [ -n "$FTP_PASS" ]; then
-            echo "HTTP upload blocked by WebShield, falling back to FTPS..."
-            curl -f -sS --ftp-ssl -k -T output.mp4 -u "$FTP_USER:$FTP_PASS" \
-              "ftp://ftp.conductingtrainer.com/videos/${{ inputs.job_uid }}.mp4"
-            echo "FTPS upload succeeded!"
           else
-            echo "Upload failed and FTP secrets not configured!"
-            exit 1
+            FTPS_OK=0
+            if [ -n "$FTP_USER" ] && [ -n "$FTP_PASS" ]; then
+              echo "HTTP upload blocked by WebShield, falling back to FTPS..."
+              if curl -f -sS --connect-timeout 15 --max-time 90 --ftp-ssl -k -T output.mp4 -u "$FTP_USER:$FTP_PASS" \
+                "ftp://ftp.conductingtrainer.com/videos/${{ inputs.job_uid }}.mp4"; then
+                echo "FTPS upload succeeded!"
+                FTPS_OK=1
+              fi
+            fi
+            if [ "$FTPS_OK" -eq 0 ]; then
+              echo "Dewaweb HTTP & FTPS failed! Saving video directly to GitHub folder rendered_videos/..."
+              mkdir -p rendered_videos
+              cp -f output.mp4 "rendered_videos/${{ inputs.job_uid }}.mp4"
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add "rendered_videos/${{ inputs.job_uid }}.mp4"
+              git commit -m "Save rendered video ${{ inputs.job_uid }} (Dewaweb fallback)"
+              git pull --rebase origin main || true
+              git push origin main
+              echo "Saved to GitHub: https://github.com/moodipslime/yadawaypidioyada/blob/main/rendered_videos/${{ inputs.job_uid }}.mp4"
+            fi
           fi
 
       - name: Notify Dewaweb if failed

@@ -90,11 +90,49 @@ def edge_tts_fallback(name, voice, text):
     ], check=True)
     return wav
 
+VOICE_SAMPLE = os.environ.get("VOICE_SAMPLE", "").strip()
+_vc_model = None
+_vc_failed = False
+
+def _get_vc_model():
+    global _vc_model, _vc_failed
+    if _vc_failed or not VOICE_SAMPLE or not os.path.exists(VOICE_SAMPLE):
+        return None
+    if _vc_model is not None:
+        return _vc_model
+    try:
+        os.environ.setdefault("COQUI_TOS_AGREED", "1")
+        from TTS.api import TTS
+        _vc_model = TTS(model_name="voice_conversion_models/multilingual/vctk/freevc24", progress_bar=False, gpu=False)
+        return _vc_model
+    except Exception as e:
+        print(f"Voice clone model unavailable, using base TTS: {e}")
+        _vc_failed = True
+        return None
+
+def apply_voice_clone(name, src_wav):
+    vc = _get_vc_model()
+    if not vc:
+        return src_wav
+    try:
+        raw_vc = os.path.join(A, f"{name}.vc.wav")
+        out_wav = os.path.join(A, f"{name}.cloned.wav")
+        vc.voice_conversion_to_file(source_wav=src_wav, target_wav=VOICE_SAMPLE, file_path=raw_vc)
+        subprocess.run([
+            "ffmpeg", "-y", "-loglevel", "error", "-i", raw_vc, "-ar", str(SR),
+            "-af", "highpass=f=80,acompressor=threshold=-18dB:ratio=2.2", out_wav
+        ], check=True)
+        print(f"Voice cloned ({VOICE_SAMPLE}): {name}")
+        return out_wav
+    except Exception as e:
+        print(f"Voice clone failed for {name}, keeping base TTS: {e}")
+        return src_wav
+
 def tts(name, voice, text, gender="female", style="ceria, hangat, ekspresif, dan natural seperti manusia asli"):
     wav = gemini_tts(name, text, gender, style)
-    if wav:
-        return wav
-    return edge_tts_fallback(name, voice, text)
+    if not wav:
+        wav = edge_tts_fallback(name, voice, text)
+    return apply_voice_clone(name, wav)
 
 def read_wav(p):
     with wave.open(p) as w:
