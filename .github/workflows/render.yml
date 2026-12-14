@@ -84,7 +84,8 @@ jobs:
             curl -f -sS --connect-timeout 15 --max-time 60 --ftp-ssl -k -u "$FTP_USER:$FTP_PASS" \
               "ftp://ftp.conductingtrainer.com/voice_samples/${VFILE}" -o raw_voice.bin
           fi
-          ffmpeg -y -loglevel error -i raw_voice.bin -t 30 -ar 22050 -ac 1 -af "highpass=f=80,loudnorm" voice_sample.wav
+          ffmpeg -y -loglevel error -i raw_voice.bin -t 30 -ar 22050 -ac 1 \
+            -af "silenceremove=stop_periods=-1:stop_duration=0.3:stop_threshold=-40dB,highpass=f=80,loudnorm" voice_sample.wav
           ls -lh voice_sample.wav
 
       - name: Generate Storyboard JSON via Gemini API

@@ -93,9 +93,42 @@ def edge_tts_fallback(name, voice, text):
 VOICE_SAMPLE = os.environ.get("VOICE_SAMPLE", "").strip()
 _vc_model = None
 _vc_failed = False
+_user_f0 = None
+
+def _estimate_f0_hz(wav_path):
+    try:
+        with wave.open(wav_path) as w:
+            sr = w.getframerate()
+            n = w.getnframes()
+            ch = w.getnchannels()
+            d = np.frombuffer(w.readframes(n), dtype=np.int16).astype(np.float32) / 32768.0
+            if ch > 1:
+                d = d.reshape(-1, ch).mean(1)
+        win = int(0.04 * sr)
+        hop = int(0.02 * sr)
+        min_lag = max(1, int(sr / 320.0))
+        max_lag = min(win - 1, int(sr / 65.0))
+        f0s = []
+        for i in range(0, len(d) - win, hop):
+            seg = d[i:i + win]
+            if np.sqrt(np.mean(seg ** 2)) < 0.02:
+                continue
+            seg = seg - np.mean(seg)
+            ac = np.correlate(seg, seg, mode="full")[win - 1:]
+            if ac[0] <= 0:
+                continue
+            ac_slice = ac[min_lag:max_lag]
+            if len(ac_slice) == 0:
+                continue
+            lag = int(np.argmax(ac_slice)) + min_lag
+            if ac[lag] / ac[0] > 0.35:
+                f0s.append(sr / lag)
+        return float(np.median(f0s)) if len(f0s) >= 5 else None
+    except Exception:
+        return None
 
 def _get_vc_model():
-    global _vc_model, _vc_failed
+    global _vc_model, _vc_failed, _user_f0
     if _vc_failed or not VOICE_SAMPLE or not os.path.exists(VOICE_SAMPLE):
         return None
     if _vc_model is not None:
@@ -103,6 +136,8 @@ def _get_vc_model():
     try:
         os.environ.setdefault("COQUI_TOS_AGREED", "1")
         from TTS.api import TTS
+        _user_f0 = _estimate_f0_hz(VOICE_SAMPLE)
+        print(f"Estimated user voice F0: {_user_f0:.1f} Hz" if _user_f0 else "User F0: unknown")
         _vc_model = TTS(model_name="voice_conversion_models/multilingual/vctk/freevc24", progress_bar=False, gpu=False)
         return _vc_model
     except Exception as e:
@@ -115,9 +150,24 @@ def apply_voice_clone(name, src_wav):
     if not vc:
         return src_wav
     try:
+        vc_input = src_wav
+        if _user_f0:
+            src_f0 = _estimate_f0_hz(src_wav)
+            if src_f0 and 65.0 <= src_f0 <= 320.0:
+                ratio = max(0.68, min(1.45, _user_f0 / src_f0))
+                if abs(ratio - 1.0) > 0.04:
+                    pitched = os.path.join(A, f"{name}.pitched.wav")
+                    new_sr = int(SR * ratio)
+                    tempo = 1.0 / ratio
+                    subprocess.run([
+                        "ffmpeg", "-y", "-loglevel", "error", "-i", src_wav,
+                        "-af", f"asetrate={new_sr},aresample={SR},atempo={tempo:.4f}", pitched
+                    ], check=True)
+                    vc_input = pitched
+                    print(f"Pitch-matched {name}: {src_f0:.1f}Hz -> {_user_f0:.1f}Hz (ratio {ratio:.2f})")
         raw_vc = os.path.join(A, f"{name}.vc.wav")
         out_wav = os.path.join(A, f"{name}.cloned.wav")
-        vc.voice_conversion_to_file(source_wav=src_wav, target_wav=VOICE_SAMPLE, file_path=raw_vc)
+        vc.voice_conversion_to_file(source_wav=vc_input, target_wav=VOICE_SAMPLE, file_path=raw_vc)
         subprocess.run([
             "ffmpeg", "-y", "-loglevel", "error", "-i", raw_vc, "-ar", str(SR),
             "-af", "highpass=f=80,acompressor=threshold=-18dB:ratio=2.2", out_wav
@@ -129,6 +179,11 @@ def apply_voice_clone(name, src_wav):
         return src_wav
 
 def tts(name, voice, text, gender="female", style="ceria, hangat, ekspresif, dan natural seperti manusia asli"):
+    if VOICE_SAMPLE and os.path.exists(VOICE_SAMPLE):
+        _get_vc_model()
+        if _user_f0:
+            gender = "male" if _user_f0 < 165.0 else "female"
+            voice = "id-ID-ArdiNeural" if gender == "male" else "id-ID-GadisNeural"
     wav = gemini_tts(name, text, gender, style)
     if not wav:
         wav = edge_tts_fallback(name, voice, text)
