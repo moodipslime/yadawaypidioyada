@@ -65,8 +65,8 @@ jobs:
           pip install -q edge-tts numpy pillow playwright
           if [ -n "${{ inputs.voice_sample_file }}" ]; then
             pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-            pip install -q "coqui-tts[codec]"
-            python3 -c "from TTS.api import TTS; print('Coqui TTS + torchcodec OK')"
+            pip install -q six soundfile scipy "coqui-tts[codec]"
+            python3 -c "import six, soundfile; from TTS.api import TTS; print('Coqui TTS + torchcodec + six OK')"
           fi
           npm install @fontsource/nunito
 
