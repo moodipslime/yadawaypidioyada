@@ -350,16 +350,7 @@ Aturan Kebebasan, Script Viral & Shot Director (WAJIB dipatuhi — STYLE_BIBLE):
     for idx, sc in enumerate(sb.get("scenes", [])):
         if (sc.get("prop") in (None, "", "none")) and (sc.get("viz_3d") in (None, "", "none")) and not sc.get("custom_objects"):
             sc["prop"] = set_default_props.get(str(sc.get("set", "")).lower(), "smartphone_giant")
-        bp = (sc.get("bg_prompt") or "").strip()
-        if bp:
-            out_file = f"bg_s{idx}.jpg"
-            ok = gen_bg_gemini(bp, api_keys, out_file)
-            if not ok:
-                ok = gen_bg_pollinations(bp, out_file)
-            if not ok:
-                ok = gen_bg_wikimedia(bp[:80], out_file)
-            sc["bg_image"] = out_file if ok else ""
-            print(f"Scene {idx} bg_image:", sc["bg_image"] or f"fallback:{sc.get('set')}")
+        sc["bg_image"] = ""
         pq = (sc.get("prop_query") or "").strip()
         if pq:
             matched_sloyd = None
